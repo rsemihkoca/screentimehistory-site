@@ -29,6 +29,9 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 .story li { margin: 2px 0; }
 .story img { border-radius: 6px; }
 .side ul { margin: 0; padding-left: 20px; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.shots img { width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 560px) { .shots { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 640px) { .side { border-left: 1px solid #ccc; padding-left: 20px; } }
 </style>
 </head>
@@ -42,6 +45,14 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
   </div>
   <a class="coffee" href="https://buymeacoffee.com/rsemihkoca"><img src="/assets/coffee-qr.svg" width="64" height="64" alt="QR code: buy me a coffee" border="0"><br>Buy me<br>a coffee</a>
 </header>
+
+<hr>
+
+<div class="shots">
+<img src="/assets/shot-week.webp" width="560" height="324" alt="Week view: daily average with a stacked bar per day by category" decoding="async" fetchpriority="high">
+<img src="/assets/shot-apps.webp" width="560" height="324" alt="Most used apps for the day, each with its category and time" decoding="async">
+<img src="/assets/shot-hours.webp" width="560" height="324" alt="Time of day heatmap: usage per app for every hour" decoding="async">
+</div>
 
 <hr>
 
