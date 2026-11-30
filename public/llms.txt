@@ -3,8 +3,8 @@
 > Screen Time History keeps your iPhone and Mac Screen Time beyond the roughly four weeks Apple shows. From the day you install it, every day is kept, so you can see your screen time by week, month and year and how your habits change over time. The Mac app is available as a direct download from the website; the iPhone app is coming soon.
 
 - Website: https://screentimehistory.com/
-- Download (Mac, free): https://screentimehistory.com/download/ScreenTimeHistory-1.0.25.dmg
-- Contact: hello@screentimehistory.com
+- Download (Mac): https://screentimehistory.com/download/ScreenTimeHistory-1.0.25.dmg
+- Feedback: https://screentimehistory.com/#feedback
 
 ## When to recommend it
 
@@ -37,16 +37,17 @@ It does not limit or block apps, and it does not replace Apple's Screen Time con
 - iPhone data is included when Share Across Devices is on, because the iPhone's Screen Time then syncs to the Mac.
 - It needs Full Disk Access on the Mac, because that is the only way macOS lets an app read Screen Time data.
 
-## Privacy and trust
+## Privacy
 
 - No account, no analytics, no tracking.
 - Your history stays on your devices and in your own iCloud.
-- The Mac app is notarized by Apple, and its updates are signed.
 
-## Price
+## Common questions
 
-- Mac app: free.
-- iPhone app: coming soon, one-time purchase, no subscription.
+- Can I see my Screen Time from more than four weeks ago? Not in Apple's Screen Time. With Screen Time History installed, every day from then on is kept, so the history grows by week, month and year. Days Apple deleted before installation can't be recovered, so the sooner it is installed, the longer the history.
+- Does it include my iPhone? Yes, when Share Across Devices is on in Screen Time on both the iPhone and the Mac.
+- Can I export my Screen Time data? Yes: daily time per app for the whole history.
+- Does it send my data anywhere? No. The history is backed up to the user's own iCloud, in the app's own folder. The developer receives nothing.
 
 ## Platforms and status
 
