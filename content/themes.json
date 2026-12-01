@@ -16,7 +16,10 @@
         "see-child-screen-time-history",
         "ipad-screen-time-history",
         "opal-vs-screen-time-tracking",
-        "stayfree-iphone-alternative"
+        "stayfree-iphone-alternative",
+        "screen-time-journal",
+        "screen-time-year-in-review",
+        "screen-time-wrapped"
       ]
     },
     {
@@ -58,7 +61,12 @@
         "good-daily-screen-time",
         "average-screen-time-per-week",
         "average-social-media-screen-time",
-        "best-screen-time-app-iphone"
+        "best-screen-time-app-iphone",
+        "screen-time-report-meaning",
+        "screen-time-stats-explained",
+        "screen-time-goals-tracking",
+        "reduce-screen-time-measure-first",
+        "screen-time-30-day-challenge"
       ]
     },
     {
@@ -113,7 +121,9 @@
         "timing-app-alternative",
         "rescuetime-alternative-mac",
         "activitywatch-alternative-mac",
-        "best-screen-time-app-mac"
+        "best-screen-time-app-mac",
+        "screen-time-for-work-mac",
+        "track-mac-app-usage"
       ]
     }
   ]
