@@ -14,7 +14,9 @@
         "see-screen-time-yesterday",
         "see-screen-time-specific-day",
         "see-child-screen-time-history",
-        "ipad-screen-time-history"
+        "ipad-screen-time-history",
+        "opal-vs-screen-time-tracking",
+        "stayfree-iphone-alternative"
       ]
     },
     {
@@ -43,7 +45,11 @@
         "screen-time-graph-explained",
         "screen-time-calculator",
         "screen-time-limits-vs-tracking",
-        "screen-time-privacy-who-can-see"
+        "screen-time-privacy-who-can-see",
+        "screen-time-tracker-app",
+        "free-screen-time-app",
+        "digital-wellbeing-iphone",
+        "screen-time-vs-digital-wellbeing"
       ]
     },
     {
@@ -93,7 +99,11 @@
         "screen-time-widget-mac",
         "how-to-check-screen-time-on-mac",
         "where-is-screen-time-on-mac",
-        "change-screen-time-settings-mac"
+        "change-screen-time-settings-mac",
+        "screen-time-tracker-mac-no-subscription",
+        "timing-app-alternative",
+        "rescuetime-alternative-mac",
+        "activitywatch-alternative-mac"
       ]
     }
   ]
