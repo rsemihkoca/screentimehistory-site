@@ -1,0 +1,68 @@
+---
+title: Why doesn't my Screen Time add up? App times vs. the total
+description: Screen Time's app times rarely add up to the total. Websites are listed next to Safari, two apps can be on screen at once, and some time belongs to no app at all.
+question: Why does my Screen Time not add up?
+updated: 2026-12-02
+related: screen-time-wrong, screen-time-by-app, screen-time-not-showing-apps, average-screen-time, screen-time-not-working
+faq: true
+---
+**The app list and the total measure slightly different things, so they almost never match exactly.** The total is how long the screen was in use. The app list adds up how long each app was on screen. Several things push the two apart: websites are listed as separate rows next to the browser they ran in, two apps can be on screen at the same time, and time on the Home Screen, Lock Screen or system screens doesn't belong to any app. If you are comparing a single device with a total for all devices, the gap can be hours.
+
+## First, make sure you're comparing the same thing
+
+1. Open **Settings > Screen Time** and tap **Daily Average** (on iOS 26 and earlier: **See All App & Website Activity**).
+2. Check whether the report shows **all devices** or one device. With Share Across Devices on, the top total may combine your iPhone, iPad and Mac. Tap **Devices** at the top (where offered) and pick one.
+3. Choose **Day**, not **Week**, and pick the same day for the total and the app list.
+4. Scroll to **Most Used** and tap **Show More** until the list ends. Small apps hide below the first few rows.
+
+On Mac, open **System Settings > Screen Time > App & Website Activity** and set the **Device** pop-up menu to one device before comparing.
+
+## Why the app list adds up to more than the total
+
+### Websites are counted twice in the list
+
+A website you visit in Safari or another browser can show up as its own row (for example *youtube.com*), while the browser's own row also includes that time. Add both and you count the same minutes twice.
+
+### Two apps on screen at once
+
+On iPad (Split View, Slide Over, Stage Manager) and on Mac, several apps are visible together. Each one gets time for being on screen, but the device total counts that time once. Picture in Picture on iPhone can have a similar effect.
+
+### Different devices mixed together
+
+If the list is for all devices but you compare it with one device's total (or the other way round), the numbers can't match.
+
+## Why the app list adds up to less than the total
+
+### Time that belongs to no app
+
+Unlocking, scrolling the Home Screen, reading notifications on the Lock Screen, Control Center, Spotlight and similar system screens all count as screen time. None of it shows up as an app you'd recognize, so the app list falls short of the total.
+
+### Apps below the cut-off
+
+Very short sessions in many small apps can add up to a lot. They only appear after **Show More**.
+
+### Usage that hasn't synced yet
+
+For another device's usage, the total and the app list can update at different moments. Wait a while and check again; see [Screen Time not updating](/screen-time-not-updating/).
+
+## When it's a real bug
+
+Sometimes one row grows without stopping, often a system item such as Settings or "Other", and the total grows with it. Apple Community has many threads like this ([example](https://discussions.apple.com/thread/256311937)). Restart the device and update iOS or macOS. If the inflated number stays, note that it only affects that day's report. [Is Screen Time wrong?](/screen-time-wrong/) covers more cases where the total itself looks off.
+
+## Common questions
+
+### Do category totals add up to the total?
+
+Not always. An app sits in one category, but websites and system time are handled differently, so the categories don't have to sum to the device total.
+
+### Why does my weekly average not match the days I see?
+
+The daily average is the week's total divided by the days of that week counted so far. A week with a very heavy day or a missing day will look off compared with "normal" days. See [average Screen Time](/average-screen-time/).
+
+### Which number should I trust?
+
+Use the device total for "how long was I on my phone" and the app list for "where did it go". Just don't expect them to sum exactly.
+
+## Where Screen Time History helps
+
+[Screen Time History](/) shows the same Apple data in a different shape, with iPhone and Mac side by side instead of merged, per-app time for each day and a daily per-app export. That makes it easier to see which device and which app a number came from. It reads Apple's data as is, so it doesn't correct Apple's counting, and it keeps days from the day you install it.

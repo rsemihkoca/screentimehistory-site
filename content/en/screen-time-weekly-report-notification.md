@@ -1,0 +1,61 @@
+---
+title: Screen Time weekly report notification: what it means and why it's missing
+description: What the Screen Time Weekly Report notification tells you, what the up or down percentage compares, when it arrives, and how to get it back if it stopped coming.
+question: Why am I not getting my Screen Time weekly report notification?
+updated: 2026-12-02
+related: weekly-screen-time-report, turn-off-weekly-screen-time-report, average-screen-time, screen-time-not-working, screen-time-reset
+faq: true
+---
+**The Screen Time Weekly Report is a single notification your iPhone or iPad posts at the start of each week, summarising the week that just ended.** It shows your daily average and whether it went up or down in percent compared with the week before; tapping it opens the full week in Screen Time. If it stopped arriving, the usual causes are Screen Time notifications being turned off, a Focus or notification summary hiding it, or Screen Time having little or no data for the week.
+
+## What the notification tells you
+
+The notification is a short summary, not the whole report:
+
+- **Daily average.** Your average screen time per day over the past week. It's the same number shown at the top of the **Week** view.
+- **Up or down percentage.** How that daily average compares with the previous week's daily average. "Down 20%" means you averaged 20% less per day than the week before, not 20% less in total minutes over two weeks.
+- **Which devices.** With **Share Across Devices** on, the numbers can include your other devices signed in to the same Apple Account, not just the phone the alert arrived on.
+
+Tap it to open the week. You'll see the total, categories, **Most Used** apps, **Pickups** and **Notifications** for that week. The same screen is always available in **Settings > Screen Time > Daily Average** (on iOS 26 and earlier: **See All App & Website Activity**) > **Week**, even if you dismissed the alert. More on reading it: [weekly Screen Time report](/weekly-screen-time-report/).
+
+## When it arrives
+
+Apple doesn't publish an exact day or time. Most people get it at the start of their week, often on Sunday morning. The start of the week seems to follow your region's calendar, set in **Settings > General > Language & Region**, so in some regions it may arrive on Monday instead.
+
+## Get the notification back
+
+If you used to get the report and it stopped, check these in order:
+
+1. Open **Settings > Notifications** and scroll to **Screen Time**.
+2. Make sure **Allow Notifications** is on.
+3. Under **Alerts**, turn on **Lock Screen**, **Notification Center** and **Banners**.
+4. Check **Notification Grouping** and **Scheduled Summary**. If Screen Time is in a scheduled summary, the report waits there instead of appearing as an alert.
+5. Check **Focus**. A Focus active on Sunday morning, such as Sleep, can silence the alert. Open **Settings > Focus** and look at which apps are allowed.
+6. Open **Settings > Screen Time** and make sure **App & Website Activity** is on.
+
+Then wait for the next week to start. You can't trigger the report manually.
+
+## Why there was no report this week
+
+- **Not enough data.** If Screen Time was turned on in the middle of the week, or the history was reset, there may be nothing to compare. See [why Screen Time resets](/screen-time-reset/).
+- **A new or restored device.** The first week on a new iPhone usually has no previous week to compare with.
+- **It arrived on another device.** If you use both an iPhone and an iPad, check Notification Center on both.
+- **A bug.** People in Apple's community forums regularly report weeks with no notification and no change in settings ([example thread](https://discussions.apple.com/thread/250654416)). If everything above is on, updating iOS and restarting is all you can do; the Week view still has your numbers.
+
+## Common questions
+
+### Does the Mac send a weekly Screen Time report?
+
+The notification is mainly an iPhone and iPad feature. On a Mac, open **System Settings > Screen Time > App & Website Activity** and switch to a week to see the same kind of summary.
+
+### Can I change the day or time of the weekly report?
+
+No. There's no setting for when it's delivered. Only the start of the week follows your region and calendar settings.
+
+### How do I stop the weekly report?
+
+Turn off Screen Time notifications. That stops the alert but keeps Screen Time recording. Step by step: [turn off the weekly Screen Time report](/turn-off-weekly-screen-time-report/).
+
+## Where Screen Time History helps
+
+The weekly notification compares only two weeks, and Apple's Week view keeps about four. [Screen Time History](/) is a Mac app that keeps every day from the day you install it, including your iPhone when Share Across Devices is on, so you can compare any past week, month or year later. It doesn't send weekly notifications and can't recover weeks Apple has already deleted.
