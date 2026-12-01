@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to export Screen Time data on a Mac · Screen Time History</title>
+<meta name="description" content="Mac Screen Time has no export button. You can copy the report by hand, query the system database with sqlite3 after granting Full Disk Access, or use an app.">
+<link rel="canonical" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="How to export Screen Time data on a Mac · Screen Time History">
+<meta property="og:description" content="Mac Screen Time has no export button. You can copy the report by hand, query the system database with sqlite3 after granting Full Disk Access, or use an app.">
+<meta property="og:url" content="https://screentimehistory.com/export-screen-time-data-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to export Screen Time data on a Mac",
+ "description": "Mac Screen Time has no export button. You can copy the report by hand, query the system database with sqlite3 after granting Full Disk Access, or use an app.",
+ "inLanguage": "en",
+ "url": "https://screentimehistory.com/export-screen-time-data-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/export-screen-time-data-mac/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "How do I export Screen Time data on my Mac?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "en",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is it safe to give Terminal Full Disk Access?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It lets anything you run in Terminal read protected files, so grant it only while you need it and switch it off afterward in Privacy & Security > Full Disk Access. Querying a copy of the database doesn't change your Screen Time data."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can't I export older data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because it no longer exists. Apple removes Screen Time data after about four weeks, from the report and from the underlying records."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I export Screen Time for one app only?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, with the database route you can filter the query by the app's bundle identifier. In System Settings, choose the app in the Show pop-up menu and copy its numbers."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "FAQ",
+   "item": "https://screentimehistory.com/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "How to export Screen Time data on a Mac",
+   "item": "https://screentimehistory.com/export-screen-time-data-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/faq/">FAQ</a> &rsaquo; How to export Screen Time data on a Mac</nav>
+<hr>
+<main>
+<article>
+<h1>How to export Screen Time data on a Mac</h1>
+<p><small>Updated <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>System Settings can't export Screen Time.</b> There's no export, share or save option in the Mac's Screen Time pane. To get the data out you can copy the report by hand, read the underlying database yourself with Terminal, or use an app that reads Screen Time data. All of these only reach what Apple still keeps, which is roughly the last four weeks.</p>
+<h2>Option 1: copy the report from System Settings</h2>
+<ol>
+<li>Choose <b>Apple menu &gt; System Settings</b> and click <b>Screen Time</b> in the sidebar.</li>
+<li>Click <b>App &amp; Website Activity</b>.</li>
+<li>Pick a device, or <b>All Devices</b>, from the <b>Device</b> pop-up menu.</li>
+<li>Use the date pop-up menu to switch between a day and a week, and the arrow buttons to move back.</li>
+<li>Use the <b>Show</b> pop-up menu below the chart to list apps or categories.</li>
+<li>Take a screenshot (<b>Shift-Command-4</b>, then drag over the window) or type the numbers into a spreadsheet.</li>
+</ol>
+<p>The <b>Notifications</b> and <b>Pickups</b> panes in Screen Time can be copied the same way. Apple's page <a href="https://support.apple.com/guide/mac-help/view-app-website-activity-settings-screen-mchle37ec855/mac" rel="nofollow noopener">View App &amp; Website Activity in Screen Time on Mac</a> explains each control.</p>
+<p>This is fine for a few weekly totals. For per-app numbers across many days it gets slow.</p>
+<h2>Option 2: read the database yourself (advanced)</h2>
+<p>macOS records app usage in system databases, most famously <code>knowledgeC.db</code> at <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>. It's a SQLite file, and macOS includes the <code>sqlite3</code> command-line tool, so you can query it and save the output.</p>
+<p>The outline:</p>
+<ul>
+<li>Give Terminal Full Disk Access in <b>System Settings &gt; Privacy &amp; Security &gt; Full Disk Access</b>. Without it, macOS blocks Terminal from reading the file.</li>
+<li>Copy the database (and the files next to it whose names end in <code>-wal</code> and <code>-shm</code>) to a folder of your own. Work only on the copy.</li>
+<li>Run a query that sums usage per app per day and convert the timestamps, which count seconds from January 1, 2001.</li>
+</ul>
+<p>The full commands, with a sample query, are on <a href="/screen-time-csv-export/">Screen Time CSV export</a>. What the tables mean is on <a href="/knowledgec-db-screen-time/">knowledgeC.db and Screen Time</a>.</p>
+<p>Know the limits before you start. Apple doesn't document these databases. Since macOS 13, a lot of usage data is also recorded in a newer store called Biome (under <code>~/Library/Biome</code>), so <code>knowledgeC.db</code> may not contain everything the Screen Time report shows, and your totals may not match Apple's exactly. The format can change with any macOS update, and the records cover the same short window as the report.</p>
+<h2>Option 3: an app that reads Screen Time data</h2>
+<p>An app with Full Disk Access can do the reading for you, store each day, and export it later. Full Disk Access is required because it's the only way macOS lets any app read Screen Time data.</p>
+<h2>Including your iPhone</h2>
+<p>The Mac only has your iPhone's usage if <b>Share Across Devices</b> is on, on both the iPhone (<b>Settings &gt; Screen Time</b>) and the Mac (<b>System Settings &gt; Screen Time</b>), with the same Apple Account. Then the iPhone appears in the <b>Device</b> pop-up menu and its usage is available on the Mac. See <a href="/export-screen-time-data-iphone/">exporting from iPhone</a>.</p>
+<h2>Common questions</h2>
+<h3>Is it safe to give Terminal Full Disk Access?</h3>
+<p>It lets anything you run in Terminal read protected files, so grant it only while you need it and switch it off afterward in <b>Privacy &amp; Security &gt; Full Disk Access</b>. Querying a copy of the database doesn't change your Screen Time data.</p>
+<h3>Why can't I export older data?</h3>
+<p>Because it no longer exists. Apple removes Screen Time data after about four weeks, from the report and from the underlying records.</p>
+<h3>Can I export Screen Time for one app only?</h3>
+<p>Yes, with the database route you can filter the query by the app's bundle identifier. In System Settings, choose the app in the <b>Show</b> pop-up menu and copy its numbers.</p>
+<h2>Where Screen Time History helps</h2>
+<p><a href="/">Screen Time History</a> is a Mac app for macOS 14 or later that reads Screen Time data with Full Disk Access, keeps every day from install onward (iPhone included when Share Across Devices is on), and exports daily per-app time for the whole history. It can't export days Apple deleted before you installed it.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Apple&#x27;s Screen Time keeps about four weeks. Screen Time History is a Mac app that keeps every day from the day you install it, iPhone included through Share Across Devices, so you can look back by week, month and year and export it.</p>
+<p><a href="/"><b>About the app</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Download for Mac</a> <small>(macOS 14 or later)</small></p>
+</aside>
+<nav>
+<h2>Related questions</h2>
+<ul>
+<li><a href="/screen-time-csv-export/">Can you export Screen Time to CSV?</a></li>
+<li><a href="/knowledgec-db-screen-time/">knowledgeC.db and Screen Time on Mac, explained</a></li>
+<li><a href="/export-screen-time-data-iphone/">How to export Screen Time data from your iPhone</a></li>
+<li><a href="/mac-screen-time-history/">How to see Screen Time history on a Mac</a></li>
+<li><a href="/keep-screen-time-history-forever/">How to keep your Screen Time history forever</a></li>
+</ul>
+</nav>
+</main>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Privacy</a> &middot; Not affiliated with Apple.</small>
+</body>
+</html>

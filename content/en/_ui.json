@@ -1,0 +1,26 @@
+{
+  "_comment": "Interface strings for this language. Copy to content/<lang>/_ui.json and translate the values; keys stay in English. Missing keys fall back to English.",
+  "home": "Screen Time History",
+  "faq": "FAQ",
+  "faq_title": "Screen Time questions and answers",
+  "faq_description": "Straight answers about iPhone and Mac Screen Time: how far back it goes, how to see older months, export, and what to do when it resets or stops updating.",
+  "faq_intro": "Each page answers one question about Apple's Screen Time on iPhone and Mac, with the steps first.",
+  "updated": "Updated",
+  "related": "Related questions",
+  "languages": "Other languages",
+  "box_title": "Screen Time History",
+  "box_text": "Apple's Screen Time keeps about four weeks. Screen Time History is a Mac app that keeps every day from the day you install it, iPhone included through Share Across Devices, so you can look back by week, month and year and export it.",
+  "box_more": "About the app",
+  "box_download": "Download for Mac",
+  "box_requires": "macOS 14 or later",
+  "not_affiliated": "Not affiliated with Apple.",
+  "privacy": "Privacy",
+  "themes": {
+    "history": "How far back Screen Time goes",
+    "reports": "Weekly, monthly and yearly numbers",
+    "export": "Exporting Screen Time data",
+    "problems": "When Screen Time resets, disappears or looks wrong",
+    "mac": "Screen Time on Mac",
+    "other": "More questions"
+  }
+}

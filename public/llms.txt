@@ -54,3 +54,52 @@ It does not limit or block apps, and it does not replace Apple's Screen Time con
 - Mac: direct download from https://screentimehistory.com (macOS 14 or later), updates itself.
 - iPhone: coming soon on the App Store.
 - Language: English.
+
+## Answers to common Screen Time questions
+
+One page per question, answer first (English; other languages under /<lang>/faq/). Index: https://screentimehistory.com/faq/
+
+### How far back Screen Time goes
+
+- [How far back does Screen Time go on iPhone and Mac?](https://screentimehistory.com/how-far-back-does-screen-time-go/): Apple's Screen Time shows about the last four weeks on iPhone and Mac. Older days are deleted. Here is how to see what is left and how to keep it longer.
+- [Can you see Screen Time from months ago?](https://screentimehistory.com/see-screen-time-from-months-ago/): No. Apple's Screen Time keeps only about four weeks, so days from two, three or six months ago are gone. Here is what you can still find and how to keep it.
+- [How to see your Screen Time for last month](https://screentimehistory.com/see-screen-time-last-month/): Screen Time has no month view, but it still holds about four weeks. Add up the weekly totals on iPhone or Mac to get last month, as long as it isn't too old.
+- [Can you see your Screen Time from last year?](https://screentimehistory.com/see-screen-time-last-year/): No. Screen Time has no year view and deletes days after about four weeks, so last year is gone unless you saved it. How to get a yearly total next time.
+- [How to see your total Screen Time of all time](https://screentimehistory.com/total-screen-time-all-time/): Apple's Screen Time has no all-time total; it covers about four weeks. Estimate a lifetime figure from your daily average, or start a running total today.
+- [How to keep your Screen Time history forever](https://screentimehistory.com/keep-screen-time-history-forever/): Screen Time deletes days after about four weeks. To keep it forever, save each week before it goes: a screenshot, a simple log, or an app that stores it daily.
+
+### Weekly, monthly and yearly numbers
+
+- [iPhone weekly Screen Time report: when it comes and how to see it](https://screentimehistory.com/weekly-screen-time-report/): The Screen Time Weekly Report is a notification iPhone sends once a week, usually on Sunday. Turn it on or off in Settings > Notifications > Screen Time.
+- [Is there a monthly Screen Time report on iPhone?](https://screentimehistory.com/monthly-screen-time-report/): No. Apple's Screen Time only has Day and Week views, no monthly report. You can add up four or five weekly totals before they expire, or keep a log.
+- [How to see your yearly Screen Time on iPhone or Mac](https://screentimehistory.com/yearly-screen-time/): Apple has no yearly Screen Time view and keeps only about four weeks, so a year total isn't available. You can start a log now or estimate from your average.
+- [How to see your average Screen Time on iPhone and Mac](https://screentimehistory.com/average-screen-time/): Your daily average Screen Time is at the top of the Week view in Settings > Screen Time > See All App & Website Activity, with a percent change vs last week.
+- [How to see Screen Time by app on iPhone and Mac](https://screentimehistory.com/screen-time-by-app/): Go to Settings > Screen Time > See All App & Website Activity and scroll to Most Used. Tap an app to see its daily or weekly time, pickups and notifications.
+- [How to see Screen Time by hour on iPhone](https://screentimehistory.com/screen-time-by-hour/): Open the Day view in Settings > Screen Time > See All App & Website Activity. The bar chart shows each hour; tap a bar to see that hour's time and apps.
+- [What are Pickups in iPhone Screen Time?](https://screentimehistory.com/iphone-pickups/): Pickups in Screen Time count how many times you picked up and started using your iPhone. Find them in Settings > Screen Time > See All App & Website Activity.
+- [First Used after Pickup in Screen Time explained](https://screentimehistory.com/first-app-after-pickup/): First Used after Pickup shows which apps you open first when you pick up your iPhone, and how many times. Find it under Pickups in Screen Time settings.
+- [How to compare Screen Time between months](https://screentimehistory.com/compare-screen-time-months/): Apple's Screen Time can't compare months; it only compares this week with last week and keeps about four weeks. To compare months, log weekly averages.
+- [How to see Screen Time trends over time](https://screentimehistory.com/screen-time-trends/): Apple's Screen Time only shows trends for about four weeks: a weekly chart and a percent change vs last week. Longer trends need a log you keep yourself.
+
+### Exporting Screen Time data
+
+- [How to export Screen Time data from your iPhone](https://screentimehistory.com/export-screen-time-data-iphone/): iPhone has no Screen Time export. You can screenshot or log the report by hand, or sync it to a Mac with Share Across Devices and save the data from there.
+- [How to export Screen Time data on a Mac](https://screentimehistory.com/export-screen-time-data-mac/): Mac Screen Time has no export button. You can copy the report by hand, query the system database with sqlite3 after granting Full Disk Access, or use an app.
+- [Can you export Screen Time to CSV?](https://screentimehistory.com/screen-time-csv-export/): Apple's Screen Time has no CSV export. On a Mac you can build one with sqlite3 from knowledgeC.db; on iPhone, use screenshots and a manual log.
+- [knowledgeC.db and Screen Time on Mac, explained](https://screentimehistory.com/knowledgec-db-screen-time/): knowledgeC.db is a macOS SQLite database that records app usage behind Screen Time. Where it is, how to read it safely, and why it holds only a few weeks.
+
+### When Screen Time resets, disappears or looks wrong
+
+- [Why did my Screen Time history disappear?](https://screentimehistory.com/screen-time-history-disappeared/): Screen Time history usually disappears because it aged past Apple's four-week window, Screen Time was turned off, or the Apple Account or device changed.
+- [Why did my Screen Time reset? (and how to reset it)](https://screentimehistory.com/screen-time-reset/): Screen Time resets every midnight and each new week by design. A full reset to zero comes from turning it off, an Apple Account change or a new device.
+- [Screen Time not showing data on iPhone or Mac? How to fix it](https://screentimehistory.com/screen-time-not-showing/): If Screen Time shows no data, App & Website Activity is usually off, the wrong device is selected, or reporting is stuck. Check those, then restart and update.
+- [Screen Time not updating? Why totals get stuck and how to fix it](https://screentimehistory.com/screen-time-not-updating/): Screen Time can stop updating after a software update, in Low Power Mode or when sync is slow. Restart, update and check Share Across Devices to fix it.
+- [Is Screen Time wrong? Why your total looks too high or low](https://screentimehistory.com/screen-time-wrong/): Screen Time often looks wrong because it adds up all your devices, counts any time an app is on screen, or filed usage under the wrong day. Here's how to check.
+- [Screen Time Share Across Devices not working? Fixes](https://screentimehistory.com/share-across-devices-not-working/): Share Across Devices needs the same Apple Account on every device and the toggle on in each one. How to check both, and what to do when sync is slow.
+
+### Screen Time on Mac
+
+- [How to turn on and check Screen Time on a Mac](https://screentimehistory.com/screen-time-on-mac/): On a Mac, open System Settings > Screen Time > App & Website Activity and turn it on. Turn on Share Across Devices to see your iPhone's usage on the Mac too.
+- [How to see Screen Time history on a Mac](https://screentimehistory.com/mac-screen-time-history/): On a Mac, Screen Time history is in System Settings > Screen Time > App & Website Activity, using the Date pop-up menu. It goes back about four weeks.
+- [Screen Time History for Mac: what it does and how to set it up](https://screentimehistory.com/screen-time-history-app-mac/): Screen Time History is a Mac app that keeps your Screen Time past Apple's four weeks, iPhone included via Share Across Devices. Setup takes a few minutes.
+- [Screen Time History vs Apple Screen Time](https://screentimehistory.com/screen-time-history-vs-apple-screen-time/): Apple's Screen Time keeps about four weeks and adds limits and parental controls. Screen Time History keeps every day from install but has no controls.

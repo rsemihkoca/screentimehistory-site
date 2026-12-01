@@ -1,0 +1,629 @@
+#!/usr/bin/env python3
+"""Build the question pages, /faq hubs, sitemaps and the llms.txt page list.
+
+Input:  content/<lang>/<slug>.md   (front matter + a small Markdown subset)
+        content/<lang>/_ui.json    (interface strings; falls back to English)
+        content/themes.json        (hub grouping, shared by all languages)
+Output: public/<slug>/index.html             English  -> https://screentimehistory.com/<slug>/
+        public/<lang>/<slug>/index.html      others   -> https://screentimehistory.com/<lang>/<slug>/
+        public/faq/index.html, public/<lang>/faq/index.html
+        public/sitemap.xml (index) + public/sitemap-<lang>.xml
+        public/llms.txt (section "## Answers to common Screen Time questions", rewritten each run)
+
+Python 3 standard library only. Run from anywhere: python3 scripts/build_pages.py   (--check: validate only, write nothing)
+Front matter (between --- lines, "key: value" per line):
+  title        H1 and <title> (required)
+  description  meta description, 120-160 chars (required)
+  question     the search question the page answers (required; used in JSON-LD)
+  updated      YYYY-MM-DD (required)
+  related      comma-separated slugs (3-6)
+  schema       optional: "howto" -> HowTo JSON-LD built from the first numbered list
+  faq          optional: "true" -> FAQPage JSON-LD from the "### ...?" headings and the text under them
+Markdown subset: ## and ### headings (no #), paragraphs, - lists, 1. lists, ``` code blocks,
+pipe tables, **bold**, *italic*, `code`, [text](url). Raw HTML is escaped.
+"""
+import html
+import json
+import os
+import re
+import sys
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONTENT = os.path.join(ROOT, "content")
+PUBLIC = os.path.join(ROOT, "public")
+MANIFEST = os.path.join(ROOT, "scripts", "generated_files.txt")
+SITE = "https://screentimehistory.com"
+
+# code (URL prefix and folder name), hreflang, native name, text direction
+LANGS = [
+    ("en", "en", "English", "ltr"),
+    ("ar", "ar", "العربية", "rtl"),
+    ("cs", "cs", "Čeština", "ltr"),
+    ("de", "de", "Deutsch", "ltr"),
+    ("de-ch", "de-CH", "Deutsch (Schweiz)", "ltr"),
+    ("es", "es", "Español", "ltr"),
+    ("fil", "fil", "Filipino", "ltr"),
+    ("fr", "fr", "Français", "ltr"),
+    ("hi", "hi", "हिन्दी", "ltr"),
+    ("id", "id", "Bahasa Indonesia", "ltr"),
+    ("it", "it", "Italiano", "ltr"),
+    ("ja", "ja", "日本語", "ltr"),
+    ("ko", "ko", "한국어", "ltr"),
+    ("ms", "ms", "Bahasa Melayu", "ltr"),
+    ("nl", "nl", "Nederlands", "ltr"),
+    ("pl", "pl", "Polski", "ltr"),
+    ("pt-br", "pt-BR", "Português (Brasil)", "ltr"),
+    ("ro", "ro", "Română", "ltr"),
+    ("ru", "ru", "Русский", "ltr"),
+    ("sv", "sv", "Svenska", "ltr"),
+    ("th", "th", "ไทย", "ltr"),
+    ("tr", "tr", "Türkçe", "ltr"),
+    ("uk", "uk", "Українська", "ltr"),
+    ("vi", "vi", "Tiếng Việt", "ltr"),
+    ("zh-hans", "zh-Hans", "简体中文", "ltr"),
+    ("zh-hant", "zh-Hant", "繁體中文", "ltr"),
+]
+LANG = {c: {"code": c, "hreflang": h, "name": n, "dir": d} for c, h, n, d in LANGS}
+# names that already exist at the site root (or are reserved), so no slug may use them
+RESERVED = {"faq", "assets", "download", "privacy", "index", "api", "sitemap", "llms", "robots",
+            "appcast", "favicon", "apple-touch-icon"} | set(LANG)
+KNOWN_SLUGS = set()  # every concept id in content/themes.json (filled in main)
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+REQUIRED = ("title", "description", "question", "updated")
+
+
+def die(msg):
+    sys.exit("build_pages: " + msg)
+
+
+# ---------------------------------------------------------------- URLs
+
+def page_path(lang, slug):
+    return ("/" if lang == "en" else "/%s/" % lang) + slug + "/"
+
+
+def hub_path(lang):
+    return page_path(lang, "faq")
+
+
+def out_file(path):
+    return os.path.join(PUBLIC, path.strip("/"), "index.html")
+
+
+# ---------------------------------------------------------------- input
+
+def read_front_matter(path):
+    with open(path, encoding="utf-8") as f:
+        text = f.read().replace("\r\n", "\n")
+    if not text.startswith("---\n"):
+        die("%s: missing front matter" % path)
+    end = text.find("\n---\n", 4)
+    if end < 0:
+        die("%s: front matter not closed" % path)
+    meta = {}
+    for line in text[4:end].split("\n"):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if ":" not in line:
+            die("%s: bad front matter line: %r" % (path, line))
+        k, v = line.split(":", 1)
+        v = v.strip()
+        if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+            v = v[1:-1]
+        meta[k.strip()] = v
+    for k in REQUIRED:
+        if not meta.get(k):
+            die("%s: front matter needs %r" % (path, k))
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", meta["updated"]):
+        die("%s: updated must be YYYY-MM-DD" % path)
+    meta["related"] = [s.strip() for s in meta.get("related", "").split(",") if s.strip()]
+    return meta, text[end + 5:]
+
+
+def load_ui(lang):
+    with open(os.path.join(CONTENT, "en", "_ui.json"), encoding="utf-8") as f:
+        ui = json.load(f)
+    p = os.path.join(CONTENT, lang, "_ui.json")
+    if lang != "en" and os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            local = json.load(f)
+        themes = dict(ui["themes"])
+        themes.update(local.get("themes", {}))
+        ui.update(local)
+        ui["themes"] = themes
+    return ui
+
+
+def load_pages():
+    pages = {}  # lang -> slug -> page
+    for lang in LANG:
+        d = os.path.join(CONTENT, lang)
+        if not os.path.isdir(d):
+            continue
+        for name in sorted(os.listdir(d)):
+            if not name.endswith(".md") or name.startswith("_"):
+                continue
+            slug = name[:-3]
+            if not SLUG_RE.match(slug) or slug in RESERVED:
+                die("%s/%s: bad or reserved slug" % (lang, name))
+            meta, body = read_front_matter(os.path.join(d, name))
+            pages.setdefault(lang, {})[slug] = {"lang": lang, "slug": slug, "meta": meta, "body": body}
+    for lang in pages:
+        if lang != "en":
+            for slug in pages[lang]:
+                if slug not in pages.get("en", {}):
+                    die("%s/%s.md has no English original (slugs are shared concept ids)" % (lang, slug))
+    return pages
+
+
+def download_url():
+    with open(os.path.join(PUBLIC, "index.html"), encoding="utf-8") as f:
+        m = re.search(r'href="(/download/ScreenTimeHistory-([\d.]+)\.dmg)"', f.read())
+    if not m:
+        die("no download link found in public/index.html")
+    return m.group(1), m.group(2)
+
+
+# ---------------------------------------------------------------- markdown
+
+# set by render_page: (lang, set of slugs translated in that lang, set of English slugs)
+LINK_CTX = {"lang": "en", "have": set(), "en": set()}
+
+
+def local_link(url):
+    """Body links are written as English paths (/slug/). In other languages they point to the
+    translated page when it exists, otherwise they stay on the English page."""
+    m = re.match(r"^/([a-z0-9-]+)/?(#.*)?$", url)
+    lang = LINK_CTX["lang"]
+    if lang != "en" and m and m.group(1) in LINK_CTX["en"]:
+        if m.group(1) in LINK_CTX["have"]:
+            return page_path(lang, m.group(1)) + (m.group(2) or "")
+        return page_path("en", m.group(1)) + (m.group(2) or "")
+    if m and m.group(1) == "faq":
+        return hub_path(lang) + (m.group(2) or "")
+    return url
+
+
+def inline(s):
+    out, pos = [], 0
+    pat = re.compile(r"`([^`]+)`|\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(([^)\s]+)\)")
+    for m in pat.finditer(s):
+        out.append(html.escape(s[pos:m.start()], quote=False))
+        if m.group(1) is not None:
+            out.append("<code>%s</code>" % html.escape(m.group(1), quote=False))
+        elif m.group(2) is not None:
+            out.append("<b>%s</b>" % inline(m.group(2)))
+        elif m.group(3) is not None:
+            out.append("<i>%s</i>" % inline(m.group(3)))
+        else:
+            url = local_link(m.group(5))
+            ext = url.startswith("http") and not url.startswith(SITE)
+            out.append('<a href="%s"%s>%s</a>' % (html.escape(url), ' rel="nofollow noopener"' if ext else "",
+                                                  inline(m.group(4))))
+        pos = m.end()
+    out.append(html.escape(s[pos:], quote=False))
+    return "".join(out)
+
+
+def markdown(src, where):
+    """Returns (html, blocks); blocks is a list of (kind, data) used for JSON-LD extraction."""
+    lines = src.split("\n")
+    out, blocks, i = [], [], 0
+    para = []
+
+    def flush():
+        if para:
+            text = " ".join(x.strip() for x in para)
+            out.append("<p>%s</p>" % inline(text))
+            blocks.append(("p", text))
+            para.clear()
+
+    while i < len(lines):
+        line = lines[i]
+        s = line.strip()
+        if not s:
+            flush(); i += 1; continue
+        if s.startswith("```"):
+            flush()
+            j = i + 1
+            code = []
+            while j < len(lines) and not lines[j].strip().startswith("```"):
+                code.append(lines[j]); j += 1
+            out.append("<pre><code>%s</code></pre>" % html.escape("\n".join(code), quote=False))
+            blocks.append(("code", "\n".join(code)))
+            i = j + 1; continue
+        m = re.match(r"^(#{1,6})\s+(.*)$", s)
+        if m:
+            flush()
+            level = len(m.group(1))
+            if level < 2 or level > 3:
+                die("%s: only ## and ### headings are allowed (the title is the h1): %r" % (where, s))
+            text = m.group(2).strip()
+            out.append("<h%d>%s</h%d>" % (level, inline(text), level))
+            blocks.append(("h%d" % level, text))
+            i += 1; continue
+        if s.startswith("|") and i + 1 < len(lines) and re.match(r"^\|?\s*:?-{2,}", lines[i + 1].strip()):
+            flush()
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+                i += 1
+            head, body = rows[0], rows[2:]
+            t = ["<table>", "<tr>" + "".join("<th>%s</th>" % inline(c) for c in head) + "</tr>"]
+            for r in body:
+                t.append("<tr>" + "".join("<td>%s</td>" % inline(c) for c in r) + "</tr>")
+            t.append("</table>")
+            out.append("\n".join(t))
+            blocks.append(("table", rows))
+            continue
+        lm = re.match(r"^(\d+)[.)]\s+(.*)$", s) or re.match(r"^([-*])\s+(.*)$", s)
+        if lm and line == line.lstrip():
+            flush()
+            ordered = lm.group(1)[0].isdigit()
+            items = []
+            while i < len(lines):
+                ln = lines[i]
+                st = ln.strip()
+                im = re.match(r"^(\d+)[.)]\s+(.*)$", st) if ordered else re.match(r"^[-*]\s+(.*)$", st)
+                if im and ln == ln.lstrip():
+                    items.append(im.group(im.lastindex))
+                elif st and ln != ln.lstrip() and items:
+                    items[-1] += " " + st  # continuation line (indented)
+                else:
+                    break
+                i += 1
+            tag = "ol" if ordered else "ul"
+            out.append("<%s>\n%s\n</%s>" % (tag, "\n".join("<li>%s</li>" % inline(x) for x in items), tag))
+            blocks.append((tag, items))
+            continue
+        if s.startswith(">"):
+            flush()
+            q = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                q.append(lines[i].strip()[1:].strip()); i += 1
+            out.append("<blockquote><p>%s</p></blockquote>" % inline(" ".join(q)))
+            blocks.append(("p", " ".join(q)))
+            continue
+        para.append(line)
+        i += 1
+    flush()
+    return "\n".join(out), blocks
+
+
+def plain(s):
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+    return re.sub(r"[*`]", "", s).strip()
+
+
+# ---------------------------------------------------------------- rendering
+
+STYLE = """/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }"""
+
+
+def head(lang, title, description, canonical, alternates, ld, og_type):
+    L = LANG[lang]
+    alt = "\n".join('<link rel="alternate" hreflang="%s" href="%s">' % (LANG[c]["hreflang"], SITE + p)
+                    for c, p in alternates)
+    if alternates:
+        alt += '\n<link rel="alternate" hreflang="x-default" href="%s">' % (SITE + dict(alternates).get("en", alternates[0][1]))
+    lds = "\n".join('<script type="application/ld+json">\n%s\n</script>' % json.dumps(x, ensure_ascii=False, indent=1)
+                    for x in ld)
+    e = lambda s: html.escape(s, quote=True)
+    return """<!doctype html>
+<html lang="{hl}"{dir}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t}</title>
+<meta name="description" content="{d}">
+<link rel="canonical" href="{c}">
+{alt}
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:url" content="{c}">
+<meta property="og:image" content="{site}/assets/icon-512.png">
+<meta property="og:type" content="{og}">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="{loc}">
+<meta name="twitter:card" content="summary">
+{lds}
+<style>
+{style}
+</style>
+</head>
+<body>
+""".format(hl=L["hreflang"], dir=' dir="rtl"' if L["dir"] == "rtl" else "", t=e(title), d=e(description),
+           c=SITE + canonical, alt=alt, site=SITE, og=og_type, loc=L["hreflang"].replace("-", "_"),
+           lds=lds, style=STYLE)
+
+
+def header(ui, lang, crumbs):
+    """crumbs: list of (label, path or None)."""
+    parts = []
+    for label, path in crumbs:
+        parts.append('<a href="%s">%s</a>' % (path, html.escape(label)) if path else html.escape(label))
+    return '<nav class="crumbs" aria-label="Breadcrumb">%s</nav>\n<hr>\n' % " &rsaquo; ".join(parts)
+
+
+def footer(ui):
+    return ('<hr>\n<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">%s</a> &middot; %s</small>\n'
+            '</body>\n</html>\n' % (html.escape(ui["privacy"]), html.escape(ui["not_affiliated"])))
+
+
+def breadcrumb_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": name, "item": SITE + path}
+                                for n, (name, path) in enumerate(items)]}
+
+
+def lang_links(ui, lang, alternates):
+    others = [(c, p) for c, p in alternates if c != lang]
+    if not others:
+        return ""
+    links = " &middot; ".join('<a href="%s" hreflang="%s" lang="%s">%s</a>' % (
+        p, LANG[c]["hreflang"], LANG[c]["hreflang"], html.escape(LANG[c]["name"])) for c, p in others)
+    return "<p><small>%s: %s</small></p>\n" % (html.escape(ui["languages"]), links)
+
+
+def render_page(page, pages, ui, dl):
+    lang, slug, meta = page["lang"], page["slug"], page["meta"]
+    where = "%s/%s.md" % (lang, slug)
+    LINK_CTX.update(lang=lang, have=set(pages.get(lang, {})), en=set(pages["en"]))
+    body_html, blocks = markdown(page["body"], where)
+    path = page_path(lang, slug)
+    alternates = [(c, page_path(c, slug)) for c in LANG if slug in pages.get(c, {})]
+    url = SITE + path
+
+    ld = [{
+        "@context": "https://schema.org", "@type": "Article", "headline": meta["title"],
+        "description": meta["description"], "inLanguage": LANG[lang]["hreflang"], "url": url,
+        "mainEntityOfPage": url, "dateModified": meta["updated"],
+        "datePublished": meta.get("published", meta["updated"]),
+        "about": meta["question"], "image": SITE + "/assets/icon-512.png",
+        "author": {"@type": "Organization", "name": "Screen Time History", "url": SITE + "/"},
+        "publisher": {"@type": "Organization", "name": "Screen Time History", "url": SITE + "/",
+                      "logo": {"@type": "ImageObject", "url": SITE + "/assets/icon-512.png"}},
+    }]
+    if meta.get("schema") == "howto":
+        steps = next((b[1] for b in blocks if b[0] == "ol"), None)
+        if not steps:
+            die("%s: schema: howto but no numbered list" % where)
+        ld[0] = {"@context": "https://schema.org", "@type": "HowTo", "name": meta["title"],
+                 "description": meta["description"], "inLanguage": LANG[lang]["hreflang"], "url": url,
+                 "dateModified": meta["updated"],
+                 "step": [{"@type": "HowToStep", "position": n + 1, "text": plain(s)} for n, s in enumerate(steps)]}
+    if meta.get("faq") == "true":
+        qa, cur = [], None
+        for kind, data in blocks:
+            if kind in ("h2", "h3"):
+                cur = {"q": data, "a": []} if kind == "h3" and data.rstrip().endswith(("?", "？", "؟")) else None
+                if cur:
+                    qa.append(cur)
+            elif cur is not None:
+                cur["a"].append(plain(data) if isinstance(data, str) else
+                                " ".join(plain(x) if isinstance(x, str) else " ".join(map(plain, x)) for x in data))
+        qa = [x for x in qa if x["a"]]
+        if len(qa) < 2:
+            die("%s: faq: true needs at least two '### ...?' headings with answers" % where)
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": LANG[lang]["hreflang"],
+                   "mainEntity": [{"@type": "Question", "name": plain(x["q"]),
+                                   "acceptedAnswer": {"@type": "Answer", "text": " ".join(x["a"])}} for x in qa]})
+    crumbs = [(ui["home"], "/"), (ui["faq"], hub_path(lang)), (meta["title"], path)]
+    ld.append(breadcrumb_ld(crumbs))
+
+    related = []
+    for r in meta["related"]:
+        if r == slug:
+            continue
+        rp = pages.get(lang, {}).get(r)
+        if rp is None:
+            if r not in pages.get("en", {}) and r not in KNOWN_SLUGS:
+                die("%s: related slug %r is neither a page nor listed in content/themes.json" % (where, r))
+            continue  # not written / not translated yet: skip in this language
+        related.append('<li><a href="%s">%s</a></li>' % (page_path(lang, r), html.escape(rp["meta"]["title"])))
+
+    e = html.escape
+    parts = [head(lang, meta["title"] + " · Screen Time History", meta["description"], path, alternates, ld, "article"),
+             header(ui, lang, crumbs[:2] + [(meta["title"], None)]),
+             "<main>\n<article>\n<h1>%s</h1>\n" % e(meta["title"]),
+             '<p><small>%s <time datetime="%s">%s</time></small></p>\n' % (e(ui["updated"]), meta["updated"], meta["updated"]),
+             body_html, "\n</article>\n"]
+    parts.append(
+        '<aside class="box">\n<h2>%s</h2>\n<p><img src="/assets/icon-256.png" width="40" height="40" alt="">%s</p>\n'
+        '<p><a href="/"><b>%s</b></a> &middot; <a href="%s">%s</a> <small>(%s)</small></p>\n</aside>\n' % (
+            e(ui["box_title"]), e(ui["box_text"]), e(ui["box_more"]), dl[0], e(ui["box_download"]), e(ui["box_requires"])))
+    if related:
+        parts.append("<nav>\n<h2>%s</h2>\n<ul>\n%s\n</ul>\n</nav>\n" % (e(ui["related"]), "\n".join(related)))
+    parts.append("</main>\n")
+    parts.append(lang_links(ui, lang, alternates))
+    parts.append(footer(ui))
+    return path, "".join(parts)
+
+
+def render_hub(lang, pages, ui, themes):
+    path = hub_path(lang)
+    mine = pages[lang]
+    alternates = [(c, hub_path(c)) for c in LANG if pages.get(c)]
+    grouped, seen = [], set()
+    for t in themes:
+        slugs = [s for s in t["slugs"] if s in mine]
+        seen.update(t["slugs"])
+        if slugs:
+            grouped.append((t["id"], slugs))
+    rest = sorted(s for s in mine if s not in seen)
+    if rest:
+        grouped.append(("other", rest))
+    e = html.escape
+    items = []
+    for tid, slugs in grouped:
+        items.append({"@type": "ListItem", "position": len(items) + 1, "url": SITE + page_path(lang, slugs[0])})
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": ui["faq_title"],
+           "description": ui["faq_description"], "inLanguage": LANG[lang]["hreflang"], "url": SITE + path,
+           "hasPart": [{"@type": "Article", "headline": mine[s]["meta"]["title"], "url": SITE + page_path(lang, s)}
+                       for _, slugs in grouped for s in slugs]},
+          breadcrumb_ld([(ui["home"], "/"), (ui["faq"], path)])]
+    parts = [head(lang, ui["faq_title"] + " · Screen Time History", ui["faq_description"], path, alternates, ld, "website"),
+             header(ui, lang, [(ui["home"], "/"), (ui["faq"], None)]),
+             "<main>\n<h1>%s</h1>\n<p>%s</p>\n" % (e(ui["faq_title"]), e(ui["faq_intro"]))]
+    for tid, slugs in grouped:
+        parts.append("<h2>%s</h2>\n<ul>\n" % e(ui["themes"].get(tid, tid)))
+        for s in slugs:
+            parts.append('<li><a href="%s">%s</a></li>\n' % (page_path(lang, s), e(mine[s]["meta"]["title"])))
+        parts.append("</ul>\n")
+    parts.append("</main>\n")
+    parts.append(lang_links(ui, lang, alternates))
+    parts.append(footer(ui))
+    lastmod = max(p["meta"]["updated"] for p in mine.values())
+    return path, "".join(parts), lastmod
+
+
+# ---------------------------------------------------------------- sitemaps and llms.txt
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def sitemaps(pages, hubs):
+    today = date.today().isoformat()
+    langs = [c for c in LANG if pages.get(c)]
+    files = []
+    for lang in langs:
+        urls = []
+        if lang == "en":
+            urls.append(("/", today, []))
+            urls.append(("/privacy", today, []))
+        urls.append((hub_path(lang), hubs[lang], [(c, hub_path(c)) for c in langs]))
+        for slug, p in sorted(pages[lang].items()):
+            urls.append((page_path(lang, slug), p["meta"]["updated"],
+                         [(c, page_path(c, slug)) for c in LANG if slug in pages.get(c, {})]))
+        out = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+        for path, lastmod, alts in urls:
+            out.append("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>" % (SITE + path, lastmod))
+            if len(alts) > 1:
+                for c, p in alts:
+                    out.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (LANG[c]["hreflang"], SITE + p))
+                xd = dict(alts).get("en")
+                if xd:
+                    out.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (SITE + xd))
+            out.append("  </url>")
+        out.append("</urlset>\n")
+        name = "sitemap-%s.xml" % lang
+        write(os.path.join(PUBLIC, name), "\n".join(out))
+        files.append((name, max(u[1] for u in urls)))
+    idx = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for name, lastmod in files:
+        idx.append("  <sitemap><loc>%s/%s</loc><lastmod>%s</lastmod></sitemap>" % (SITE, name, lastmod))
+    idx.append("</sitemapindex>\n")
+    write(os.path.join(PUBLIC, "sitemap.xml"), "\n".join(idx))
+    return [n for n, _ in files]
+
+
+LLMS_HEADING = "## Answers to common Screen Time questions"
+
+
+def update_llms(pages, themes, ui):
+    p = os.path.join(PUBLIC, "llms.txt")
+    with open(p, encoding="utf-8") as f:
+        text = f.read()
+    k = text.find(LLMS_HEADING)
+    if k >= 0:
+        text = text[:k]
+    text = text.rstrip("\n") + "\n\n" + LLMS_HEADING + "\n\n"
+    text += "One page per question, answer first (English; other languages under /<lang>/faq/). Index: %s/faq/\n" % SITE
+    en, seen = pages["en"], set()
+    groups = [(t["id"], [s for s in t["slugs"] if s in en]) for t in themes]
+    for t in themes:
+        seen.update(t["slugs"])
+    groups.append(("other", sorted(s for s in en if s not in seen)))
+    for tid, slugs in groups:
+        if not slugs:
+            continue
+        text += "\n### %s\n\n" % ui["themes"].get(tid, tid)
+        for s in slugs:
+            m = en[s]["meta"]
+            text += "- [%s](%s%s): %s\n" % (m["title"], SITE, page_path("en", s), m["description"])
+    write(p, text)
+
+
+# ---------------------------------------------------------------- main
+
+def main():
+    check_only = "--check" in sys.argv
+    pages = load_pages()
+    if not pages.get("en"):
+        die("no English pages in content/en/")
+    with open(os.path.join(CONTENT, "themes.json"), encoding="utf-8") as f:
+        themes = json.load(f)["themes"]
+    for t in themes:
+        KNOWN_SLUGS.update(t["slugs"])
+    dl = download_url()
+
+    if check_only:  # parse and render everything, write nothing
+        for lang in pages:
+            ui = load_ui(lang)
+            for slug in sorted(pages[lang]):
+                render_page(pages[lang][slug], pages, ui, dl)
+            render_hub(lang, pages, ui, themes)
+        print("check ok: %d pages" % sum(len(v) for v in pages.values()))
+        return
+
+    # remove what the previous run generated, so deleted pages do not linger
+    if os.path.exists(MANIFEST):
+        with open(MANIFEST, encoding="utf-8") as f:
+            for rel in f.read().split():
+                fp = os.path.join(PUBLIC, rel)
+                if os.path.isfile(fp):
+                    os.remove(fp)
+                    d = os.path.dirname(fp)
+                    while d != PUBLIC and os.path.isdir(d) and not os.listdir(d):
+                        os.rmdir(d)
+                        d = os.path.dirname(d)
+
+    generated, hubs = [], {}
+    for lang in LANG:
+        if not pages.get(lang):
+            continue
+        ui = load_ui(lang)
+        for slug in sorted(pages[lang]):
+            path, doc = render_page(pages[lang][slug], pages, ui, dl)
+            write(out_file(path), doc)
+            generated.append(out_file(path))
+        path, doc, lastmod = render_hub(lang, pages, ui, themes)
+        write(out_file(path), doc)
+        generated.append(out_file(path))
+        hubs[lang] = lastmod
+    maps = sitemaps(pages, hubs)
+    generated += [os.path.join(PUBLIC, m) for m in maps]
+    update_llms(pages, themes, load_ui("en"))
+    with open(MANIFEST, "w", encoding="utf-8") as f:
+        f.write("\n".join(sorted(os.path.relpath(g, PUBLIC) for g in generated)) + "\n")
+
+    n_pages = sum(len(v) for v in pages.values())
+    print("languages: %d (%s)" % (len(hubs), " ".join(hubs)))
+    print("question pages: %d, faq hubs: %d, sitemaps: %d + index" % (n_pages, len(hubs), len(maps)))
+    print("URLs in sitemaps: %d" % (n_pages + len(hubs) + 2))
+
+
+if __name__ == "__main__":
+    main()

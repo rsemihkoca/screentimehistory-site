@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you export Screen Time to CSV? · Screen Time History</title>
+<meta name="description" content="Apple&#x27;s Screen Time has no CSV export. On a Mac you can build one with sqlite3 from knowledgeC.db; on iPhone, use screenshots and a manual log.">
+<link rel="canonical" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Can you export Screen Time to CSV? · Screen Time History">
+<meta property="og:description" content="Apple&#x27;s Screen Time has no CSV export. On a Mac you can build one with sqlite3 from knowledgeC.db; on iPhone, use screenshots and a manual log.">
+<meta property="og:url" content="https://screentimehistory.com/screen-time-csv-export/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Can you export Screen Time to CSV?",
+ "description": "Apple's Screen Time has no CSV export. On a Mac you can build one with sqlite3 from knowledgeC.db; on iPhone, use screenshots and a manual log.",
+ "inLanguage": "en",
+ "url": "https://screentimehistory.com/screen-time-csv-export/",
+ "dateModified": "2026-12-01",
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "text": "Open Apple menu > System Settings > Privacy & Security > Full Disk Access, turn it on for Terminal (use the + button to add it if it isn't listed), then quit and reopen Terminal."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "text": "Make a working folder: mkdir -p ~/Desktop/screentime-copy"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "text": "Copy the database and its companion files, so you never touch the live one: cp ~/Library/Application\\ Support/Knowledge/knowledgeC.db ~/Desktop/screentime-copy/"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "text": "Check that the copy opened: sqlite3 ~/Desktop/screentime-copy/knowledgeC.db \".tables\" should list tables including ZOBJECT and ZSOURCE."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "text": "Run the query below with CSV output, sending it to a file on your Desktop."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "text": "Open screen-time.csv in Numbers or Excel."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 7,
+   "text": "Turn Full Disk Access for Terminal back off if you don't need it anymore."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "FAQ",
+   "item": "https://screentimehistory.com/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Can you export Screen Time to CSV?",
+   "item": "https://screentimehistory.com/screen-time-csv-export/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/faq/">FAQ</a> &rsaquo; Can you export Screen Time to CSV?</nav>
+<hr>
+<main>
+<article>
+<h1>Can you export Screen Time to CSV?</h1>
+<p><small>Updated <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Not from Apple's Screen Time; it has no CSV or any other export.</b> On a Mac you can make a CSV yourself by querying the system database <code>knowledgeC.db</code> with the built-in <code>sqlite3</code> tool, after giving Terminal Full Disk Access. It only covers the last four weeks or so, and the numbers may not match Apple's report exactly. Without a Mac, the only route is typing numbers from screenshots into a spreadsheet.</p>
+<h2>Make a CSV from knowledgeC.db on a Mac</h2>
+<ol>
+<li>Open <b>Apple menu &gt; System Settings &gt; Privacy &amp; Security &gt; Full Disk Access</b>, turn it on for <b>Terminal</b> (use the <b>+</b> button to add it if it isn't listed), then quit and reopen Terminal.</li>
+<li>Make a working folder: <code>mkdir -p ~/Desktop/screentime-copy</code></li>
+<li>Copy the database and its companion files, so you never touch the live one: <code>cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/Desktop/screentime-copy/</code></li>
+<li>Check that the copy opened: <code>sqlite3 ~/Desktop/screentime-copy/knowledgeC.db ".tables"</code> should list tables including <code>ZOBJECT</code> and <code>ZSOURCE</code>.</li>
+<li>Run the query below with CSV output, sending it to a file on your Desktop.</li>
+<li>Open <code>screen-time.csv</code> in Numbers or Excel.</li>
+<li>Turn Full Disk Access for Terminal back off if you don't need it anymore.</li>
+</ol>
+<p>The query adds up app usage per day and per app. Timestamps in this database are Mac absolute time, seconds since January 1, 2001, so adding 978307200 turns them into normal Unix time:</p>
+<pre><code>sqlite3 -header -csv ~/Desktop/screentime-copy/knowledgeC.db "
+SELECT
+  date(o.ZSTARTDATE + 978307200, 'unixepoch', 'localtime') AS day,
+  o.ZVALUESTRING AS app,
+  ROUND(SUM(o.ZENDDATE - o.ZSTARTDATE) / 60.0, 1) AS minutes,
+  s.ZDEVICEID AS device
+FROM ZOBJECT o
+LEFT JOIN ZSOURCE s ON o.ZSOURCE = s.Z_PK
+WHERE o.ZSTREAMNAME = '/app/usage'
+GROUP BY day, app, device
+ORDER BY day, minutes DESC;
+" &gt; ~/Desktop/screen-time.csv</code></pre>
+<p><code>app</code> is the bundle identifier, such as <code>com.apple.Safari</code>. <code>device</code> separates rows from different devices when other devices' data is present. Website time is in a separate stream, <code>/app/webUsage</code>, which you can query the same way.</p>
+<h2>Read the result carefully</h2>
+<ul>
+<li><b>It's a short window.</b> The database is pruned on about the same schedule as the report, so you'll get roughly four weeks. Run it again regularly and keep each CSV if you want a longer history.</li>
+<li><b>It may not match Screen Time.</b> Since macOS 13, Apple also records much usage data in a newer store called Biome (<code>~/Library/Biome</code>), whose format is undocumented. Depending on your macOS version, <code>knowledgeC.db</code> may be missing some usage, and overlapping or very short sessions are counted differently than in Apple's report.</li>
+<li><b>It can stop working.</b> Apple doesn't document these tables, and an update can rename or empty them. If the query returns nothing, check <code>SELECT DISTINCT ZSTREAMNAME FROM ZOBJECT;</code> to see what streams your version stores.</li>
+<li><b>"Operation not permitted"</b> means Terminal doesn't have Full Disk Access yet, or you didn't restart Terminal after granting it.</li>
+</ul>
+<p>More background on the file is in <a href="/knowledgec-db-screen-time/">knowledgeC.db and Screen Time</a>.</p>
+<h2>Without a Mac: screenshots and a manual log</h2>
+<p>On iPhone there's no file to query. Instead:</p>
+<ul>
+<li>Open <b>Settings &gt; Screen Time &gt; Daily Average</b> (on iOS 26 and earlier: <b>See All App &amp; Website Activity</b>), screenshot each <b>Week</b> or <b>Day</b> view and the <b>Most Used</b> list.</li>
+<li>Create a spreadsheet with columns for date, app and minutes, and type the values in. Live Text lets you copy numbers straight from a screenshot.</li>
+<li>Save the file as CSV from Numbers (<b>File &gt; Export To &gt; CSV</b>) or Google Sheets.</li>
+</ul>
+<p>It's tedious for daily per-app data, but realistic for weekly totals. You can also turn on <b>Share Across Devices</b> so your iPhone's usage reaches a Mac, then use the method above. See <a href="/export-screen-time-data-iphone/">exporting from iPhone</a>.</p>
+<h2>Where Screen Time History helps</h2>
+<p><a href="/">Screen Time History</a> is a Mac app that reads the same Screen Time data with Full Disk Access, so you don't need Terminal or SQL. It keeps every day from the day you install it, including your iPhone when Share Across Devices is on, and exports daily per-app time for the whole history. It can't export days Apple removed before installation.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Apple&#x27;s Screen Time keeps about four weeks. Screen Time History is a Mac app that keeps every day from the day you install it, iPhone included through Share Across Devices, so you can look back by week, month and year and export it.</p>
+<p><a href="/"><b>About the app</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Download for Mac</a> <small>(macOS 14 or later)</small></p>
+</aside>
+<nav>
+<h2>Related questions</h2>
+<ul>
+<li><a href="/export-screen-time-data-mac/">How to export Screen Time data on a Mac</a></li>
+<li><a href="/knowledgec-db-screen-time/">knowledgeC.db and Screen Time on Mac, explained</a></li>
+<li><a href="/export-screen-time-data-iphone/">How to export Screen Time data from your iPhone</a></li>
+<li><a href="/keep-screen-time-history-forever/">How to keep your Screen Time history forever</a></li>
+<li><a href="/screen-time-by-app/">How to see Screen Time by app on iPhone and Mac</a></li>
+</ul>
+</nav>
+</main>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Privacy</a> &middot; Not affiliated with Apple.</small>
+</body>
+</html>

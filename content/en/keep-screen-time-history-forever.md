@@ -1,0 +1,58 @@
+---
+title: How to keep your Screen Time history forever
+description: Screen Time deletes days after about four weeks. To keep it forever, save each week before it goes: a screenshot, a simple log, or an app that stores it daily.
+question: How do I keep my Screen Time history forever?
+updated: 2026-12-01
+related: how-far-back-does-screen-time-go, screen-time-history-app-mac, see-screen-time-from-months-ago, export-screen-time-data-mac, screen-time-csv-export, total-screen-time-all-time
+schema: howto
+---
+**Save it before Apple deletes it.** Apple's Screen Time keeps only about four weeks, and there is no setting to make it keep more. So "forever" means copying the data somewhere else at least once every few weeks: by screenshot, by writing it down, or with an app that stores it automatically. Nothing can save days that are already gone, so the earlier you start, the longer your history.
+
+## A weekly routine that works without any app
+
+1. Pick a fixed day, for example every Monday, and set a repeating reminder.
+2. On iPhone, open **Settings > Screen Time > Daily Average** (on iOS 26 and earlier: **See All App & Website Activity**).
+3. Tap **Week** and swipe back to the week that just ended.
+4. Take a screenshot of the chart with the total and daily average.
+5. Scroll down and screenshot **Most Used**, and if you care about them, **Pickups** and **Notifications**.
+6. Copy the week's total and daily average into a spreadsheet or note: one row per week.
+7. Move the screenshots into a Photos album named "Screen Time" so they don't get lost.
+
+On a Mac, the same report is in **Apple menu > System Settings > Screen Time > App & Website Activity**. Pick the device from the **Device** pop-up menu so your log is consistent.
+
+Because Apple keeps roughly four weeks, missing one Monday is fine. Missing a whole month leaves a permanent gap.
+
+## Your options, compared
+
+### Screenshots
+
+Fast and complete for what's on screen, but hard to search or add up later. Good as a backup to a log.
+
+### A manual log
+
+A spreadsheet with date, weekly total, daily average and your top three apps. Easy to total by month and year and to chart. It only holds what you type, so per-app detail is usually limited.
+
+### Reading the database yourself (Mac, advanced)
+
+On a Mac, Screen Time data sits in system databases such as [knowledgeC.db](/knowledgec-db-screen-time/). With Full Disk Access for Terminal you can copy it and query it with `sqlite3`, then save the results. It holds only the same few weeks, so you have to repeat it regularly, and Apple changes the storage between macOS versions without notice. [Screen Time CSV export](/screen-time-csv-export/) walks through it.
+
+### An app that saves every day
+
+A Mac app with Full Disk Access can read the same Screen Time data and store each day as it happens. This removes the "remember every Monday" problem and keeps per-app detail.
+
+## Things that can break your history
+
+- **Turning off Screen Time.** **Turn Off App & Website Activity** clears the history on that device. Save what you need first.
+- **A new device.** A new iPhone or Mac usually starts Screen Time from zero, even after a restore.
+- **Changing Apple Account.** Signing out, or using Screen Time under a different account, can reset the report.
+- **Share Across Devices off.** Without it, your Mac can't see your iPhone's usage, so any Mac-based saving only covers the Mac.
+
+iCloud sync of Screen Time is not a backup. It shares the same recent window between devices and deletes old days on the same schedule.
+
+## What "forever" can't include
+
+You can't add days from before you started saving. If you need older numbers, check your Photos and Messages for old screenshots. For what can and can't be recovered, see [Screen Time from months ago](/see-screen-time-from-months-ago/).
+
+## Where Screen Time History helps
+
+[Screen Time History](/) is a Mac app (macOS 14 or later) that reads the same Screen Time data and keeps every day from the day you install it, including your iPhone when Share Across Devices is on. The history is backed up to your own iCloud, and you can export daily per-app time for the whole period. It needs Full Disk Access, and it can't recover days deleted before installation.
