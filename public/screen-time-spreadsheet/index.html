@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Screen Time in a spreadsheet (Excel or Google Sheets) · Screen Time History</title>
+<meta name="description" content="A simple spreadsheet layout and formulas to log your Screen Time in Excel, Numbers or Google Sheets, what to record each week, and how to fill it automatically on a Mac.">
+<link rel="canonical" href="https://screentimehistory.com/screen-time-spreadsheet/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/screen-time-spreadsheet/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/screen-time-spreadsheet/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Track Screen Time in a spreadsheet (Excel or Google Sheets) · Screen Time History">
+<meta property="og:description" content="A simple spreadsheet layout and formulas to log your Screen Time in Excel, Numbers or Google Sheets, what to record each week, and how to fill it automatically on a Mac.">
+<meta property="og:url" content="https://screentimehistory.com/screen-time-spreadsheet/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Track Screen Time in a spreadsheet (Excel or Google Sheets)",
+ "description": "A simple spreadsheet layout and formulas to log your Screen Time in Excel, Numbers or Google Sheets, what to record each week, and how to fill it automatically on a Mac.",
+ "inLanguage": "en",
+ "url": "https://screentimehistory.com/screen-time-spreadsheet/",
+ "mainEntityOfPage": "https://screentimehistory.com/screen-time-spreadsheet/",
+ "dateModified": "2026-12-02",
+ "datePublished": "2026-12-02",
+ "about": "How do I track my Screen Time in a spreadsheet?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "en",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I export Screen Time to Excel directly from iPhone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. iOS has no export for Screen Time. You can type numbers in, save screenshots, or read the synced data on a Mac."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a Screen Time spreadsheet template?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The layout above is all you need: date, device, minutes, pickups, top app and a note. Keep it plain so formulas work in any app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I update it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Weekly. That's frequent enough to never lose days to the four-week limit, and quick enough to keep up."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "FAQ",
+   "item": "https://screentimehistory.com/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Track Screen Time in a spreadsheet (Excel or Google Sheets)",
+   "item": "https://screentimehistory.com/screen-time-spreadsheet/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/faq/">FAQ</a> &rsaquo; Track Screen Time in a spreadsheet (Excel or Google Sheets)</nav>
+<hr>
+<main>
+<article>
+<h1>Track Screen Time in a spreadsheet (Excel or Google Sheets)</h1>
+<p><small>Updated <time datetime="2026-12-02">2026-12-02</time></small></p>
+<p><b>Apple has no export button, so a Screen Time spreadsheet is filled by hand or from a Mac.</b> The easy routine: once a week, before the data ages out, open Screen Time and type each day's total (and a few top apps) into a sheet. Simple formulas then give you weekly, monthly and yearly averages that Screen Time itself never shows. On a Mac you can skip the typing and export per-day data instead.</p>
+<h2>A layout that works</h2>
+<p>One row per day keeps everything flexible:</p>
+<table>
+<tr><th>Date</th><th>Device</th><th>Total (min)</th><th>Pickups</th><th>Top app</th><th>Top app (min)</th><th>Note</th></tr>
+<tr><td>2026-11-30</td><td>iPhone</td><td>212</td><td>87</td><td>Safari</td><td>48</td><td>travel day</td></tr>
+<tr><td>2026-11-30</td><td>Mac</td><td>395</td><td></td><td>Xcode</td><td>160</td><td></td></tr>
+</table>
+<p>Tips:</p>
+<ul>
+<li><b>Store minutes, not "3h 32m".</b> Numbers in minutes are easy to sum and average. Convert for display later: <code>=A2/60</code> for hours.</li>
+<li><b>One row per device per day.</b> Then you can total all devices or filter to one.</li>
+<li><b>Add a note column.</b> "Sick", "holiday", "exam week" explains spikes months later.</li>
+</ul>
+<h2>Fill it from Screen Time (iPhone or iPad)</h2>
+<ol>
+<li>Open <b>Settings</b> &gt; <b>Screen Time</b> &gt; <b>Daily Average</b> (on iOS 26 and earlier: <b>See All App &amp; Website Activity</b>).</li>
+<li>Tap <b>Day</b> and step back to the oldest day you haven't logged yet.</li>
+<li>Copy the total, pickups and top apps into the sheet, then move forward a day.</li>
+</ol>
+<p>Do this weekly, and at least every three weeks: Screen Time keeps only about four weeks, so days you miss are lost. A weekly screenshot of the report is a good backup. <a href="/export-screen-time-data-iphone/">Export Screen Time data on iPhone</a> explains the options.</p>
+<h2>Fill it from a Mac</h2>
+<p>On a Mac, Screen Time data can be read from the system's database with Full Disk Access. <a href="/screen-time-csv-export/">Screen Time CSV export</a> has a ready-made query that writes one row per app per day, which opens directly in Excel, Numbers or Google Sheets. With Share Across Devices on, that can include iPhone usage too, depending on the macOS version.</p>
+<h2>Useful formulas</h2>
+<p>Assuming dates in column A and minutes in column C (Excel and Google Sheets):</p>
+<ul>
+<li><b>Weekly total:</b> <code>=SUMIFS(C:C, A:A, "&gt;="&amp;F1, A:A, "&lt;"&amp;F1+7)</code> where F1 is the week's start date</li>
+<li><b>Monthly average per day:</b> <code>=AVERAGEIFS(C:C, A:A, "&gt;="&amp;DATE(2026,11,1), A:A, "&lt;"&amp;DATE(2026,12,1))</code></li>
+<li><b>Average of the last 28 days:</b> <code>=AVERAGEIFS(C:C, A:A, "&gt;="&amp;TODAY()-28)</code></li>
+<li><b>Hours instead of minutes:</b> wrap any result in <code>/60</code></li>
+<li><b>One device only:</b> add <code>, B:B, "iPhone"</code> to the SUMIFS/AVERAGEIFS conditions</li>
+</ul>
+<p>If you have several devices per day, average by day first (a pivot table with Date as rows and SUM of Total) so a day with two devices doesn't count twice.</p>
+<p>For a chart, select the Date and Total columns and insert a line chart; a 7-day moving average (<code>=AVERAGE(C2:C8)</code> dragged down) makes the trend easier to see. See <a href="/screen-time-trends/">Screen Time trends</a> for what to look for.</p>
+<h2>Common questions</h2>
+<h3>Can I export Screen Time to Excel directly from iPhone?</h3>
+<p>No. iOS has no export for Screen Time. You can type numbers in, save screenshots, or read the synced data on a Mac.</p>
+<h3>Is there a Screen Time spreadsheet template?</h3>
+<p>The layout above is all you need: date, device, minutes, pickups, top app and a note. Keep it plain so formulas work in any app.</p>
+<h3>How often should I update it?</h3>
+<p>Weekly. That's frequent enough to never lose days to the four-week limit, and quick enough to keep up.</p>
+<h2>Where Screen Time History helps</h2>
+<p><a href="/">Screen Time History</a> is a Mac app that does the logging for you: it keeps every day of Screen Time from the day it's installed, including your iPhone when Share Across Devices is on, and can export per-app, per-day data whenever you want it in a spreadsheet.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Apple&#x27;s Screen Time keeps about four weeks. Screen Time History is a Mac app that keeps every day from the day you install it, iPhone included through Share Across Devices, so you can look back by week, month and year and export it.</p>
+<p><a href="/"><b>About the app</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Download for Mac</a> <small>(macOS 14 or later)</small></p>
+</aside>
+<nav>
+<h2>Related questions</h2>
+<ul>
+<li><a href="/screen-time-csv-export/">Can you export Screen Time to CSV?</a></li>
+<li><a href="/export-screen-time-data-iphone/">How to export Screen Time data from your iPhone</a></li>
+<li><a href="/export-screen-time-data-mac/">How to export Screen Time data on a Mac</a></li>
+<li><a href="/keep-screen-time-history-forever/">How to keep your Screen Time history forever</a></li>
+<li><a href="/screen-time-calculator/">Screen time calculator: hours per year, life and more</a></li>
+<li><a href="/screen-time-trends/">How to see Screen Time trends over time</a></li>
+</ul>
+</nav>
+</main>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Privacy</a> &middot; Not affiliated with Apple.</small>
+</body>
+</html>

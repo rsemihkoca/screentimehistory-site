@@ -70,6 +70,8 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [How to see last week's Screen Time on iPhone and Mac](https://screentimehistory.com/see-last-week-screen-time/): Open the Week view in Screen Time and swipe back one week (iPhone) or choose Last Week in the date menu (Mac). You get last week's total, daily average and top apps.
 - [How to see yesterday's Screen Time on iPhone and Mac](https://screentimehistory.com/see-screen-time-yesterday/): In Screen Time, tap Day and swipe right once (iPhone), or click the left arrow next to the date (Mac). Yesterday's total, top apps and pickups are all still there.
 - [How to see Screen Time for a specific day or date](https://screentimehistory.com/see-screen-time-specific-day/): Use the Day view and step back with the arrows, or tap that day's bar in the Week view. Apple only keeps about four weeks, so you can't pick a date older than that.
+- [How to see your child's Screen Time history](https://screentimehistory.com/see-child-screen-time-history/): Parents can see a child's Screen Time on their own iPhone, iPad or Mac through Family Sharing. Where to find it, how far back it goes, and why it may be empty.
+- [iPad Screen Time history: how to see, clear and keep it](https://screentimehistory.com/ipad-screen-time-history/): How to see Screen Time history on an iPad, see it from an iPhone or Mac, clear it, and why it only goes back about four weeks.
 
 ### Weekly, monthly and yearly numbers
 
@@ -92,6 +94,11 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [How to see your most used apps on iPhone](https://screentimehistory.com/most-used-apps-iphone/): Your most used apps are listed in Settings > Screen Time under Most Used. Battery settings give a second view. How to read both and see further back.
 - [Screen Time categories explained](https://screentimehistory.com/screen-time-categories/): Screen Time groups apps into categories like Social, Games and Entertainment, based on the App Store. How to see time by category and why an app lands where it does.
 - [How to see how many notifications you get on iPhone and Mac](https://screentimehistory.com/screen-time-notifications-count/): Screen Time counts notifications per app. On iPhone it's under Daily Average > Notifications; on Mac, System Settings > Screen Time > Notifications.
+- [Screen Time website history: what it shows and where](https://screentimehistory.com/screen-time-website-history/): Screen Time lists websites you spent time on, with minutes per site, but it isn't a full browsing history. Where to find it on iPhone and Mac and its limits.
+- [Screen Time graph and chart explained](https://screentimehistory.com/screen-time-graph-explained/): What the bars, colors, dotted average line and hourly chart in Screen Time mean on iPhone and Mac, and why the numbers sometimes don't add up.
+- [Screen time calculator: hours per year, life and more](https://screentimehistory.com/screen-time-calculator/): Turn your daily screen time into weekly, yearly and lifetime hours with simple formulas, worked examples and a quick table. Plus where to get an accurate daily number.
+- [Screen Time limits vs tracking: which do you need?](https://screentimehistory.com/screen-time-limits-vs-tracking/): Screen Time does two different jobs: reports that track usage and limits that restrict it. How each works, when limits help, and why tracking over time matters too.
+- [Who can see your Screen Time? Privacy explained](https://screentimehistory.com/screen-time-privacy-who-can-see/): Your Screen Time is visible on your own devices, to family organizers and parents for child accounts, and to apps only in limited ways. Apple says the sync is end-to-end encrypted.
 
 ### Exporting Screen Time data
 
@@ -99,6 +106,9 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [How to export Screen Time data on a Mac](https://screentimehistory.com/export-screen-time-data-mac/): Mac Screen Time has no export button. You can copy the report by hand, query the system database with sqlite3 after granting Full Disk Access, or use an app.
 - [Can you export Screen Time to CSV?](https://screentimehistory.com/screen-time-csv-export/): Apple's Screen Time has no CSV export. On a Mac you can build one with sqlite3 from knowledgeC.db; on iPhone, use screenshots and a manual log.
 - [knowledgeC.db and Screen Time on Mac, explained](https://screentimehistory.com/knowledgec-db-screen-time/): knowledgeC.db is a macOS SQLite database that records app usage behind Screen Time. Where it is, how to read it safely, and why it holds only a few weeks.
+- [Track Screen Time in a spreadsheet (Excel or Google Sheets)](https://screentimehistory.com/screen-time-spreadsheet/): A simple spreadsheet layout and formulas to log your Screen Time in Excel, Numbers or Google Sheets, what to record each week, and how to fill it automatically on a Mac.
+- [Can you get Screen Time in Shortcuts or automations?](https://screentimehistory.com/screen-time-shortcuts-automation/): Apple's Shortcuts app has no built-in action that reads your Screen Time total. What you can automate instead, and the reliable ways to log usage over time.
+- [Where is the Screen Time database on Mac? (Biome and knowledgeC)](https://screentimehistory.com/screen-time-database-biome/): On recent macOS, Screen Time usage is stored in Biome streams under ~/Library/Biome as well as knowledgeC.db. Where the files are, what format they use, and how long they keep data.
 
 ### When Screen Time resets, disappears or looks wrong
 

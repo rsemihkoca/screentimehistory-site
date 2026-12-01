@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is the Screen Time database on Mac? (Biome and knowledgeC) · Screen Time History</title>
+<meta name="description" content="On recent macOS, Screen Time usage is stored in Biome streams under ~/Library/Biome as well as knowledgeC.db. Where the files are, what format they use, and how long they keep data.">
+<link rel="canonical" href="https://screentimehistory.com/screen-time-database-biome/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/screen-time-database-biome/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/screen-time-database-biome/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Where is the Screen Time database on Mac? (Biome and knowledgeC) · Screen Time History">
+<meta property="og:description" content="On recent macOS, Screen Time usage is stored in Biome streams under ~/Library/Biome as well as knowledgeC.db. Where the files are, what format they use, and how long they keep data.">
+<meta property="og:url" content="https://screentimehistory.com/screen-time-database-biome/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Where is the Screen Time database on Mac? (Biome and knowledgeC)",
+ "description": "On recent macOS, Screen Time usage is stored in Biome streams under ~/Library/Biome as well as knowledgeC.db. Where the files are, what format they use, and how long they keep data.",
+ "inLanguage": "en",
+ "url": "https://screentimehistory.com/screen-time-database-biome/",
+ "mainEntityOfPage": "https://screentimehistory.com/screen-time-database-biome/",
+ "dateModified": "2026-12-02",
+ "datePublished": "2026-12-02",
+ "about": "Where is Screen Time data stored on a Mac?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "en",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why does Screen Time on Mac need Full Disk Access to be read?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both knowledgeC.db and Biome are in protected locations. Full Disk Access is the only way macOS allows an app or Terminal to read them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Biome data sent to Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Biome is local on-device storage. Screen Time's sync between your own devices is end-to-end encrypted, according to Apple's iCloud data security overview. See who can see your Screen Time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I export from Biome to CSV?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only with third-party parsers or scripts, and they need updating when Apple changes the format. Screen Time CSV export shows the knowledgeC.db route."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "FAQ",
+   "item": "https://screentimehistory.com/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Where is the Screen Time database on Mac? (Biome and knowledgeC)",
+   "item": "https://screentimehistory.com/screen-time-database-biome/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/faq/">FAQ</a> &rsaquo; Where is the Screen Time database on Mac? (Biome and knowledgeC)</nav>
+<hr>
+<main>
+<article>
+<h1>Where is the Screen Time database on Mac? (Biome and knowledgeC)</h1>
+<p><small>Updated <time datetime="2026-12-02">2026-12-02</time></small></p>
+<p><b>Screen Time on a Mac is built from two kinds of local storage: the older knowledgeC.db SQLite database and the newer Biome streams under <code>~/Library/Biome</code>.</b> Since macOS 13 Apple has moved more usage data into Biome, which uses an undocumented binary format (often called SEGB) rather than SQLite. Both are protected by macOS and need Full Disk Access to read, and both keep only about the same few weeks as the Screen Time report.</p>
+<h2>The two stores</h2>
+<p><b>knowledgeC.db</b> (<code>~/Library/Application Support/Knowledge/knowledgeC.db</code>): a SQLite database with an <code>ZOBJECT</code> table of events like <code>/app/usage</code> and <code>/app/webUsage</code>. It's readable with the <code>sqlite3</code> tool and well described in forensic write-ups. <a href="/knowledgec-db-screen-time/">knowledgeC.db explained</a> covers it in detail.</p>
+<p><b>Biome</b> (<code>~/Library/Biome/</code>): a newer framework Apple uses for many kinds of on-device events. App usage is recorded in a stream called <code>App.InFocus</code>, under <code>~/Library/Biome/streams/</code>. Each stream is a folder of segment files rather than one database. There's also <code>~/Library/Biome/sync/</code>, which holds information about the other devices that sync with this Mac.</p>
+<h2>What changed and why it matters</h2>
+<p>Researchers and open-source tools have documented the shift: on recent macOS versions, usage synced from an iPhone through Share Across Devices is no longer written to knowledgeC.db but to Biome, in a <code>remote</code> subfolder of the <code>App.InFocus</code> stream (one folder per synced device). See, for example, Magnet Forensics' <a href="https://www.magnetforensics.com/blog/event-snapshots-in-magnet-axiom/Context" rel="nofollow noopener">write-up on SEGB and Biome</a> and this <a href="https://gist.github.com/0xdevalias/38cfc92278f85ae89a46f0c156208fd5" rel="nofollow noopener">collection of notes on accessing Screen Time data</a>.</p>
+<p>In practice:</p>
+<ul>
+<li>A query on knowledgeC.db that once returned your iPhone usage may now return only Mac usage, or nothing.</li>
+<li>Biome files can't be opened with <code>sqlite3</code>; you need a parser that understands the segment format.</li>
+<li>Exactly which stream holds what, and where, varies between macOS versions.</li>
+</ul>
+<h2>How to look at the files yourself</h2>
+<ol>
+<li>Open <b>Apple menu &gt; System Settings &gt; Privacy &amp; Security &gt; Full Disk Access</b> and turn it on for <b>Terminal</b>. Quit and reopen Terminal.</li>
+<li>List the streams: <code>ls ~/Library/Biome/streams/restricted/ ~/Library/Biome/streams/public/ 2&gt;/dev/null</code></li>
+<li>Look for an <code>App.InFocus</code> folder and, inside it, <code>local</code> (this Mac) and <code>remote</code> (synced devices).</li>
+<li>Copy the folder somewhere of your own before experimenting: <code>cp -R ~/Library/Biome/streams/restricted/App.InFocus ~/biome-copy/</code></li>
+<li>Turn Full Disk Access for Terminal off when you're done.</li>
+</ol>
+<p>To decode the records you'll need a third-party SEGB parser. Treat the output as approximate: tool maintainers note that foreground durations are reconstructed and may not match the Screen Time report exactly.</p>
+<p>Never edit or delete files in <code>~/Library/Biome</code> or the Knowledge folder. That can break Screen Time and other system features.</p>
+<h2>How long Biome keeps Screen Time data</h2>
+<p>About the same as Screen Time itself: a few weeks. Biome isn't a long-term archive; old segments are pruned automatically. If you want months or years of history, it has to be copied out regularly before it's removed. See <a href="/how-far-back-does-screen-time-go/">how far back Screen Time goes</a>.</p>
+<h2>Is there a Screen Time database on iPhone?</h2>
+<p>Yes, iOS uses similar stores, but they're not accessible on a normal iPhone. The practical way to work with iPhone usage is on a Mac, after it syncs there with Share Across Devices.</p>
+<h2>Common questions</h2>
+<h3>Why does Screen Time on Mac need Full Disk Access to be read?</h3>
+<p>Both knowledgeC.db and Biome are in protected locations. Full Disk Access is the only way macOS allows an app or Terminal to read them.</p>
+<h3>Is Biome data sent to Apple?</h3>
+<p>Biome is local on-device storage. Screen Time's sync between your own devices is end-to-end encrypted, according to Apple's <a href="https://support.apple.com/102651" rel="nofollow noopener">iCloud data security overview</a>. See <a href="/screen-time-privacy-who-can-see/">who can see your Screen Time</a>.</p>
+<h3>Can I export from Biome to CSV?</h3>
+<p>Only with third-party parsers or scripts, and they need updating when Apple changes the format. <a href="/screen-time-csv-export/">Screen Time CSV export</a> shows the knowledgeC.db route.</p>
+<h2>Where Screen Time History helps</h2>
+<p><a href="/">Screen Time History</a> is a Mac app that reads Screen Time data with Full Disk Access and follows these storage changes for you. It keeps every day from the day it's installed, including your iPhone when Share Across Devices is on, and exports per-app, per-day data. It can't recover days the system already pruned.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Apple&#x27;s Screen Time keeps about four weeks. Screen Time History is a Mac app that keeps every day from the day you install it, iPhone included through Share Across Devices, so you can look back by week, month and year and export it.</p>
+<p><a href="/"><b>About the app</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Download for Mac</a> <small>(macOS 14 or later)</small></p>
+</aside>
+<nav>
+<h2>Related questions</h2>
+<ul>
+<li><a href="/knowledgec-db-screen-time/">knowledgeC.db and Screen Time on Mac, explained</a></li>
+<li><a href="/screen-time-csv-export/">Can you export Screen Time to CSV?</a></li>
+<li><a href="/export-screen-time-data-mac/">How to export Screen Time data on a Mac</a></li>
+<li><a href="/how-far-back-does-screen-time-go/">How far back does Screen Time go on iPhone and Mac?</a></li>
+<li><a href="/screen-time-shortcuts-automation/">Can you get Screen Time in Shortcuts or automations?</a></li>
+</ul>
+</nav>
+</main>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Privacy</a> &middot; Not affiliated with Apple.</small>
+</body>
+</html>

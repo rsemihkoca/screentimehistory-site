@@ -12,7 +12,9 @@
         "keep-screen-time-history-forever",
         "see-last-week-screen-time",
         "see-screen-time-yesterday",
-        "see-screen-time-specific-day"
+        "see-screen-time-specific-day",
+        "see-child-screen-time-history",
+        "ipad-screen-time-history"
       ]
     },
     {
@@ -36,7 +38,12 @@
         "reduce-pickups",
         "most-used-apps-iphone",
         "screen-time-categories",
-        "screen-time-notifications-count"
+        "screen-time-notifications-count",
+        "screen-time-website-history",
+        "screen-time-graph-explained",
+        "screen-time-calculator",
+        "screen-time-limits-vs-tracking",
+        "screen-time-privacy-who-can-see"
       ]
     },
     {
@@ -45,7 +52,10 @@
         "export-screen-time-data-iphone",
         "export-screen-time-data-mac",
         "screen-time-csv-export",
-        "knowledgec-db-screen-time"
+        "knowledgec-db-screen-time",
+        "screen-time-spreadsheet",
+        "screen-time-shortcuts-automation",
+        "screen-time-database-biome"
       ]
     },
     {
