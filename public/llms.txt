@@ -132,6 +132,9 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [Screen time for students: separate study time from scrolling](https://screentimehistory.com/screen-time-students/): Most of a student's screen time is study. How to use Screen Time on iPhone and Mac to split study apps from leisure, see what interrupts study sessions, and track it over a semester.
 - [Screen time when you work from home: how to read it](https://screentimehistory.com/screen-time-remote-work/): Working remotely can mean 8 to 10 hours of Screen Time on a Mac before any leisure. How to separate work and personal time, spot workday phone checks and set an end-of-day boundary.
 - [How to set App Limits on iPhone (Time Allowances in iOS 27)](https://screentimehistory.com/app-limits-iphone/): Set daily app limits on iPhone with Time Allowances (iOS 27) or App Limits (iOS 26 and earlier), make them stick with a passcode, and check they worked.
+- [How to check app usage on iPhone: 4 places iOS records it](https://screentimehistory.com/app-usage-iphone/): Your iPhone records app usage in four places: Screen Time for time, Battery for energy, iPhone Storage for last used, and App Privacy Report for data access.
+- [Does Apple Watch have Screen Time? What it tracks and what it doesn't](https://screentimehistory.com/apple-watch-screen-time/): Apple documents Screen Time controls and a report for a child's managed Apple Watch, but no usage report for your own watch. What you can see and set.
+- [How much time do I spend on my phone? Find it and what it adds up to](https://screentimehistory.com/how-much-time-on-my-phone/): Find your phone time in Settings > Screen Time in seconds, make sure it's phone only, and see what your daily number adds up to over a week and a year.
 
 ### Exporting Screen Time data
 
@@ -165,6 +168,7 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [Screen Time reset after an iOS update? What happened](https://screentimehistory.com/screen-time-reset-after-ios-update/): An iOS update shouldn't erase Screen Time, but people do report empty or wrong reports afterward. How to tell a display glitch from real data loss, and what to try.
 - [Screen Time after travel and time zone changes](https://screentimehistory.com/screen-time-time-zone-travel/): Screen Time uses your device's local clock, so crossing time zones can make a day look too short or too long and shift limits. What to expect and how to fix it.
 - [Forgot your Screen Time passcode? How to reset it with your Apple Account](https://screentimehistory.com/forgot-screen-time-passcode/): Reset a forgotten Screen Time passcode the official way with your Apple Account on iPhone, iPad and Mac, how parents reset a child's, and what if it fails.
+- [Battery usage vs Screen Time: why the numbers don't match](https://screentimehistory.com/battery-usage-vs-screen-time/): Settings > Battery measures energy; Screen Time measures time in apps, by day and across devices. Why the numbers differ and which one to trust.
 
 ### Screen Time on Mac
 
@@ -199,6 +203,8 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [How to see how much time you spend on Reddit](https://screentimehistory.com/reddit-screen-time/): Reddit has no time-spent screen, so use Apple's Screen Time. How to add up the Reddit app and reddit.com, set one limit for both, and spot your Reddit hours.
 - [Safari screen time: see time per website on iPhone and Mac](https://screentimehistory.com/safari-screen-time/): Screen Time shows Safari as one app and each site you visit by domain. How to see which websites take your time, limit a single site, and why the totals differ.
 - [Chrome screen time: see website time in Chrome on Mac and iPhone](https://screentimehistory.com/chrome-screen-time/): Screen Time always shows Google Chrome as an app, but per-website time in Chrome is patchy, especially on Mac. How to check it, limit sites, and fill the gaps.
+- [Discord screen time: how to see and limit it on iPhone and Mac](https://screentimehistory.com/discord-screen-time/): Discord has no built-in usage timer. See your Discord hours in Apple's Screen Time on iPhone and Mac, why voice calls skew it, and what Family Center shows.
+- [Spotify screen time: why listening barely shows up](https://screentimehistory.com/spotify-screen-time/): Screen Time only counts Spotify while it's on screen, so background listening hardly registers. How to see Spotify time and your real listening minutes.
 
 ### Digital wellbeing
 
@@ -209,3 +215,7 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [Digital detox: does it work, and how to do one you can measure](https://screentimehistory.com/digital-detox/): What research says about digital detox breaks, why results are mixed, and a step-by-step plan using Screen Time to set one up and check it lasted.
 - [The 20-20-20 rule for eye strain: how it works and how to remember it](https://screentimehistory.com/20-20-20-rule/): Every 20 minutes, look 20 feet away for 20 seconds. What eye doctors and research say about the 20-20-20 rule, and how to make it a habit on iPhone and Mac.
 - [How to reduce screen time: 12 changes that work on iPhone and Mac](https://screentimehistory.com/how-to-reduce-screen-time/): Twelve practical ways to reduce screen time on iPhone, iPad and Mac, from Time Allowances and grayscale to fewer notifications, and how to check what worked.
+- [Screen Time Communication Limits: how parents set them up](https://screentimehistory.com/communication-limits/): Communication Limits (Allowed Contacts in iOS 27) let parents choose who a child can call, FaceTime and message. Apple's steps for iPhone and Mac.
+- [Does screen time affect sleep? What the research says](https://screentimehistory.com/screen-time-and-sleep/): A plain summary of peer-reviewed studies on daily screen time and sleep in teens and adults, what they can and can't prove, and how to read your own data.
+- [Screen Time Downtime: where it went in iOS 27 and how to set it](https://screentimehistory.com/screen-time-downtime/): In iOS 27, Downtime became Screen Time Schedule with time windows. How to set it up on iPhone and Mac, the iOS 26 Downtime steps, and fixes.
+- [Screen Time with Family Sharing: setup steps for parents](https://screentimehistory.com/screen-time-family-sharing/): How to manage a child's Screen Time from your own iPhone or Mac with Family Sharing: Apple's steps for iOS 27 and iOS 26, and what parents can see.

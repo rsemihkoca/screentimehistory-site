@@ -1,6 +1,8 @@
 20-20-20-rule/index.html
 activitywatch-alternative-mac/index.html
 app-limits-iphone/index.html
+app-usage-iphone/index.html
+apple-watch-screen-time/index.html
 average-phone-screen-time/index.html
 average-screen-time-adults/index.html
 average-screen-time-by-age/index.html
@@ -9,17 +11,20 @@ average-screen-time-uk/index.html
 average-screen-time-us/index.html
 average-screen-time/index.html
 average-social-media-screen-time/index.html
+battery-usage-vs-screen-time/index.html
 best-screen-time-app-iphone/index.html
 best-screen-time-app-mac/index.html
 change-screen-time-settings-mac/index.html
 chrome-screen-time/index.html
 clear-screen-time-ipad/index.html
+communication-limits/index.html
 compare-screen-time-months/index.html
 daily-average-screen-time-explained/index.html
 delete-screen-time-history/index.html
 delete-screen-time-one-app/index.html
 digital-detox/index.html
 digital-wellbeing-iphone/index.html
+discord-screen-time/index.html
 doomscrolling/index.html
 dopamine-detox/index.html
 es/average-screen-time/index.html
@@ -62,6 +67,7 @@ forgot-screen-time-passcode/index.html
 free-screen-time-app/index.html
 good-daily-screen-time/index.html
 how-far-back-does-screen-time-go/index.html
+how-much-time-on-my-phone/index.html
 how-to-check-screen-time-on-mac/index.html
 how-to-reduce-screen-time/index.html
 instagram-screen-time/index.html
@@ -118,6 +124,7 @@ rescuetime-alternative-mac/index.html
 roblox-screen-time/index.html
 safari-screen-time/index.html
 screen-time-30-day-challenge/index.html
+screen-time-and-sleep/index.html
 screen-time-backup/index.html
 screen-time-before-bed/index.html
 screen-time-by-app/index.html
@@ -126,6 +133,8 @@ screen-time-calculator/index.html
 screen-time-categories/index.html
 screen-time-csv-export/index.html
 screen-time-database-biome/index.html
+screen-time-downtime/index.html
+screen-time-family-sharing/index.html
 screen-time-for-work-mac/index.html
 screen-time-goals-tracking/index.html
 screen-time-graph-explained/index.html
@@ -183,6 +192,7 @@ sitemap-es.xml
 sitemap-pt-br.xml
 sitemap-tr.xml
 snapchat-screen-time/index.html
+spotify-screen-time/index.html
 stayfree-iphone-alternative/index.html
 tiktok-screen-time/index.html
 timing-app-alternative/index.html

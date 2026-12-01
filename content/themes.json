@@ -76,7 +76,10 @@
         "screen-time-before-bed",
         "screen-time-students",
         "screen-time-remote-work",
-        "app-limits-iphone"
+        "app-limits-iphone",
+        "app-usage-iphone",
+        "apple-watch-screen-time",
+        "how-much-time-on-my-phone"
       ]
     },
     {
@@ -113,7 +116,8 @@
         "screen-time-new-iphone",
         "screen-time-reset-after-ios-update",
         "screen-time-time-zone-travel",
-        "forgot-screen-time-passcode"
+        "forgot-screen-time-passcode",
+        "battery-usage-vs-screen-time"
       ]
     },
     {
@@ -151,7 +155,9 @@
         "facebook-screen-time",
         "reddit-screen-time",
         "safari-screen-time",
-        "chrome-screen-time"
+        "chrome-screen-time",
+        "discord-screen-time",
+        "spotify-screen-time"
       ]
     },
     {
@@ -163,7 +169,11 @@
         "phone-addiction-test",
         "digital-detox",
         "20-20-20-rule",
-        "how-to-reduce-screen-time"
+        "how-to-reduce-screen-time",
+        "communication-limits",
+        "screen-time-and-sleep",
+        "screen-time-downtime",
+        "screen-time-family-sharing"
       ]
     }
   ]
