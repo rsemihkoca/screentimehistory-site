@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac&#x27;te knowledgeC.db ve Ekran Süresi verileri · Screen Time History</title>
+<meta name="description" content="knowledgeC.db, Ekran Süresi&#x27;nin arkasındaki uygulama kullanımını tutan macOS SQLite veritabanıdır. Nerede durur, nasıl okunur, neden birkaç hafta tutar?">
+<link rel="canonical" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Mac&#x27;te knowledgeC.db ve Ekran Süresi verileri · Screen Time History">
+<meta property="og:description" content="knowledgeC.db, Ekran Süresi&#x27;nin arkasındaki uygulama kullanımını tutan macOS SQLite veritabanıdır. Nerede durur, nasıl okunur, neden birkaç hafta tutar?">
+<meta property="og:url" content="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="tr">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Mac'te knowledgeC.db ve Ekran Süresi verileri",
+ "description": "knowledgeC.db, Ekran Süresi'nin arkasındaki uygulama kullanımını tutan macOS SQLite veritabanıdır. Nerede durur, nasıl okunur, neden birkaç hafta tutar?",
+ "inLanguage": "tr",
+ "url": "https://screentimehistory.com/tr/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/tr/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "knowledgeC.db nedir ve Ekran Süresi verilerini oradan nasıl okurum?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "tr",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "knowledgeC.db'yi Tam Disk Erişimi olmadan açabilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. macOS, Knowledge klasörünü korur; Terminal (veya herhangi bir uygulama) Tam Disk Erişimi verilene kadar \"Operation not permitted\" hatası alır. macOS'in Ekran Süresi verilerinin okunmasına izin verdiği tek yol budur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "knowledgeC.db'de Sistem Ayarları'ndakinden daha eski Ekran Süresi verisi var mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pratikte hayır. Aşağı yukarı aynı takvimle temizlenir, bu yüzden genellikle aylar değil birkaç hafta görürsünüz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "iPhone'da knowledgeC.db var mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOS'te benzer veritabanları var, ama normal bir iPhone'da bunlara erişilemez. Ne uygulamalar ne de kullanıcılar onları açabilir; bu yüzden bu verileri okumanın pratik yeri Mac'tir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Silebilir veya düzenleyebilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yapmayın. Sistem veritabanlarını düzenlemek Ekran Süresi'ni veya başka özellikleri bozabilir ve hiçbir kazancı yoktur. Yalnızca kopyalar üzerinde çalışın."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "SSS",
+   "item": "https://screentimehistory.com/tr/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Mac'te knowledgeC.db ve Ekran Süresi verileri",
+   "item": "https://screentimehistory.com/tr/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/tr/faq/">SSS</a> &rsaquo; Mac&#x27;te knowledgeC.db ve Ekran Süresi verileri</nav>
+<hr>
+<main>
+<article>
+<h1>Mac&#x27;te knowledgeC.db ve Ekran Süresi verileri</h1>
+<p><small>Güncellendi <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.db, macOS'in hangi uygulamanın ne zaman kullanıldığı gibi etkinlikleri kaydettiği bir SQLite veritabanıdır.</b> Kullanıcıya ait kopyası <code>~/Library/Application Support/Knowledge/knowledgeC.db</code> konumundadır ve Ekran Süresi'nin veri kaynaklarından biridir. Terminal'e Tam Disk Erişimi verdikten sonra yerleşik <code>sqlite3</code> aracıyla, tercihen bir kopyası üzerinde okuyabilirsiniz. Belgelenmemiştir, Ekran Süresi raporuyla aşağı yukarı aynı dört haftayı kapsar ve yeni macOS sürümlerinde kullanım verilerinin çoğu Biome adlı daha yeni bir depoya taşınmıştır.</p>
+<h2>Nerede durur, içinde ne var</h2>
+<p>Dosya, kullanıcı Library klasörünüzde, son yazılanları tutan <code>-wal</code> ve <code>-shm</code> uzantılı yardımcı dosyaların yanında durur. Ana tablo <code>ZOBJECT</code>'tir. Her satır, başlangıç ve bitiş zamanı olan bir olaydır ve olayın türünü belirten bir "stream" adı taşır. Ekran Süresi için önemli olanlar:</p>
+<ul>
+<li><code>/app/usage</code>: hangi uygulamanın ön planda olduğu; <code>ZVALUESTRING</code> paket kimliğini tutar (örneğin <code>com.apple.Safari</code>).</li>
+<li><code>/app/webUsage</code>: tarayıcılar için kaydedilen web sitesi süresi.</li>
+</ul>
+<p><code>ZSTARTDATE</code> ve <code>ZENDDATE</code>, Mac mutlak zamanıyla tutulur: 1 Ocak 2001'den bu yana geçen saniye. Unix zamanına çevirmek için 978307200 ekleyin. <code>ZSOURCE</code> sütunu, aygıt kimliği de içeren <code>ZSOURCE</code> tablosuna işaret eder; böylece diğer aygıtlardan eşzamanlanan satırlar ayırt edilebilir.</p>
+<p>Bir de <code>/private/var/db/CoreDuet/Knowledge/</code> altında daha sıkı korunan sistem genelinde bir kopya bulunur. Kendi kullanımınız için bakmanız gereken, Library klasörünüzdeki kopyadır.</p>
+<h2>Güvenle nasıl okunur</h2>
+<ol>
+<li><b>Apple menüsü &gt; Sistem Ayarları &gt; Gizlilik ve Güvenlik &gt; Tam Disk Erişimi</b>'ni açın ve <b>Terminal</b> için etkinleştirin. Terminal'den çıkıp yeniden açın.</li>
+<li>Veritabanını ve yardımcı dosyalarını kendi klasörünüze kopyalayın: <code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>Kopyayı açın: <code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>Mac'inizin kaydettiği stream'leri listeleyin: <code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>Tarih aralığını kontrol edin: <code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>İşiniz bitince <code>.quit</code> yazın; artık gerekmiyorsa Terminal'in Tam Disk Erişimi'ni kapatın.</li>
+</ol>
+<p>Neden önce kopyalıyoruz: canlı dosya sistem tarafından kullanılıyor. Bir kopyayı okumak ona karışmaz ve yanlışlıkla bir şeyi değiştirmezsiniz. <code>-wal</code> dosyasını da kopyalayın, yoksa en son kayıtlar eksik kalabilir.</p>
+<p>Uygulama ve gün bazında, tablo dosyası yazan hazır bir sorgu için <a href="/tr/screen-time-csv-export/">Ekran Süresi CSV dışa aktarma</a> sayfasına bakın.</p>
+<h2>Akılda tutulması gereken sınırlar</h2>
+<ul>
+<li><b>Aynı kısa dönem.</b> Kayıtlar kabaca Ekran Süresi'yle aynı takvimle, yaklaşık dört haftada bir temizlenir. Veritabanı gizli bir uzun dönem arşivi değildir ve silinmiş günler buradan kurtarılamaz.</li>
+<li><b>Biome.</b> macOS 13 ve iOS 16'dan bu yana Apple kullanım verilerinin çoğunu <code>~/Library/Biome</code> altında, belgelenmemiş bir biçimde Biome'a kaydediyor. Sürümünüze bağlı olarak <code>knowledgeC.db</code> Ekran Süresi raporunun gösterdiğinden daha az veri tutabilir veya bazı stream'ler boş olabilir.</li>
+<li><b>Belgelenmemiş ve değişken.</b> Apple tablo ve stream adlarını herhangi bir güncellemede değiştirebilir. Bugün çalışan bir sorgu bir güncellemeden sonra hiçbir şey döndürmeyebilir.</li>
+<li><b>Toplamlar her zaman tutmaz.</b> Ekran Süresi çakışan ve çok kısa oturumlara kendi kurallarını uygular; bu yüzden sizin toplamlarınız Apple'ın raporundan farklı çıkabilir.</li>
+<li><b>iPhone verileri.</b> iPhone kullanımı Mac'e yalnızca Tüm Aygıtlarla Paylaş açıkken ulaşır ve nerede saklandığı macOS sürümüne bağlıdır.</li>
+</ul>
+<h2>Sık sorulan sorular</h2>
+<h3>knowledgeC.db'yi Tam Disk Erişimi olmadan açabilir miyim?</h3>
+<p>Hayır. macOS, Knowledge klasörünü korur; Terminal (veya herhangi bir uygulama) Tam Disk Erişimi verilene kadar "Operation not permitted" hatası alır. macOS'in Ekran Süresi verilerinin okunmasına izin verdiği tek yol budur.</p>
+<h3>knowledgeC.db'de Sistem Ayarları'ndakinden daha eski Ekran Süresi verisi var mı?</h3>
+<p>Pratikte hayır. Aşağı yukarı aynı takvimle temizlenir, bu yüzden genellikle aylar değil birkaç hafta görürsünüz.</p>
+<h3>iPhone'da knowledgeC.db var mı?</h3>
+<p>iOS'te benzer veritabanları var, ama normal bir iPhone'da bunlara erişilemez. Ne uygulamalar ne de kullanıcılar onları açabilir; bu yüzden bu verileri okumanın pratik yeri Mac'tir.</p>
+<h3>Silebilir veya düzenleyebilir miyim?</h3>
+<p>Yapmayın. Sistem veritabanlarını düzenlemek Ekran Süresi'ni veya başka özellikleri bozabilir ve hiçbir kazancı yoktur. Yalnızca kopyalar üzerinde çalışın.</p>
+<h2>Screen Time History nerede işe yarar</h2>
+<p><a href="/">Screen Time History</a>, Ekran Süresi verilerini Tam Disk Erişimi ile okuyan bir Mac uygulamasıdır; sorgu yazmanız ya da biçim değişikliklerini takip etmeniz gerekmez. Yüklendiği günden itibaren her günü saklar (Tüm Aygıtlarla Paylaş açıksa iPhone dahil) ve sistemin zaten sildiği günleri geri getiremez.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Apple&#x27;ın Ekran Süresi yaklaşık dört haftayı saklar. Screen Time History, yüklediğiniz günden itibaren her günü saklayan bir Mac uygulamasıdır; Tüm Aygıtlarla Paylaş sayesinde iPhone verileri de dahil. Böylece geçmişinize hafta, ay ve yıl bazında bakabilir ve dışa aktarabilirsiniz.</p>
+<p><a href="/"><b>Uygulama hakkında</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Mac için indir</a> <small>(macOS 14 veya daha yenisi)</small></p>
+</aside>
+<nav>
+<h2>İlgili sorular</h2>
+<ul>
+<li><a href="/tr/screen-time-csv-export/">Ekran Süresi CSV olarak dışa aktarılabilir mi?</a></li>
+<li><a href="/tr/export-screen-time-data-mac/">Mac&#x27;te Ekran Süresi verileri nasıl dışa aktarılır?</a></li>
+<li><a href="/tr/mac-screen-time-history/">Mac&#x27;te Ekran Süresi geçmişi nasıl görülür?</a></li>
+<li><a href="/tr/how-far-back-does-screen-time-go/">Ekran Süresi geçmişi ne kadar geriye gider? (iPhone ve Mac)</a></li>
+<li><a href="/tr/keep-screen-time-history-forever/">Ekran Süresi geçmişini kalıcı olarak saklama</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Diğer diller: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Gizlilik</a> &middot; Apple ile bağlantılı değildir.</small>
+</body>
+</html>

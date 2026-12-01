@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekran Süresi CSV olarak dışa aktarılabilir mi? · Screen Time History</title>
+<meta name="description" content="Ekran Süresi&#x27;nde CSV dışa aktarma yok. Mac&#x27;te knowledgeC.db&#x27;den sqlite3 ile CSV oluşturabilirsiniz; iPhone&#x27;da ekran görüntüsü ve elle kayıt gerekir.">
+<link rel="canonical" href="https://screentimehistory.com/tr/screen-time-csv-export/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/screen-time-csv-export/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/screen-time-csv-export/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Ekran Süresi CSV olarak dışa aktarılabilir mi? · Screen Time History">
+<meta property="og:description" content="Ekran Süresi&#x27;nde CSV dışa aktarma yok. Mac&#x27;te knowledgeC.db&#x27;den sqlite3 ile CSV oluşturabilirsiniz; iPhone&#x27;da ekran görüntüsü ve elle kayıt gerekir.">
+<meta property="og:url" content="https://screentimehistory.com/tr/screen-time-csv-export/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="tr">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Ekran Süresi CSV olarak dışa aktarılabilir mi?",
+ "description": "Ekran Süresi'nde CSV dışa aktarma yok. Mac'te knowledgeC.db'den sqlite3 ile CSV oluşturabilirsiniz; iPhone'da ekran görüntüsü ve elle kayıt gerekir.",
+ "inLanguage": "tr",
+ "url": "https://screentimehistory.com/tr/screen-time-csv-export/",
+ "dateModified": "2026-12-01",
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "text": "Apple menüsü > Sistem Ayarları > Gizlilik ve Güvenlik > Tam Disk Erişimi'ni açın, Terminal için açın (listede yoksa + düğmesiyle ekleyin), sonra Terminal'den çıkıp yeniden açın."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "text": "Bir çalışma klasörü oluşturun: mkdir -p ~/Desktop/screentime-copy"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "text": "Canlı veritabanına hiç dokunmamak için veritabanını ve yanındaki dosyaları kopyalayın: cp ~/Library/Application\\ Support/Knowledge/knowledgeC.db ~/Desktop/screentime-copy/"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "text": "Kopyanın açıldığını kontrol edin: sqlite3 ~/Desktop/screentime-copy/knowledgeC.db \".tables\" komutu ZOBJECT ve ZSOURCE dahil tabloları listelemeli."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "text": "Aşağıdaki sorguyu CSV çıktısıyla çalıştırıp sonucu Masaüstü'nüzde bir dosyaya yazdırın."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "text": "screen-time.csv dosyasını Numbers'da veya Excel'de açın."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 7,
+   "text": "Artık gerekmiyorsa Terminal'in Tam Disk Erişimi'ni tekrar kapatın."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "SSS",
+   "item": "https://screentimehistory.com/tr/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Ekran Süresi CSV olarak dışa aktarılabilir mi?",
+   "item": "https://screentimehistory.com/tr/screen-time-csv-export/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/tr/faq/">SSS</a> &rsaquo; Ekran Süresi CSV olarak dışa aktarılabilir mi?</nav>
+<hr>
+<main>
+<article>
+<h1>Ekran Süresi CSV olarak dışa aktarılabilir mi?</h1>
+<p><small>Güncellendi <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Apple'ın Ekran Süresi'nden olmaz; ne CSV ne de başka bir dışa aktarma seçeneği var.</b> Mac'te, Terminal'e Tam Disk Erişimi verdikten sonra yerleşik <code>sqlite3</code> aracıyla <code>knowledgeC.db</code> sistem veritabanını sorgulayarak CSV'yi kendiniz oluşturabilirsiniz. Bu yalnızca son dört hafta kadarını kapsar ve rakamlar Apple'ın raporuyla birebir tutmayabilir. Mac yoksa tek yol, ekran görüntülerindeki rakamları bir tabloya elle girmektir.</p>
+<h2>Mac'te knowledgeC.db'den CSV oluşturma</h2>
+<ol>
+<li><b>Apple menüsü &gt; Sistem Ayarları &gt; Gizlilik ve Güvenlik &gt; Tam Disk Erişimi</b>'ni açın, <b>Terminal</b> için açın (listede yoksa <b>+</b> düğmesiyle ekleyin), sonra Terminal'den çıkıp yeniden açın.</li>
+<li>Bir çalışma klasörü oluşturun: <code>mkdir -p ~/Desktop/screentime-copy</code></li>
+<li>Canlı veritabanına hiç dokunmamak için veritabanını ve yanındaki dosyaları kopyalayın: <code>cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/Desktop/screentime-copy/</code></li>
+<li>Kopyanın açıldığını kontrol edin: <code>sqlite3 ~/Desktop/screentime-copy/knowledgeC.db ".tables"</code> komutu <code>ZOBJECT</code> ve <code>ZSOURCE</code> dahil tabloları listelemeli.</li>
+<li>Aşağıdaki sorguyu CSV çıktısıyla çalıştırıp sonucu Masaüstü'nüzde bir dosyaya yazdırın.</li>
+<li><code>screen-time.csv</code> dosyasını Numbers'da veya Excel'de açın.</li>
+<li>Artık gerekmiyorsa Terminal'in Tam Disk Erişimi'ni tekrar kapatın.</li>
+</ol>
+<p>Sorgu, uygulama kullanımını gün ve uygulama bazında toplar. Bu veritabanındaki zaman damgaları Mac mutlak zamanıdır, yani 1 Ocak 2001'den bu yana geçen saniyelerdir; 978307200 eklemek onları normal Unix zamanına çevirir:</p>
+<pre><code>sqlite3 -header -csv ~/Desktop/screentime-copy/knowledgeC.db "
+SELECT
+  date(o.ZSTARTDATE + 978307200, 'unixepoch', 'localtime') AS day,
+  o.ZVALUESTRING AS app,
+  ROUND(SUM(o.ZENDDATE - o.ZSTARTDATE) / 60.0, 1) AS minutes,
+  s.ZDEVICEID AS device
+FROM ZOBJECT o
+LEFT JOIN ZSOURCE s ON o.ZSOURCE = s.Z_PK
+WHERE o.ZSTREAMNAME = '/app/usage'
+GROUP BY day, app, device
+ORDER BY day, minutes DESC;
+" &gt; ~/Desktop/screen-time.csv</code></pre>
+<p><code>app</code>, <code>com.apple.Safari</code> gibi paket kimliğidir. Başka aygıtların verisi de varsa <code>device</code> sütunu farklı aygıtlardan gelen satırları ayırır. Web sitesi süresi ayrı bir akışta, <code>/app/webUsage</code> içinde durur; onu da aynı şekilde sorgulayabilirsiniz.</p>
+<h2>Sonucu dikkatli okuyun</h2>
+<ul>
+<li><b>Pencere kısa.</b> Veritabanı, raporla hemen hemen aynı takvimde temizlenir; yani elinize yaklaşık dört hafta geçer. Daha uzun bir geçmiş istiyorsanız sorguyu düzenli olarak tekrar çalıştırın ve her CSV'yi saklayın.</li>
+<li><b>Ekran Süresi'yle tutmayabilir.</b> macOS 13'ten bu yana Apple, kullanım verilerinin büyük kısmını Biome (<code>~/Library/Biome</code>) adlı, biçimi belgelenmemiş daha yeni bir depoya da kaydediyor. macOS sürümünüze göre <code>knowledgeC.db</code> bazı kullanımları içermeyebilir; çakışan veya çok kısa oturumlar da Apple'ın raporundakinden farklı sayılır.</li>
+<li><b>Çalışmayı bırakabilir.</b> Apple bu tabloları belgelemiyor ve bir güncelleme onları yeniden adlandırabilir ya da boşaltabilir. Sorgu hiçbir şey döndürmezse sürümünüzün hangi akışları sakladığını görmek için <code>SELECT DISTINCT ZSTREAMNAME FROM ZOBJECT;</code> komutunu çalıştırın.</li>
+<li><b>"Operation not permitted"</b> hatası, Terminal'in henüz Tam Disk Erişimi olmadığı ya da izni verdikten sonra Terminal'i yeniden başlatmadığınız anlamına gelir.</li>
+</ul>
+<p>Dosya hakkında daha fazla bilgi <a href="/tr/knowledgec-db-screen-time/">knowledgeC.db ve Ekran Süresi</a> sayfasında.</p>
+<h2>Mac yoksa: ekran görüntüleri ve elle kayıt</h2>
+<p>iPhone'da sorgulanacak bir dosya yok. Onun yerine:</p>
+<ul>
+<li><b>Ayarlar &gt; Ekran Süresi &gt; Günlük Ortalama</b>'yı (iOS 26 ve öncesinde: <b>Tüm Etkinlikleri Gör</b>) açın, her <b>Hafta</b> veya <b>Gün</b> görünümünün ve <b>En Sık Kullanılanlar</b> listesinin ekran görüntüsünü alın.</li>
+<li>Tarih, uygulama ve dakika sütunları olan bir tablo oluşturup değerleri girin. Canlı Metin ile rakamları doğrudan ekran görüntüsünden kopyalayabilirsiniz.</li>
+<li>Dosyayı Numbers'dan (<b>Dosya &gt; Şuraya Aktar &gt; CSV</b>) veya Google E-Tablolar'dan CSV olarak kaydedin.</li>
+</ul>
+<p>Günlük, uygulama bazında veri için zahmetli ama haftalık toplamlar için gayet yapılabilir. Ayrıca <b>Tüm Aygıtlarla Paylaş</b>'ı açarak iPhone kullanımınızın bir Mac'e ulaşmasını sağlayıp yukarıdaki yöntemi kullanabilirsiniz. <a href="/tr/export-screen-time-data-iphone/">iPhone'dan dışa aktarma</a> sayfasına bakın.</p>
+<h2>Screen Time History nerede işe yarar?</h2>
+<p><a href="/">Screen Time History</a>, aynı Ekran Süresi verisini Tam Disk Erişimi ile okuyan bir Mac uygulamasıdır; Terminal'e veya SQL'e ihtiyacınız olmaz. Yüklediğiniz günden itibaren her günü saklar, Tüm Aygıtlarla Paylaş açıksa iPhone'unuzu da içerir ve tüm geçmiş için günlük, uygulama bazında süreyi dışa aktarır. Apple'ın yüklemeden önce sildiği günleri dışa aktaramaz.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Apple&#x27;ın Ekran Süresi yaklaşık dört haftayı saklar. Screen Time History, yüklediğiniz günden itibaren her günü saklayan bir Mac uygulamasıdır; Tüm Aygıtlarla Paylaş sayesinde iPhone verileri de dahil. Böylece geçmişinize hafta, ay ve yıl bazında bakabilir ve dışa aktarabilirsiniz.</p>
+<p><a href="/"><b>Uygulama hakkında</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Mac için indir</a> <small>(macOS 14 veya daha yenisi)</small></p>
+</aside>
+<nav>
+<h2>İlgili sorular</h2>
+<ul>
+<li><a href="/tr/export-screen-time-data-mac/">Mac&#x27;te Ekran Süresi verileri nasıl dışa aktarılır?</a></li>
+<li><a href="/tr/knowledgec-db-screen-time/">Mac&#x27;te knowledgeC.db ve Ekran Süresi verileri</a></li>
+<li><a href="/tr/export-screen-time-data-iphone/">iPhone&#x27;da Ekran Süresi verileri nasıl dışa aktarılır?</a></li>
+<li><a href="/tr/keep-screen-time-history-forever/">Ekran Süresi geçmişini kalıcı olarak saklama</a></li>
+<li><a href="/tr/screen-time-by-app/">iPhone ve Mac&#x27;te uygulamalara göre ekran süresi nasıl görülür?</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Diğer diller: <a href="/screen-time-csv-export/" hreflang="en" lang="en">English</a> &middot; <a href="/pt-br/screen-time-csv-export/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Gizlilik</a> &middot; Apple ile bağlantılı değildir.</small>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac&#x27;te Ekran Süresi verileri nasıl dışa aktarılır? · Screen Time History</title>
+<meta name="description" content="Mac&#x27;te Ekran Süresi&#x27;nin dışa aktarma düğmesi yok. Raporu elle kopyalayın, Tam Disk Erişimi verip veritabanını sqlite3 ile sorgulayın veya bir uygulama kullanın.">
+<link rel="canonical" href="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Mac&#x27;te Ekran Süresi verileri nasıl dışa aktarılır? · Screen Time History">
+<meta property="og:description" content="Mac&#x27;te Ekran Süresi&#x27;nin dışa aktarma düğmesi yok. Raporu elle kopyalayın, Tam Disk Erişimi verip veritabanını sqlite3 ile sorgulayın veya bir uygulama kullanın.">
+<meta property="og:url" content="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="tr">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Mac'te Ekran Süresi verileri nasıl dışa aktarılır?",
+ "description": "Mac'te Ekran Süresi'nin dışa aktarma düğmesi yok. Raporu elle kopyalayın, Tam Disk Erişimi verip veritabanını sqlite3 ile sorgulayın veya bir uygulama kullanın.",
+ "inLanguage": "tr",
+ "url": "https://screentimehistory.com/tr/export-screen-time-data-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/tr/export-screen-time-data-mac/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Mac'teki Ekran Süresi verilerini nasıl dışa aktarırım?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "tr",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Terminal'e Tam Disk Erişimi vermek güvenli mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Terminal'de çalıştırdığınız her şeyin korumalı dosyaları okumasına izin verir; bu yüzden yalnızca ihtiyaç duyduğunuz süre boyunca verin ve sonra Gizlilik ve Güvenlik > Tam Disk Erişimi'nden kapatın. Veritabanının bir kopyasını sorgulamak Ekran Süresi verilerinizi değiştirmez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Eski verileri neden dışa aktaramıyorum?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Çünkü artık yoklar. Apple, Ekran Süresi verilerini yaklaşık dört hafta sonra hem rapordan hem de altta yatan kayıtlardan siler."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ekran Süresi'ni yalnızca tek bir uygulama için dışa aktarabilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet; veritabanı yönteminde sorguyu uygulamanın paket kimliğine (bundle identifier) göre filtreleyebilirsiniz. Sistem Ayarları'nda ise Göster açılır menüsünden uygulamayı seçip rakamlarını kopyalayın."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "SSS",
+   "item": "https://screentimehistory.com/tr/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Mac'te Ekran Süresi verileri nasıl dışa aktarılır?",
+   "item": "https://screentimehistory.com/tr/export-screen-time-data-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/tr/faq/">SSS</a> &rsaquo; Mac&#x27;te Ekran Süresi verileri nasıl dışa aktarılır?</nav>
+<hr>
+<main>
+<article>
+<h1>Mac&#x27;te Ekran Süresi verileri nasıl dışa aktarılır?</h1>
+<p><small>Güncellendi <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Sistem Ayarları Ekran Süresi'ni dışa aktaramıyor.</b> Mac'teki Ekran Süresi bölmesinde dışa aktarma, paylaşma ya da kaydetme seçeneği yok. Verileri almak için raporu elle kopyalayabilir, altta yatan veritabanını Terminal ile kendiniz okuyabilir ya da Ekran Süresi verilerini okuyan bir uygulama kullanabilirsiniz. Bunların hepsi yalnızca Apple'ın hâlâ sakladığı veriye, yani kabaca son dört haftaya ulaşır.</p>
+<h2>1. seçenek: raporu Sistem Ayarları'ndan kopyalayın</h2>
+<ol>
+<li><b>Apple menüsü &gt; Sistem Ayarları</b>'nı seçin ve kenar çubuğunda <b>Ekran Süresi</b>'ni tıklayın.</li>
+<li><b>Uygulama ve Web Sitesi Etkinliği</b>'ni tıklayın.</li>
+<li><b>Aygıt</b> açılır menüsünden bir aygıt ya da <b>Tüm Aygıtlar</b>'ı seçin.</li>
+<li>Gün ile hafta arasında geçiş için tarih açılır menüsünü, geriye gitmek için ok düğmelerini kullanın.</li>
+<li>Uygulamaları ya da kategorileri listelemek için grafiğin altındaki <b>Göster</b> açılır menüsünü kullanın.</li>
+<li>Ekran görüntüsü alın (<b>Shift-Command-4</b>, sonra pencerenin üzerinde sürükleyin) ya da rakamları bir tabloya yazın.</li>
+</ol>
+<p>Ekran Süresi'ndeki <b>Bildirimler</b> ve <b>Uyandırmalar</b> bölmeleri de aynı şekilde kopyalanabilir. Apple'ın <a href="https://support.apple.com/guide/mac-help/view-app-website-activity-settings-screen-mchle37ec855/mac" rel="nofollow noopener">View App &amp; Website Activity in Screen Time on Mac</a> sayfası her denetimi açıklıyor.</p>
+<p>Birkaç haftalık toplam için bu yeterli. Ancak birçok gün boyunca uygulama bazında rakam istiyorsanız yavaşlar.</p>
+<h2>2. seçenek: veritabanını kendiniz okuyun (ileri düzey)</h2>
+<p>macOS uygulama kullanımını sistem veritabanlarına kaydeder; en bilineni <code>~/Library/Application Support/Knowledge/knowledgeC.db</code> konumundaki <code>knowledgeC.db</code> dosyasıdır. Bu bir SQLite dosyası ve macOS'ta <code>sqlite3</code> komut satırı aracı hazır geliyor; yani dosyayı sorgulayıp çıktıyı kaydedebilirsiniz.</p>
+<p>Ana hatlarıyla:</p>
+<ul>
+<li><b>Sistem Ayarları &gt; Gizlilik ve Güvenlik &gt; Tam Disk Erişimi</b>'nde Terminal'e Tam Disk Erişimi verin. Bu olmadan macOS, Terminal'in dosyayı okumasını engeller.</li>
+<li>Veritabanını (ve yanındaki adı <code>-wal</code> ve <code>-shm</code> ile biten dosyaları) kendi oluşturduğunuz bir klasöre kopyalayın. Yalnızca kopya üzerinde çalışın.</li>
+<li>Uygulama başına günlük kullanımı toplayan bir sorgu çalıştırın ve 1 Ocak 2001'den itibaren saniye sayan zaman damgalarını dönüştürün.</li>
+</ul>
+<p>Örnek sorguyla birlikte tüm komutlar <a href="/tr/screen-time-csv-export/">Ekran Süresi CSV dışa aktarma</a> sayfasında. Tabloların ne anlama geldiği <a href="/tr/knowledgec-db-screen-time/">knowledgeC.db ve Ekran Süresi</a> sayfasında.</p>
+<p>Başlamadan önce sınırları bilin. Apple bu veritabanlarını belgelemiyor. macOS 13'ten bu yana kullanım verilerinin önemli bir kısmı Biome adlı daha yeni bir depoya da (<code>~/Library/Biome</code> altında) kaydediliyor; bu yüzden <code>knowledgeC.db</code> Ekran Süresi raporunun gösterdiği her şeyi içermeyebilir ve toplamlarınız Apple'ınkiyle tam olarak örtüşmeyebilir. Biçim her macOS güncellemesiyle değişebilir ve kayıtlar raporla aynı kısa pencereyi kapsar.</p>
+<h2>3. seçenek: Ekran Süresi verilerini okuyan bir uygulama</h2>
+<p>Tam Disk Erişimi olan bir uygulama okuma işini sizin yerinize yapabilir, her günü saklayıp daha sonra dışa aktarabilir. Tam Disk Erişimi gereklidir, çünkü macOS'ta herhangi bir uygulamanın Ekran Süresi verilerini okuyabilmesinin tek yolu budur.</p>
+<h2>iPhone'unuzu da dahil etmek</h2>
+<p>Mac'te iPhone kullanımınız yalnızca <b>Tüm Aygıtlarla Paylaş</b> hem iPhone'da (<b>Ayarlar &gt; Ekran Süresi</b>) hem de Mac'te (<b>Sistem Ayarları &gt; Ekran Süresi</b>) aynı Apple Hesabı ile açıksa bulunur. O zaman iPhone <b>Aygıt</b> açılır menüsünde görünür ve kullanım verileri Mac'te erişilebilir olur. Bkz. <a href="/tr/export-screen-time-data-iphone/">iPhone'dan dışa aktarma</a>.</p>
+<h2>Sık sorulan sorular</h2>
+<h3>Terminal'e Tam Disk Erişimi vermek güvenli mi?</h3>
+<p>Terminal'de çalıştırdığınız her şeyin korumalı dosyaları okumasına izin verir; bu yüzden yalnızca ihtiyaç duyduğunuz süre boyunca verin ve sonra <b>Gizlilik ve Güvenlik &gt; Tam Disk Erişimi</b>'nden kapatın. Veritabanının bir kopyasını sorgulamak Ekran Süresi verilerinizi değiştirmez.</p>
+<h3>Eski verileri neden dışa aktaramıyorum?</h3>
+<p>Çünkü artık yoklar. Apple, Ekran Süresi verilerini yaklaşık dört hafta sonra hem rapordan hem de altta yatan kayıtlardan siler.</p>
+<h3>Ekran Süresi'ni yalnızca tek bir uygulama için dışa aktarabilir miyim?</h3>
+<p>Evet; veritabanı yönteminde sorguyu uygulamanın paket kimliğine (bundle identifier) göre filtreleyebilirsiniz. Sistem Ayarları'nda ise <b>Göster</b> açılır menüsünden uygulamayı seçip rakamlarını kopyalayın.</p>
+<h2>Screen Time History nerede işe yarar?</h2>
+<p><a href="/">Screen Time History</a>, macOS 14 veya daha yenisi için bir Mac uygulamasıdır. Ekran Süresi verilerini Tam Disk Erişimi ile okur, yüklendiği günden itibaren her günü saklar (Tüm Aygıtlarla Paylaş açıksa iPhone dahil) ve tüm geçmiş için günlük, uygulama başına süreyi dışa aktarır. Siz yüklemeden önce Apple'ın sildiği günleri dışa aktaramaz.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Apple&#x27;ın Ekran Süresi yaklaşık dört haftayı saklar. Screen Time History, yüklediğiniz günden itibaren her günü saklayan bir Mac uygulamasıdır; Tüm Aygıtlarla Paylaş sayesinde iPhone verileri de dahil. Böylece geçmişinize hafta, ay ve yıl bazında bakabilir ve dışa aktarabilirsiniz.</p>
+<p><a href="/"><b>Uygulama hakkında</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Mac için indir</a> <small>(macOS 14 veya daha yenisi)</small></p>
+</aside>
+<nav>
+<h2>İlgili sorular</h2>
+<ul>
+<li><a href="/tr/screen-time-csv-export/">Ekran Süresi CSV olarak dışa aktarılabilir mi?</a></li>
+<li><a href="/tr/knowledgec-db-screen-time/">Mac&#x27;te knowledgeC.db ve Ekran Süresi verileri</a></li>
+<li><a href="/tr/export-screen-time-data-iphone/">iPhone&#x27;da Ekran Süresi verileri nasıl dışa aktarılır?</a></li>
+<li><a href="/tr/mac-screen-time-history/">Mac&#x27;te Ekran Süresi geçmişi nasıl görülür?</a></li>
+<li><a href="/tr/keep-screen-time-history-forever/">Ekran Süresi geçmişini kalıcı olarak saklama</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Diğer diller: <a href="/export-screen-time-data-mac/" hreflang="en" lang="en">English</a> &middot; <a href="/pt-br/export-screen-time-data-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Gizlilik</a> &middot; Apple ile bağlantılı değildir.</small>
+</body>
+</html>
