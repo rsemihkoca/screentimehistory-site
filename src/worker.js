@@ -1,6 +1,10 @@
 // Serves the static site and:
 //  - POST /api/feedback: the site's feedback form, emailed through Cloudflare Email Routing
 //    (destination is the FEEDBACK_TO secret, not in this repo).
+//  - Content pages (question pages in 26 languages, sitemaps, llms.txt) live in D1 table `pages`
+//    and are served when no static asset matches. They are published with POST /api/_ingest
+//    (header X-Ingest-Key = INGEST_KEY secret) by scripts/publish_pages.py, so thousands of pages
+//    don't need an asset deploy.
 //  - Visit counting for backlink attribution: each page view and download writes one row to
 //    D1 (database "sth-visits", table visits): source (?ref= tag or referring host), path,
 //    country, device. No cookies, no IP addresses.
@@ -20,7 +24,12 @@ export default {
       ctx.waitUntil(track(env, request, url, "feedback", res.status));
       return res;
     }
-    const res = await env.ASSETS.fetch(request);
+    if (url.pathname === "/api/_ingest") return ingest(request, env);
+    let res = await env.ASSETS.fetch(request);
+    if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
+      const page = await fromD1(env, url, request);
+      if (page) res = page;
+    }
     const type = res.headers.get("Content-Type") || "";
     if (request.method === "GET" && (type.includes("text/html") || url.pathname.startsWith("/download/"))) {
       ctx.waitUntil(track(env, request, url, url.pathname.startsWith("/download/") ? "download" : "view", res.status));
@@ -28,6 +37,42 @@ export default {
     return res;
   },
 };
+
+async function fromD1(env, url, request) {
+  if (!env.DB) return null;
+  let path = url.pathname;
+  // /slug -> /slug/ (pages are stored with a trailing slash, like the static html_handling)
+  const last = path.split("/").pop();
+  if (!path.endsWith("/") && !last.includes(".")) {
+    const row = await env.DB.prepare("SELECT 1 FROM pages WHERE path = ?").bind(path + "/").first();
+    return row ? Response.redirect(new URL(path + "/" + url.search, url), 301) : null;
+  }
+  const cache = caches.default;
+  const key = new Request(url.origin + path, { method: "GET" });
+  let hit = await cache.match(key);
+  if (hit) return request.method === "HEAD" ? new Response(null, hit) : hit;
+  const row = await env.DB.prepare("SELECT ctype, body, updated FROM pages WHERE path = ?").bind(path).first();
+  if (!row) return null;
+  const res = new Response(row.body, { headers: {
+    "Content-Type": row.ctype, "Cache-Control": "public, max-age=600", "Last-Modified": new Date(row.updated).toUTCString() } });
+  await cache.put(key, res.clone());
+  return request.method === "HEAD" ? new Response(null, res) : res;
+}
+
+async function ingest(request, env) {
+  if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  if (!env.INGEST_KEY || request.headers.get("X-Ingest-Key") !== env.INGEST_KEY) return new Response("Forbidden", { status: 403 });
+  const { pages = [], remove = [] } = await request.json();
+  const now = new Date().toISOString();
+  const stmts = pages.map(p => env.DB.prepare(
+    "INSERT INTO pages (path, ctype, body, updated) VALUES (?,?,?,?) ON CONFLICT(path) DO UPDATE SET ctype=excluded.ctype, body=excluded.body, updated=excluded.updated"
+  ).bind(p.path, p.ctype || "text/html; charset=utf-8", p.body, now));
+  for (const path of remove) stmts.push(env.DB.prepare("DELETE FROM pages WHERE path = ?").bind(path));
+  if (stmts.length) await env.DB.batch(stmts);
+  const cache = caches.default;
+  await Promise.all([...pages.map(p => p.path), ...remove].map(p => cache.delete(new Request(new URL(request.url).origin + p))));
+  return Response.json({ ok: true, upserted: pages.length, removed: remove.length });
+}
 
 async function track(env, request, url, kind, status) {
   if (!env.DB) return;
