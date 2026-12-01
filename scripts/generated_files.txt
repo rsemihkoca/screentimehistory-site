@@ -58,8 +58,11 @@ how-to-check-screen-time-on-mac/index.html
 ipad-screen-time-history/index.html
 ipad-screen-time-not-working/index.html
 iphone-pickups/index.html
+iphone-vs-mac-screen-time/index.html
 keep-screen-time-history-forever/index.html
 knowledgec-db-screen-time/index.html
+late-night-screen-time/index.html
+mac-screen-time-by-app/index.html
 mac-screen-time-history/index.html
 monthly-screen-time-report/index.html
 most-used-apps-iphone/index.html
@@ -99,6 +102,8 @@ reduce-pickups/index.html
 reduce-screen-time-measure-first/index.html
 rescuetime-alternative-mac/index.html
 screen-time-30-day-challenge/index.html
+screen-time-backup/index.html
+screen-time-before-bed/index.html
 screen-time-by-app/index.html
 screen-time-by-hour/index.html
 screen-time-calculator/index.html
@@ -110,6 +115,7 @@ screen-time-goals-tracking/index.html
 screen-time-graph-explained/index.html
 screen-time-history-app-mac/index.html
 screen-time-history-disappeared/index.html
+screen-time-history-privacy-local/index.html
 screen-time-history-vs-apple-screen-time/index.html
 screen-time-journal/index.html
 screen-time-limits-vs-tracking/index.html
@@ -126,12 +132,14 @@ screen-time-not-working/index.html
 screen-time-notifications-count/index.html
 screen-time-on-mac/index.html
 screen-time-privacy-who-can-see/index.html
+screen-time-remote-work/index.html
 screen-time-report-meaning/index.html
 screen-time-reset-after-ios-update/index.html
 screen-time-reset/index.html
 screen-time-shortcuts-automation/index.html
 screen-time-spreadsheet/index.html
 screen-time-stats-explained/index.html
+screen-time-students/index.html
 screen-time-time-zone-travel/index.html
 screen-time-tracker-app/index.html
 screen-time-tracker-mac-no-subscription/index.html
@@ -159,6 +167,7 @@ sitemap-pt-br.xml
 sitemap-tr.xml
 stayfree-iphone-alternative/index.html
 timing-app-alternative/index.html
+total-screen-time-all-devices/index.html
 total-screen-time-all-time/index.html
 tr/average-screen-time/index.html
 tr/compare-screen-time-months/index.html
@@ -193,6 +202,7 @@ tr/weekly-screen-time-report/index.html
 tr/yearly-screen-time/index.html
 track-mac-app-usage/index.html
 turn-off-weekly-screen-time-report/index.html
+weekend-vs-weekday-screen-time/index.html
 weekly-screen-time-report/index.html
 where-is-screen-time-on-mac/index.html
 yearly-screen-time/index.html

@@ -19,7 +19,8 @@
         "stayfree-iphone-alternative",
         "screen-time-journal",
         "screen-time-year-in-review",
-        "screen-time-wrapped"
+        "screen-time-wrapped",
+        "screen-time-backup"
       ]
     },
     {
@@ -66,7 +67,14 @@
         "screen-time-stats-explained",
         "screen-time-goals-tracking",
         "reduce-screen-time-measure-first",
-        "screen-time-30-day-challenge"
+        "screen-time-30-day-challenge",
+        "total-screen-time-all-devices",
+        "iphone-vs-mac-screen-time",
+        "late-night-screen-time",
+        "weekend-vs-weekday-screen-time",
+        "screen-time-before-bed",
+        "screen-time-students",
+        "screen-time-remote-work"
       ]
     },
     {
@@ -123,7 +131,9 @@
         "activitywatch-alternative-mac",
         "best-screen-time-app-mac",
         "screen-time-for-work-mac",
-        "track-mac-app-usage"
+        "track-mac-app-usage",
+        "mac-screen-time-by-app",
+        "screen-time-history-privacy-local"
       ]
     }
   ]
