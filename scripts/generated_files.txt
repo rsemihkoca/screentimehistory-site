@@ -10,6 +10,7 @@ average-social-media-screen-time/index.html
 best-screen-time-app-iphone/index.html
 best-screen-time-app-mac/index.html
 change-screen-time-settings-mac/index.html
+chrome-screen-time/index.html
 clear-screen-time-ipad/index.html
 compare-screen-time-months/index.html
 daily-average-screen-time-explained/index.html
@@ -49,12 +50,14 @@ es/weekly-screen-time-report/index.html
 es/yearly-screen-time/index.html
 export-screen-time-data-iphone/index.html
 export-screen-time-data-mac/index.html
+facebook-screen-time/index.html
 faq/index.html
 first-app-after-pickup/index.html
 free-screen-time-app/index.html
 good-daily-screen-time/index.html
 how-far-back-does-screen-time-go/index.html
 how-to-check-screen-time-on-mac/index.html
+instagram-screen-time/index.html
 ipad-screen-time-history/index.html
 ipad-screen-time-not-working/index.html
 iphone-pickups/index.html
@@ -66,6 +69,7 @@ mac-screen-time-by-app/index.html
 mac-screen-time-history/index.html
 monthly-screen-time-report/index.html
 most-used-apps-iphone/index.html
+netflix-screen-time/index.html
 opal-vs-screen-time-tracking/index.html
 pt-br/average-screen-time/index.html
 pt-br/compare-screen-time-months/index.html
@@ -98,9 +102,12 @@ pt-br/share-across-devices-not-working/index.html
 pt-br/total-screen-time-all-time/index.html
 pt-br/weekly-screen-time-report/index.html
 pt-br/yearly-screen-time/index.html
+reddit-screen-time/index.html
 reduce-pickups/index.html
 reduce-screen-time-measure-first/index.html
 rescuetime-alternative-mac/index.html
+roblox-screen-time/index.html
+safari-screen-time/index.html
 screen-time-30-day-challenge/index.html
 screen-time-backup/index.html
 screen-time-before-bed/index.html
@@ -165,7 +172,9 @@ sitemap-en.xml
 sitemap-es.xml
 sitemap-pt-br.xml
 sitemap-tr.xml
+snapchat-screen-time/index.html
 stayfree-iphone-alternative/index.html
+tiktok-screen-time/index.html
 timing-app-alternative/index.html
 total-screen-time-all-devices/index.html
 total-screen-time-all-time/index.html
@@ -206,3 +215,4 @@ weekend-vs-weekday-screen-time/index.html
 weekly-screen-time-report/index.html
 where-is-screen-time-on-mac/index.html
 yearly-screen-time/index.html
+youtube-screen-time/index.html

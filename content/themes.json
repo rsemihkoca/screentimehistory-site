@@ -135,6 +135,25 @@
         "mac-screen-time-by-app",
         "screen-time-history-privacy-local"
       ]
+    },
+    {
+      "id": "apps",
+      "slugs": [
+        "tiktok-screen-time",
+        "instagram-screen-time",
+        "youtube-screen-time",
+        "snapchat-screen-time",
+        "roblox-screen-time",
+        "netflix-screen-time",
+        "facebook-screen-time",
+        "reddit-screen-time",
+        "safari-screen-time",
+        "chrome-screen-time"
+      ]
+    },
+    {
+      "id": "wellbeing",
+      "slugs": []
     }
   ]
 }
