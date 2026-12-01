@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo exportar los datos de Tiempo de uso en el Mac · Screen Time History</title>
+<meta name="description" content="Tiempo de uso en el Mac no tiene botón para exportar. Puedes copiar el informe a mano, consultar la base de datos con sqlite3 tras dar acceso total al disco o usar una app.">
+<link rel="canonical" href="https://screentimehistory.com/es/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Cómo exportar los datos de Tiempo de uso en el Mac · Screen Time History">
+<meta property="og:description" content="Tiempo de uso en el Mac no tiene botón para exportar. Puedes copiar el informe a mano, consultar la base de datos con sqlite3 tras dar acceso total al disco o usar una app.">
+<meta property="og:url" content="https://screentimehistory.com/es/export-screen-time-data-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="es">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Cómo exportar los datos de Tiempo de uso en el Mac",
+ "description": "Tiempo de uso en el Mac no tiene botón para exportar. Puedes copiar el informe a mano, consultar la base de datos con sqlite3 tras dar acceso total al disco o usar una app.",
+ "inLanguage": "es",
+ "url": "https://screentimehistory.com/es/export-screen-time-data-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/es/export-screen-time-data-mac/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "¿Cómo exporto los datos de Tiempo de uso en mi Mac?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "es",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Es seguro dar acceso total al disco a Terminal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Permite que cualquier cosa que ejecutes en Terminal lea archivos protegidos, así que dáselo solo mientras lo necesites y desactívalo después en Privacidad y seguridad > Acceso total al disco. Consultar una copia de la base de datos no modifica tus datos de Tiempo de uso."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Por qué no puedo exportar datos más antiguos?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Porque ya no existen. Apple elimina los datos de Tiempo de uso al cabo de unas cuatro semanas, tanto del informe como de los registros que hay debajo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puedo exportar Tiempo de uso de una sola app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí: con la base de datos puedes filtrar la consulta por el identificador de paquete (bundle identifier) de la app. En Ajustes del Sistema, elige la app en el menú desplegable de debajo de la gráfica y copia sus cifras."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Preguntas frecuentes",
+   "item": "https://screentimehistory.com/es/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Cómo exportar los datos de Tiempo de uso en el Mac",
+   "item": "https://screentimehistory.com/es/export-screen-time-data-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/es/faq/">Preguntas frecuentes</a> &rsaquo; Cómo exportar los datos de Tiempo de uso en el Mac</nav>
+<hr>
+<main>
+<article>
+<h1>Cómo exportar los datos de Tiempo de uso en el Mac</h1>
+<p><small>Actualizado <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Ajustes del Sistema no puede exportar Tiempo de uso.</b> En el panel Tiempo de uso del Mac no hay ninguna opción para exportar, compartir ni guardar. Para sacar los datos puedes copiar el informe a mano, leer tú mismo la base de datos que hay debajo con Terminal o usar una app que lea los datos de Tiempo de uso. Con cualquiera de estos métodos solo llegas a lo que Apple todavía conserva, más o menos las últimas cuatro semanas.</p>
+<h2>Opción 1: copiar el informe desde Ajustes del Sistema</h2>
+<ol>
+<li>Elige <b>menú Apple &gt; Ajustes del Sistema</b> y haz clic en <b>Tiempo de uso</b> en la barra lateral.</li>
+<li>Haz clic en <b>Actividad de apps y sitios web</b>.</li>
+<li>Elige un dispositivo, o <b>Todos los dispositivos</b>, en el menú desplegable <b>Dispositivo</b>.</li>
+<li>Usa el menú desplegable de fecha para cambiar entre un día y una semana, y los botones de flecha para retroceder.</li>
+<li>Usa el menú desplegable que hay debajo de la gráfica para mostrar apps o categorías (<b>Mostrar apps</b> / <b>Mostrar categorías</b>).</li>
+<li>Haz una captura de pantalla (<b>Mayúsculas + Comando + 4</b> y arrastra sobre la ventana) o pasa las cifras a una hoja de cálculo.</li>
+</ol>
+<p>Los apartados <b>Notificaciones</b> y <b>Consultas del dispositivo</b> de Tiempo de uso se pueden copiar igual. La página de Apple <a href="https://support.apple.com/guide/mac-help/view-app-website-activity-settings-screen-mchle37ec855/mac" rel="nofollow noopener">Ver la actividad de apps y sitios web en Tiempo de uso del Mac</a> explica cada control.</p>
+<p>Sirve para unos cuantos totales semanales. Para cifras por app de muchos días se vuelve lento.</p>
+<h2>Opción 2: leer la base de datos tú mismo (avanzado)</h2>
+<p>macOS registra el uso de las apps en bases de datos del sistema, la más conocida <code>knowledgeC.db</code>, en <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>. Es un archivo SQLite y macOS incluye la herramienta de línea de comandos <code>sqlite3</code>, así que puedes consultarlo y guardar el resultado.</p>
+<p>A grandes rasgos:</p>
+<ul>
+<li>Da acceso total al disco a Terminal en <b>Ajustes del Sistema &gt; Privacidad y seguridad &gt; Acceso total al disco</b>. Sin él, macOS impide que Terminal lea el archivo.</li>
+<li>Copia la base de datos (y los archivos que tiene al lado cuyo nombre termina en <code>-wal</code> y <code>-shm</code>) a una carpeta tuya. Trabaja solo con la copia.</li>
+<li>Ejecuta una consulta que sume el uso por app y por día y convierte las marcas de tiempo, que cuentan segundos desde el 1 de enero de 2001.</li>
+</ul>
+<p>Los comandos completos, con una consulta de ejemplo, están en <a href="/es/screen-time-csv-export/">exportar Tiempo de uso a CSV</a>. Lo que significa cada tabla está en <a href="/es/knowledgec-db-screen-time/">knowledgeC.db y Tiempo de uso</a>.</p>
+<p>Conoce los límites antes de empezar. Apple no documenta estas bases de datos. Desde macOS 13, gran parte de los datos de uso también se registra en un almacén más nuevo llamado Biome (en <code>~/Library/Biome</code>), así que puede que <code>knowledgeC.db</code> no contenga todo lo que muestra el informe de Tiempo de uso y que tus totales no coincidan exactamente con los de Apple. El formato puede cambiar con cualquier actualización de macOS y los registros abarcan la misma ventana corta que el informe.</p>
+<h2>Opción 3: una app que lea los datos de Tiempo de uso</h2>
+<p>Una app con acceso total al disco puede leer los datos por ti, guardar cada día y exportarlo más adelante. El acceso total al disco es imprescindible porque es la única forma en que macOS permite a una app leer los datos de Tiempo de uso.</p>
+<h2>Incluir tu iPhone</h2>
+<p>El Mac solo tiene el uso de tu iPhone si <b>Compartir entre dispositivos</b> está activado tanto en el iPhone (<b>Ajustes &gt; Tiempo de uso</b>) como en el Mac (<b>Ajustes del Sistema &gt; Tiempo de uso</b>), con la misma cuenta de Apple. Entonces el iPhone aparece en el menú desplegable <b>Dispositivo</b> y su uso está disponible en el Mac. Consulta <a href="/es/export-screen-time-data-iphone/">exportar desde el iPhone</a>.</p>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Es seguro dar acceso total al disco a Terminal?</h3>
+<p>Permite que cualquier cosa que ejecutes en Terminal lea archivos protegidos, así que dáselo solo mientras lo necesites y desactívalo después en <b>Privacidad y seguridad &gt; Acceso total al disco</b>. Consultar una copia de la base de datos no modifica tus datos de Tiempo de uso.</p>
+<h3>¿Por qué no puedo exportar datos más antiguos?</h3>
+<p>Porque ya no existen. Apple elimina los datos de Tiempo de uso al cabo de unas cuatro semanas, tanto del informe como de los registros que hay debajo.</p>
+<h3>¿Puedo exportar Tiempo de uso de una sola app?</h3>
+<p>Sí: con la base de datos puedes filtrar la consulta por el identificador de paquete (bundle identifier) de la app. En Ajustes del Sistema, elige la app en el menú desplegable de debajo de la gráfica y copia sus cifras.</p>
+<h2>Dónde ayuda Screen Time History</h2>
+<p><a href="/">Screen Time History</a> es una app para Mac con macOS 14 o posterior que lee los datos de Tiempo de uso gracias al acceso total al disco, conserva cada día desde la instalación (incluido el iPhone si Compartir entre dispositivos está activado) y exporta el tiempo diario por app de todo el historial. No puede exportar los días que Apple borró antes de que la instalaras.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Tiempo de uso de Apple guarda unas cuatro semanas. Screen Time History es una app para Mac que conserva cada día desde que la instalas, también los del iPhone gracias a Compartir entre dispositivos, para que puedas consultar semanas, meses y años y exportarlos.</p>
+<p><a href="/"><b>Sobre la app</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Descargar para Mac</a> <small>(macOS 14 o posterior)</small></p>
+</aside>
+<nav>
+<h2>Preguntas relacionadas</h2>
+<ul>
+<li><a href="/es/screen-time-csv-export/">¿Se puede exportar Tiempo de uso a CSV o Excel?</a></li>
+<li><a href="/es/knowledgec-db-screen-time/">knowledgeC.db y Tiempo de uso en el Mac, explicado</a></li>
+<li><a href="/es/export-screen-time-data-iphone/">Cómo exportar los datos de Tiempo de uso del iPhone</a></li>
+<li><a href="/es/mac-screen-time-history/">Cómo ver el historial de Tiempo de uso en el Mac</a></li>
+<li><a href="/es/keep-screen-time-history-forever/">Cómo guardar tu historial de Tiempo de uso para siempre</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Otros idiomas: <a href="/export-screen-time-data-mac/" hreflang="en" lang="en">English</a> &middot; <a href="/pt-br/export-screen-time-data-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/tr/export-screen-time-data-mac/" hreflang="tr" lang="tr">Türkçe</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Privacidad</a> &middot; Sin relación con Apple.</small>
+</body>
+</html>

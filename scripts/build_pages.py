@@ -10,7 +10,8 @@ Output: public/<slug>/index.html             English  -> https://screentimehisto
         public/sitemap.xml (index) + public/sitemap-<lang>.xml
         public/llms.txt (section "## Answers to common Screen Time questions", rewritten each run)
 
-Python 3 standard library only. Run from anywhere: python3 scripts/build_pages.py   (--check: validate only, write nothing)
+Python 3 standard library only. Run from anywhere: python3 scripts/build_pages.py   (--check: validate only, write nothing;
+--langs en,tr: only these languages; --slugs-from FILE: only these slugs)
 Front matter (between --- lines, "key: value" per line):
   title        H1 and <title> (required)
   description  meta description, 120-160 chars (required)
@@ -571,6 +572,12 @@ def update_llms(pages, themes, ui):
 def main():
     check_only = "--check" in sys.argv
     pages = load_pages()
+    if "--langs" in sys.argv:  # publish only finished languages, e.g. --langs en,tr,es
+        keep = sys.argv[sys.argv.index("--langs") + 1].split(",")
+        pages = {k: v for k, v in pages.items() if k in keep}
+    if "--slugs-from" in sys.argv:  # restrict every language to the slugs listed in this file (one per line)
+        allow = set(open(sys.argv[sys.argv.index("--slugs-from") + 1], encoding="utf-8").read().split())
+        pages = {k: {s: p for s, p in v.items() if s in allow} for k, v in pages.items()}
     if not pages.get("en"):
         die("no English pages in content/en/")
     with open(os.path.join(CONTENT, "themes.json"), encoding="utf-8") as f:

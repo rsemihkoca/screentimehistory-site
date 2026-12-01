@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>knowledgeC.db y Tiempo de uso en el Mac, explicado · Screen Time History</title>
+<meta name="description" content="knowledgeC.db es una base de datos SQLite de macOS que registra el uso de apps detrás de Tiempo de uso. Dónde está, cómo leerla con seguridad y por qué solo guarda unas semanas.">
+<link rel="canonical" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="knowledgeC.db y Tiempo de uso en el Mac, explicado · Screen Time History">
+<meta property="og:description" content="knowledgeC.db es una base de datos SQLite de macOS que registra el uso de apps detrás de Tiempo de uso. Dónde está, cómo leerla con seguridad y por qué solo guarda unas semanas.">
+<meta property="og:url" content="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="es">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "knowledgeC.db y Tiempo de uso en el Mac, explicado",
+ "description": "knowledgeC.db es una base de datos SQLite de macOS que registra el uso de apps detrás de Tiempo de uso. Dónde está, cómo leerla con seguridad y por qué solo guarda unas semanas.",
+ "inLanguage": "es",
+ "url": "https://screentimehistory.com/es/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/es/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "¿Qué es knowledgeC.db y cómo leo los datos de Tiempo de uso desde ella?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "es",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Puedo abrir knowledgeC.db sin acceso total al disco?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. macOS protege la carpeta Knowledge, así que Terminal (o cualquier app) recibe \"Operation not permitted\" hasta que tenga acceso total al disco. Es la única forma en que macOS permite leer los datos de Tiempo de uso."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿knowledgeC.db tiene datos de Tiempo de uso más antiguos que Ajustes del Sistema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "En la práctica, no. Se limpia más o menos al mismo ritmo, así que normalmente verás unas semanas, no meses."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Hay un knowledgeC.db en el iPhone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOS tiene bases de datos parecidas, pero no son accesibles en un iPhone normal. Ni las apps ni los usuarios pueden abrirlas, así que en la práctica el sitio para leer estos datos es el Mac."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puedo borrarla o editarla?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No lo hagas. Editar bases de datos del sistema puede estropear Tiempo de uso u otras funciones, y no ganas nada. Trabaja solo con copias."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Preguntas frecuentes",
+   "item": "https://screentimehistory.com/es/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "knowledgeC.db y Tiempo de uso en el Mac, explicado",
+   "item": "https://screentimehistory.com/es/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/es/faq/">Preguntas frecuentes</a> &rsaquo; knowledgeC.db y Tiempo de uso en el Mac, explicado</nav>
+<hr>
+<main>
+<article>
+<h1>knowledgeC.db y Tiempo de uso en el Mac, explicado</h1>
+<p><small>Actualizado <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.db es una base de datos SQLite en la que macOS registra actividad, por ejemplo qué app estaba en uso y cuándo.</b> La copia de cada usuario está en <code>~/Library/Application Support/Knowledge/knowledgeC.db</code> y es una de las fuentes de Tiempo de uso. Puedes leerla con la herramienta integrada <code>sqlite3</code> cuando Terminal tenga acceso total al disco, a ser posible sobre una copia. No está documentada, solo cubre más o menos las mismas cuatro semanas que el informe de Tiempo de uso y, en versiones recientes de macOS, buena parte de los datos de uso se ha trasladado a un almacén más nuevo llamado Biome.</p>
+<h2>Dónde está y qué contiene</h2>
+<p>El archivo está en tu carpeta Library de usuario, junto a archivos complementarios terminados en <code>-wal</code> y <code>-shm</code> que contienen las escrituras recientes. La tabla principal es <code>ZOBJECT</code>. Cada fila es un evento con una hora de inicio y de fin y un nombre de "stream" que indica qué tipo de evento es. Los que importan para Tiempo de uso:</p>
+<ul>
+<li><code>/app/usage</code>: qué app estaba en primer plano; <code>ZVALUESTRING</code> contiene el identificador de paquete (por ejemplo <code>com.apple.Safari</code>).</li>
+<li><code>/app/webUsage</code>: tiempo en sitios web registrado para los navegadores.</li>
+</ul>
+<p><code>ZSTARTDATE</code> y <code>ZENDDATE</code> están en tiempo absoluto de Mac: segundos desde el 1 de enero de 2001. Suma 978307200 para obtener tiempo Unix. La columna <code>ZSOURCE</code> apunta a la tabla <code>ZSOURCE</code>, que incluye un identificador de dispositivo, así que se pueden distinguir las filas sincronizadas desde otros dispositivos.</p>
+<p>También hay una copia de todo el sistema en <code>/private/var/db/CoreDuet/Knowledge/</code>, que está protegida de forma más estricta. Para tu propio uso, la que hay que mirar es la de tu Library.</p>
+<h2>Cómo leerla con seguridad</h2>
+<ol>
+<li>Abre <b>menú Apple &gt; Ajustes del Sistema &gt; Privacidad y seguridad &gt; Acceso total al disco</b> y actívalo para <b>Terminal</b>. Cierra Terminal y vuelve a abrirlo.</li>
+<li>Copia la base de datos y sus archivos complementarios a una carpeta tuya: <code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>Abre la copia: <code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>Lista los streams que registra tu Mac: <code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>Comprueba el rango de fechas: <code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>Escribe <code>.quit</code> cuando termines y desactiva el acceso total al disco para Terminal si ya no lo necesitas.</li>
+</ol>
+<p>Por qué copiar primero: el archivo original lo está usando el sistema. Leer una copia no puede interferir con él y no cambiarás nada por accidente. Copia también el archivo <code>-wal</code>, o podrían faltar los registros más recientes.</p>
+<p>Si quieres una consulta lista para usar, por app y por día, que genera un archivo de hoja de cálculo, consulta <a href="/es/screen-time-csv-export/">exportar Tiempo de uso a CSV</a>.</p>
+<h2>Límites que conviene tener en cuenta</h2>
+<ul>
+<li><b>La misma ventana corta.</b> Los registros se depuran más o menos al mismo ritmo que Tiempo de uso, unas cuatro semanas. La base de datos no es un archivo oculto a largo plazo y los días borrados no se pueden recuperar desde ella.</li>
+<li><b>Biome.</b> Desde macOS 13 e iOS 16, Apple registra gran parte de los datos de uso en Biome, en <code>~/Library/Biome</code>, con un formato no documentado. Según tu versión, <code>knowledgeC.db</code> puede contener menos de lo que muestra el informe de Tiempo de uso, o algunos streams pueden estar vacíos.</li>
+<li><b>No documentada y cambiante.</b> Apple puede cambiar los nombres de tablas y streams en cualquier actualización. Una consulta que funciona hoy puede no devolver nada después de actualizar.</li>
+<li><b>Los totales no siempre coinciden.</b> Tiempo de uso aplica sus propias reglas a las sesiones solapadas y muy cortas, así que tus sumas pueden diferir del informe de Apple.</li>
+<li><b>Datos del iPhone.</b> El uso del iPhone solo llega al Mac si Compartir entre dispositivos está activado, y dónde se guarda depende de la versión de macOS.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Puedo abrir knowledgeC.db sin acceso total al disco?</h3>
+<p>No. macOS protege la carpeta Knowledge, así que Terminal (o cualquier app) recibe "Operation not permitted" hasta que tenga acceso total al disco. Es la única forma en que macOS permite leer los datos de Tiempo de uso.</p>
+<h3>¿knowledgeC.db tiene datos de Tiempo de uso más antiguos que Ajustes del Sistema?</h3>
+<p>En la práctica, no. Se limpia más o menos al mismo ritmo, así que normalmente verás unas semanas, no meses.</p>
+<h3>¿Hay un knowledgeC.db en el iPhone?</h3>
+<p>iOS tiene bases de datos parecidas, pero no son accesibles en un iPhone normal. Ni las apps ni los usuarios pueden abrirlas, así que en la práctica el sitio para leer estos datos es el Mac.</p>
+<h3>¿Puedo borrarla o editarla?</h3>
+<p>No lo hagas. Editar bases de datos del sistema puede estropear Tiempo de uso u otras funciones, y no ganas nada. Trabaja solo con copias.</p>
+<h2>Dónde ayuda Screen Time History</h2>
+<p><a href="/">Screen Time History</a> es una app para Mac que lee los datos de Tiempo de uso con acceso total al disco, así que no tienes que escribir consultas ni seguir los cambios de formato. Conserva cada día desde que se instala, incluido el iPhone si Compartir entre dispositivos está activado, y no puede recuperar los días que el sistema ya eliminó.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Tiempo de uso de Apple guarda unas cuatro semanas. Screen Time History es una app para Mac que conserva cada día desde que la instalas, también los del iPhone gracias a Compartir entre dispositivos, para que puedas consultar semanas, meses y años y exportarlos.</p>
+<p><a href="/"><b>Sobre la app</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Descargar para Mac</a> <small>(macOS 14 o posterior)</small></p>
+</aside>
+<nav>
+<h2>Preguntas relacionadas</h2>
+<ul>
+<li><a href="/es/screen-time-csv-export/">¿Se puede exportar Tiempo de uso a CSV o Excel?</a></li>
+<li><a href="/es/export-screen-time-data-mac/">Cómo exportar los datos de Tiempo de uso en el Mac</a></li>
+<li><a href="/es/mac-screen-time-history/">Cómo ver el historial de Tiempo de uso en el Mac</a></li>
+<li><a href="/es/how-far-back-does-screen-time-go/">¿Cuánto tiempo guarda Tiempo de uso en iPhone y Mac?</a></li>
+<li><a href="/es/keep-screen-time-history-forever/">Cómo guardar tu historial de Tiempo de uso para siempre</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Otros idiomas: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/tr/knowledgec-db-screen-time/" hreflang="tr" lang="tr">Türkçe</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Privacidad</a> &middot; Sin relación con Apple.</small>
+</body>
+</html>
