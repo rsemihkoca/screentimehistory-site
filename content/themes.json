@@ -32,7 +32,11 @@
         "turn-off-weekly-screen-time-report",
         "screen-time-widget-iphone",
         "see-average-screen-time-iphone",
-        "daily-average-screen-time-explained"
+        "daily-average-screen-time-explained",
+        "reduce-pickups",
+        "most-used-apps-iphone",
+        "screen-time-categories",
+        "screen-time-notifications-count"
       ]
     },
     {
@@ -59,7 +63,13 @@
         "screen-time-not-resetting-at-midnight",
         "screen-time-not-showing-apps",
         "screen-time-not-syncing",
-        "ipad-screen-time-not-working"
+        "ipad-screen-time-not-working",
+        "delete-screen-time-history",
+        "delete-screen-time-one-app",
+        "clear-screen-time-ipad",
+        "screen-time-new-iphone",
+        "screen-time-reset-after-ios-update",
+        "screen-time-time-zone-travel"
       ]
     },
     {

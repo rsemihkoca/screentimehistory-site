@@ -88,6 +88,10 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [How to add the Screen Time widget on iPhone](https://screentimehistory.com/screen-time-widget-iphone/): Touch and hold the Home Screen, tap Edit > Add Widget, search for Screen Time and pick a size. The widget shows today's total and top apps; tap it for the full report.
 - [How to see your average Screen Time on iPhone](https://screentimehistory.com/see-average-screen-time-iphone/): On iPhone, go to Settings > Screen Time and tap Daily Average (iOS 26 and earlier: See All App & Website Activity > Week). How to see the average for the phone only, one app, or past weeks.
 - [Daily average Screen Time explained: what the number means](https://screentimehistory.com/daily-average-screen-time-explained/): Screen Time's daily average is a week's total divided by the days in that week so far. Why it jumps early in the week, what it includes, and why it can differ between devices.
+- [How to reduce pickups on iPhone](https://screentimehistory.com/reduce-pickups/): Fewer pickups starts with fewer reasons to check: trim notifications, use Focus and summaries, and change what you see first. Practical steps with Screen Time.
+- [How to see your most used apps on iPhone](https://screentimehistory.com/most-used-apps-iphone/): Your most used apps are listed in Settings > Screen Time under Most Used. Battery settings give a second view. How to read both and see further back.
+- [Screen Time categories explained](https://screentimehistory.com/screen-time-categories/): Screen Time groups apps into categories like Social, Games and Entertainment, based on the App Store. How to see time by category and why an app lands where it does.
+- [How to see how many notifications you get on iPhone and Mac](https://screentimehistory.com/screen-time-notifications-count/): Screen Time counts notifications per app. On iPhone it's under Daily Average > Notifications; on Mac, System Settings > Screen Time > Notifications.
 
 ### Exporting Screen Time data
 
@@ -111,6 +115,12 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [Screen Time not showing apps? Why apps are missing and how to fix it](https://screentimehistory.com/screen-time-not-showing-apps/): When Screen Time shows a total but no apps, or leaves some apps out, the list is usually cut off, filtered to another device or stuck. How to find the missing apps.
 - [Screen Time not syncing between devices? How to fix it](https://screentimehistory.com/screen-time-not-syncing/): Screen Time not syncing between iPhone, iPad and Mac, or from a child's device to a parent's? Find which sync is broken, then fix the account, the toggle or iCloud.
 - [iPad Screen Time not working? Fixes for reports and limits](https://screentimehistory.com/ipad-screen-time-not-working/): iPad Screen Time not working, not updating or not blocking apps? iPad-specific causes: shared iPads, Wi-Fi only sync, a child's account and Split View. Fixes in order.
+- [How to delete Screen Time history on iPhone and Mac](https://screentimehistory.com/delete-screen-time-history/): The only way to delete Screen Time history is to turn off App & Website Activity. It clears all usage on that device; you can't delete a single day or app.
+- [Can you delete Screen Time for one app?](https://screentimehistory.com/delete-screen-time-one-app/): No. Screen Time can't remove a single app or website from its history. Your options are a full reset, waiting about four weeks, or changing what gets tracked.
+- [How to clear Screen Time on iPad](https://screentimehistory.com/clear-screen-time-ipad/): Clear Screen Time on iPad by turning App & Website Activity off and on. Plus why Safari's Clear History is greyed out when Screen Time restrictions are on.
+- [Does Screen Time transfer to a new iPhone?](https://screentimehistory.com/screen-time-new-iphone/): Your Screen Time settings and passcode can move to a new iPhone, but past usage history generally doesn't. What carries over, what starts at zero, and how to keep it.
+- [Screen Time reset after an iOS update? What happened](https://screentimehistory.com/screen-time-reset-after-ios-update/): An iOS update shouldn't erase Screen Time, but people do report empty or wrong reports afterward. How to tell a display glitch from real data loss, and what to try.
+- [Screen Time after travel and time zone changes](https://screentimehistory.com/screen-time-time-zone-travel/): Screen Time uses your device's local clock, so crossing time zones can make a day look too short or too long and shift limits. What to expect and how to fix it.
 
 ### Screen Time on Mac
 
