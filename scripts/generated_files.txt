@@ -1,5 +1,14 @@
 activitywatch-alternative-mac/index.html
+average-phone-screen-time/index.html
+average-screen-time-adults/index.html
+average-screen-time-by-age/index.html
+average-screen-time-per-week/index.html
+average-screen-time-uk/index.html
+average-screen-time-us/index.html
 average-screen-time/index.html
+average-social-media-screen-time/index.html
+best-screen-time-app-iphone/index.html
+best-screen-time-app-mac/index.html
 change-screen-time-settings-mac/index.html
 clear-screen-time-ipad/index.html
 compare-screen-time-months/index.html
@@ -43,6 +52,7 @@ export-screen-time-data-mac/index.html
 faq/index.html
 first-app-after-pickup/index.html
 free-screen-time-app/index.html
+good-daily-screen-time/index.html
 how-far-back-does-screen-time-go/index.html
 how-to-check-screen-time-on-mac/index.html
 ipad-screen-time-history/index.html

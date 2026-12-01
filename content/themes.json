@@ -49,7 +49,16 @@
         "screen-time-tracker-app",
         "free-screen-time-app",
         "digital-wellbeing-iphone",
-        "screen-time-vs-digital-wellbeing"
+        "screen-time-vs-digital-wellbeing",
+        "average-screen-time-adults",
+        "average-screen-time-by-age",
+        "average-screen-time-us",
+        "average-screen-time-uk",
+        "average-phone-screen-time",
+        "good-daily-screen-time",
+        "average-screen-time-per-week",
+        "average-social-media-screen-time",
+        "best-screen-time-app-iphone"
       ]
     },
     {
@@ -103,7 +112,8 @@
         "screen-time-tracker-mac-no-subscription",
         "timing-app-alternative",
         "rescuetime-alternative-mac",
-        "activitywatch-alternative-mac"
+        "activitywatch-alternative-mac",
+        "best-screen-time-app-mac"
       ]
     }
   ]
