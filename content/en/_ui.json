@@ -21,6 +21,8 @@
     "export": "Exporting Screen Time data",
     "problems": "When Screen Time resets, disappears or looks wrong",
     "mac": "Screen Time on Mac",
-    "other": "More questions"
+    "other": "More questions",
+    "apps": "Screen time in specific apps",
+    "wellbeing": "Digital wellbeing"
   }
 }
