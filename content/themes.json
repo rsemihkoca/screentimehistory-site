@@ -20,7 +20,8 @@
         "screen-time-journal",
         "screen-time-year-in-review",
         "screen-time-wrapped",
-        "screen-time-backup"
+        "screen-time-backup",
+        "screen-time-ipad"
       ]
     },
     {
@@ -74,7 +75,8 @@
         "weekend-vs-weekday-screen-time",
         "screen-time-before-bed",
         "screen-time-students",
-        "screen-time-remote-work"
+        "screen-time-remote-work",
+        "app-limits-iphone"
       ]
     },
     {
@@ -110,7 +112,8 @@
         "clear-screen-time-ipad",
         "screen-time-new-iphone",
         "screen-time-reset-after-ios-update",
-        "screen-time-time-zone-travel"
+        "screen-time-time-zone-travel",
+        "forgot-screen-time-passcode"
       ]
     },
     {
@@ -153,7 +156,15 @@
     },
     {
       "id": "wellbeing",
-      "slugs": []
+      "slugs": [
+        "doomscrolling",
+        "dopamine-detox",
+        "phone-addiction",
+        "phone-addiction-test",
+        "digital-detox",
+        "20-20-20-rule",
+        "how-to-reduce-screen-time"
+      ]
     }
   ]
 }

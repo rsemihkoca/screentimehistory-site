@@ -78,6 +78,7 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [How to do a Screen Time year in review](https://screentimehistory.com/screen-time-year-in-review/): Apple has no annual Screen Time recap, but you can still review your year: what the last four weeks show, where older numbers may be saved, questions to ask, and how to set up next year.
 - [Screen Time Wrapped: how to make your own recap](https://screentimehistory.com/screen-time-wrapped/): Apple has no Screen Time Wrapped. How to build your own Wrapped-style recap from Screen Time on iPhone and Mac: which stats to pull, how to present them, and what to keep private.
 - [Can you back up Screen Time history? What actually works](https://screentimehistory.com/screen-time-backup/): iCloud and iPhone backups don't preserve old Screen Time reports, and sync isn't an archive. How to keep your own copy with screenshots, a log or a Mac app.
+- [How to set up Screen Time on iPad (for yourself or a child)](https://screentimehistory.com/screen-time-ipad/): Turn on Screen Time on iPad, set Screen Time Schedule and Time Allowances (Downtime, App Limits on iPadOS 26), set it up for a child, and see all devices.
 
 ### Weekly, monthly and yearly numbers
 
@@ -130,6 +131,7 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [Screen time before bed: what studies show and how to cut it](https://screentimehistory.com/screen-time-before-bed/): Studies link daily screen use before bed with poorer, shorter sleep, though they show association rather than cause. How to measure your own bedtime use and set a Screen Time Schedule.
 - [Screen time for students: separate study time from scrolling](https://screentimehistory.com/screen-time-students/): Most of a student's screen time is study. How to use Screen Time on iPhone and Mac to split study apps from leisure, see what interrupts study sessions, and track it over a semester.
 - [Screen time when you work from home: how to read it](https://screentimehistory.com/screen-time-remote-work/): Working remotely can mean 8 to 10 hours of Screen Time on a Mac before any leisure. How to separate work and personal time, spot workday phone checks and set an end-of-day boundary.
+- [How to set App Limits on iPhone (Time Allowances in iOS 27)](https://screentimehistory.com/app-limits-iphone/): Set daily app limits on iPhone with Time Allowances (iOS 27) or App Limits (iOS 26 and earlier), make them stick with a passcode, and check they worked.
 
 ### Exporting Screen Time data
 
@@ -162,6 +164,7 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [Does Screen Time transfer to a new iPhone?](https://screentimehistory.com/screen-time-new-iphone/): Your Screen Time settings and passcode can move to a new iPhone, but past usage history generally doesn't. What carries over, what starts at zero, and how to keep it.
 - [Screen Time reset after an iOS update? What happened](https://screentimehistory.com/screen-time-reset-after-ios-update/): An iOS update shouldn't erase Screen Time, but people do report empty or wrong reports afterward. How to tell a display glitch from real data loss, and what to try.
 - [Screen Time after travel and time zone changes](https://screentimehistory.com/screen-time-time-zone-travel/): Screen Time uses your device's local clock, so crossing time zones can make a day look too short or too long and shift limits. What to expect and how to fix it.
+- [Forgot your Screen Time passcode? How to reset it with your Apple Account](https://screentimehistory.com/forgot-screen-time-passcode/): Reset a forgotten Screen Time passcode the official way with your Apple Account on iPhone, iPad and Mac, how parents reset a child's, and what if it fails.
 
 ### Screen Time on Mac
 
@@ -196,3 +199,13 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [How to see how much time you spend on Reddit](https://screentimehistory.com/reddit-screen-time/): Reddit has no time-spent screen, so use Apple's Screen Time. How to add up the Reddit app and reddit.com, set one limit for both, and spot your Reddit hours.
 - [Safari screen time: see time per website on iPhone and Mac](https://screentimehistory.com/safari-screen-time/): Screen Time shows Safari as one app and each site you visit by domain. How to see which websites take your time, limit a single site, and why the totals differ.
 - [Chrome screen time: see website time in Chrome on Mac and iPhone](https://screentimehistory.com/chrome-screen-time/): Screen Time always shows Google Chrome as an app, but per-website time in Chrome is patchy, especially on Mac. How to check it, limit sites, and fill the gaps.
+
+### Digital wellbeing
+
+- [Doomscrolling: what it is, what research says, and how to stop](https://screentimehistory.com/doomscrolling/): Doomscrolling means scrolling through bad news even when it makes you feel worse. What studies link it to, and how to use Screen Time to find when it happens.
+- [Dopamine detox: what it really means (and what it doesn't)](https://screentimehistory.com/dopamine-detox/): A dopamine detox doesn't lower dopamine. What the trend really is, what doctors and neuroscience say, and a measurable version using Screen Time.
+- [Phone addiction: is it real, signs, and how to cut back](https://screentimehistory.com/phone-addiction/): Phone addiction isn't a formal diagnosis; researchers call it problematic smartphone use. What studies show, common signs, and how to cut back.
+- [Phone addiction test: a 10-question self-check (based on SAS-SV)](https://screentimehistory.com/phone-addiction-test/): A 10-question self-check based on the Smartphone Addiction Scale – Short Version (Kwon et al., 2013), its limits, and how to compare it with Screen Time.
+- [Digital detox: does it work, and how to do one you can measure](https://screentimehistory.com/digital-detox/): What research says about digital detox breaks, why results are mixed, and a step-by-step plan using Screen Time to set one up and check it lasted.
+- [The 20-20-20 rule for eye strain: how it works and how to remember it](https://screentimehistory.com/20-20-20-rule/): Every 20 minutes, look 20 feet away for 20 seconds. What eye doctors and research say about the 20-20-20 rule, and how to make it a habit on iPhone and Mac.
+- [How to reduce screen time: 12 changes that work on iPhone and Mac](https://screentimehistory.com/how-to-reduce-screen-time/): Twelve practical ways to reduce screen time on iPhone, iPad and Mac, from Time Allowances and grayscale to fewer notifications, and how to check what worked.

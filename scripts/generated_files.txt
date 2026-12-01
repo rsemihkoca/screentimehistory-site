@@ -1,4 +1,6 @@
+20-20-20-rule/index.html
 activitywatch-alternative-mac/index.html
+app-limits-iphone/index.html
 average-phone-screen-time/index.html
 average-screen-time-adults/index.html
 average-screen-time-by-age/index.html
@@ -16,7 +18,10 @@ compare-screen-time-months/index.html
 daily-average-screen-time-explained/index.html
 delete-screen-time-history/index.html
 delete-screen-time-one-app/index.html
+digital-detox/index.html
 digital-wellbeing-iphone/index.html
+doomscrolling/index.html
+dopamine-detox/index.html
 es/average-screen-time/index.html
 es/compare-screen-time-months/index.html
 es/export-screen-time-data-iphone/index.html
@@ -53,10 +58,12 @@ export-screen-time-data-mac/index.html
 facebook-screen-time/index.html
 faq/index.html
 first-app-after-pickup/index.html
+forgot-screen-time-passcode/index.html
 free-screen-time-app/index.html
 good-daily-screen-time/index.html
 how-far-back-does-screen-time-go/index.html
 how-to-check-screen-time-on-mac/index.html
+how-to-reduce-screen-time/index.html
 instagram-screen-time/index.html
 ipad-screen-time-history/index.html
 ipad-screen-time-not-working/index.html
@@ -71,6 +78,8 @@ monthly-screen-time-report/index.html
 most-used-apps-iphone/index.html
 netflix-screen-time/index.html
 opal-vs-screen-time-tracking/index.html
+phone-addiction-test/index.html
+phone-addiction/index.html
 pt-br/average-screen-time/index.html
 pt-br/compare-screen-time-months/index.html
 pt-br/export-screen-time-data-iphone/index.html
@@ -124,6 +133,7 @@ screen-time-history-app-mac/index.html
 screen-time-history-disappeared/index.html
 screen-time-history-privacy-local/index.html
 screen-time-history-vs-apple-screen-time/index.html
+screen-time-ipad/index.html
 screen-time-journal/index.html
 screen-time-limits-vs-tracking/index.html
 screen-time-new-iphone/index.html
