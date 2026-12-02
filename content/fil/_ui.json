@@ -1,0 +1,28 @@
+{
+  "_comment": "Mga teksto ng interface para sa wikang ito. Isalin ang mga value; panatilihin ang mga key sa English. English ang gagamitin kapag may kulang na key.",
+  "home": "Screen Time History",
+  "faq": "Mga tanong",
+  "faq_title": "Mga tanong at sagot tungkol sa Screen Time",
+  "faq_description": "Diretsong sagot tungkol sa Screen Time sa iPhone at Mac: gaano katagal ang history, pagtingin sa mga nakaraang buwan, pag-export, at pag-aayos ng mga problema.",
+  "faq_intro": "Bawat pahina ay sumasagot sa isang tanong tungkol sa Screen Time ng Apple sa iPhone at Mac, na inuuna ang mga hakbang.",
+  "updated": "Na-update",
+  "related": "Mga kaugnay na tanong",
+  "languages": "Iba pang wika",
+  "box_title": "Screen Time History",
+  "box_text": "Mga apat na linggo lang ang itinatago ng Screen Time ng Apple. Ang Screen Time History ay Mac app na nagtatago ng bawat araw mula nang i-install mo ito, kasama ang iPhone sa pamamagitan ng Share Across Devices. Balikan ang bawat linggo, buwan at taon, at i-export ang data.",
+  "box_more": "Tungkol sa app",
+  "box_download": "I-download para sa Mac",
+  "box_requires": "macOS 14 o mas bago",
+  "not_affiliated": "Hindi kaugnay ng Apple.",
+  "privacy": "Privacy",
+  "themes": {
+    "history": "Gaano katagal ang history ng Screen Time",
+    "reports": "Mga bilang kada linggo, buwan at taon",
+    "export": "Pag-export ng Screen Time data",
+    "problems": "Kapag nag-reset, nawala o mali ang Screen Time",
+    "mac": "Screen Time sa Mac",
+    "other": "Iba pang mga tanong",
+    "apps": "Screen time sa mga partikular na app",
+    "wellbeing": "Digital wellbeing"
+  }
+}

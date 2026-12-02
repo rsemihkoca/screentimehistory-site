@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paano i-export ang Screen Time data sa Mac · Screen Time History</title>
+<meta name="description" content="Walang export button ang Screen Time sa Mac. Kopyahin ang report, basahin ang database gamit ang sqlite3 at Full Disk Access, o gumamit ng app.">
+<link rel="canonical" href="https://screentimehistory.com/fil/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ar" href="https://screentimehistory.com/ar/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="cs" href="https://screentimehistory.com/cs/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="fil" href="https://screentimehistory.com/fil/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="hi" href="https://screentimehistory.com/hi/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ms" href="https://screentimehistory.com/ms/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ro" href="https://screentimehistory.com/ro/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="th" href="https://screentimehistory.com/th/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="uk" href="https://screentimehistory.com/uk/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Paano i-export ang Screen Time data sa Mac · Screen Time History">
+<meta property="og:description" content="Walang export button ang Screen Time sa Mac. Kopyahin ang report, basahin ang database gamit ang sqlite3 at Full Disk Access, o gumamit ng app.">
+<meta property="og:url" content="https://screentimehistory.com/fil/export-screen-time-data-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="fil">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Paano i-export ang Screen Time data sa Mac",
+ "description": "Walang export button ang Screen Time sa Mac. Kopyahin ang report, basahin ang database gamit ang sqlite3 at Full Disk Access, o gumamit ng app.",
+ "inLanguage": "fil",
+ "url": "https://screentimehistory.com/fil/export-screen-time-data-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/fil/export-screen-time-data-mac/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Paano ko i-e-export ang Screen Time data sa Mac ko?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "fil",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Ligtas bang bigyan ang Terminal ng Full Disk Access?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pinapayagan nitong basahin ng anumang pinapatakbo mo sa Terminal ang mga protektadong file, kaya ibigay lang ito habang kailangan at i-off pagkatapos sa Privacy & Security > Full Disk Access. Hindi binabago ng pag-query sa kopya ng database ang Screen Time data mo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bakit hindi ko ma-export ang mas lumang data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dahil wala na ito. Inaalis ng Apple ang Screen Time data pagkalipas ng mga apat na linggo, sa report pati sa mga pinanggagalingang record."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Puwede bang isang app lang ang i-export ko sa Screen Time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oo. Sa database method, puwede mong i-filter ang query gamit ang bundle identifier ng app. Sa System Settings, piliin ang app sa Show pop-up menu at kopyahin ang mga numero nito."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Mga tanong",
+   "item": "https://screentimehistory.com/fil/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Paano i-export ang Screen Time data sa Mac",
+   "item": "https://screentimehistory.com/fil/export-screen-time-data-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/fil/faq/">Mga tanong</a> &rsaquo; Paano i-export ang Screen Time data sa Mac</nav>
+<hr>
+<main>
+<article>
+<h1>Paano i-export ang Screen Time data sa Mac</h1>
+<p><small>Na-update <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Hindi kayang mag-export ng Screen Time ang System Settings.</b> Walang export, share o save option sa <b>Screen Time</b> pane ng Mac. Para makuha ang data, puwede mong kopyahin nang mano-mano ang report, basahin mismo ang database gamit ang Terminal, o gumamit ng app na nagbabasa ng <b>Screen Time</b> data. Lahat ng paraang ito ay hanggang sa data lang na itinatago pa ng Apple, na mga huling apat na linggo.</p>
+<h2>Opsiyon 1: kopyahin ang report sa System Settings</h2>
+<ol>
+<li>Piliin ang <b>Apple menu &gt; System Settings</b> at i-click ang <b>Screen Time</b> sa sidebar.</li>
+<li>I-click ang <b>App &amp; Website Activity</b>.</li>
+<li>Pumili ng device, o <b>All Devices</b>, sa <b>Device</b> pop-up menu.</li>
+<li>Gamitin ang date pop-up menu para lumipat sa araw o linggo, at ang mga arrow button para bumalik.</li>
+<li>Gamitin ang <b>Show</b> pop-up menu sa ilalim ng chart para ilista ang mga app o kategorya.</li>
+<li>Kumuha ng screenshot (<b>Shift-Command-4</b>, pagkatapos ay i-drag sa ibabaw ng window) o i-type ang mga numero sa spreadsheet.</li>
+</ol>
+<p>Ganito rin puwedeng kopyahin ang <b>Notifications</b> at <b>Pickups</b> pane sa <b>Screen Time</b>. Ipinapaliwanag ng pahina ng Apple na <a href="https://support.apple.com/guide/mac-help/view-app-website-activity-settings-screen-mchle37ec855/mac" rel="nofollow noopener">tingnan ang App &amp; Website Activity sa Screen Time sa Mac</a> ang bawat control.</p>
+<p>Ayos ito para sa ilang weekly total. Pero mabagal kung detalye kada app para sa maraming araw ang kailangan.</p>
+<h2>Opsiyon 2: basahin mismo ang database (advanced)</h2>
+<p>Itinatala ng macOS ang paggamit ng app sa mga system database. Ang pinakakilala ay <code>knowledgeC.db</code> sa <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>. SQLite file ito, at kasama sa macOS ang command-line tool na <code>sqlite3</code>, kaya puwede mo itong i-query at i-save ang output.</p>
+<p>Ang proseso:</p>
+<ul>
+<li>Bigyan ang Terminal ng <b>Full Disk Access</b> sa <b>System Settings &gt; Privacy &amp; Security &gt; Full Disk Access</b>. Kung wala nito, hindi papayagan ng macOS na basahin ng Terminal ang file.</li>
+<li>Kopyahin ang database (pati ang mga katabing file na nagtatapos sa <code>-wal</code> at <code>-shm</code>) sa sarili mong folder. Sa kopya lang magtrabaho.</li>
+<li>Mag-run ng query na nagsasama ng oras kada app kada araw at nagko-convert ng mga timestamp, na bilang ng mga segundo mula Enero 1, 2001.</li>
+</ul>
+<p>Nasa <a href="/fil/screen-time-csv-export/">Screen Time CSV export</a> ang buong mga command at sample query. Nasa <a href="/fil/knowledgec-db-screen-time/">knowledgeC.db at Screen Time</a> ang paliwanag sa mga table.</p>
+<p>Alamin muna ang mga limitasyon. Hindi dokumentado ng Apple ang mga database na ito. Mula macOS 13, marami ring usage data ang itinatala sa mas bagong storage na Biome (sa <code>~/Library/Biome</code>), kaya maaaring hindi kumpleto sa <code>knowledgeC.db</code> ang nasa <b>Screen Time</b> report, at maaaring hindi eksaktong tumugma sa Apple ang total mo. Puwedeng magbago ang format sa anumang macOS update, at pareho lang ang maikling panahong sakop ng mga record at ng report.</p>
+<h2>Opsiyon 3: app na nagbabasa ng Screen Time data</h2>
+<p>Kayang gawin ng app na may <b>Full Disk Access</b> ang pagbasa para sa iyo, itago ang bawat araw, at i-export ito sa susunod. Kailangan ang <b>Full Disk Access</b> dahil ito lang ang paraan para payagan ng macOS ang anumang app na basahin ang <b>Screen Time</b> data.</p>
+<h2>Pagsama sa iPhone mo</h2>
+<p>Magkakaroon lang ang Mac ng usage ng iPhone mo kung naka-on ang <b>Share Across Devices</b> sa parehong iPhone (<b>Settings &gt; Screen Time</b>) at Mac (<b>System Settings &gt; Screen Time</b>), gamit ang iisang Apple Account. Lalabas ang iPhone sa <b>Device</b> pop-up menu at magiging available sa Mac ang usage nito. Tingnan ang <a href="/fil/export-screen-time-data-iphone/">pag-export mula sa iPhone</a>.</p>
+<h2>Mga karaniwang tanong</h2>
+<h3>Ligtas bang bigyan ang Terminal ng Full Disk Access?</h3>
+<p>Pinapayagan nitong basahin ng anumang pinapatakbo mo sa Terminal ang mga protektadong file, kaya ibigay lang ito habang kailangan at i-off pagkatapos sa <b>Privacy &amp; Security &gt; Full Disk Access</b>. Hindi binabago ng pag-query sa kopya ng database ang <b>Screen Time</b> data mo.</p>
+<h3>Bakit hindi ko ma-export ang mas lumang data?</h3>
+<p>Dahil wala na ito. Inaalis ng Apple ang <b>Screen Time</b> data pagkalipas ng mga apat na linggo, sa report pati sa mga pinanggagalingang record.</p>
+<h3>Puwede bang isang app lang ang i-export ko sa Screen Time?</h3>
+<p>Oo. Sa database method, puwede mong i-filter ang query gamit ang bundle identifier ng app. Sa <b>System Settings</b>, piliin ang app sa <b>Show</b> pop-up menu at kopyahin ang mga numero nito.</p>
+<h2>Paano nakakatulong ang Screen Time History</h2>
+<p>Ang <a href="/">Screen Time History</a> ay Mac app para sa macOS 14 o mas bago na nagbabasa ng <b>Screen Time</b> data gamit ang <b>Full Disk Access</b>, nagtatago ng bawat araw mula sa pag-install (kasama ang iPhone kapag naka-on ang <b>Share Across Devices</b>), at nag-e-export ng daily time kada app para sa buong history. Hindi nito maie-export ang mga araw na binura na ng Apple bago mo ito na-install.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Mga apat na linggo lang ang itinatago ng Screen Time ng Apple. Ang Screen Time History ay Mac app na nagtatago ng bawat araw mula nang i-install mo ito, kasama ang iPhone sa pamamagitan ng Share Across Devices. Balikan ang bawat linggo, buwan at taon, at i-export ang data.</p>
+<p><a href="/"><b>Tungkol sa app</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">I-download para sa Mac</a> <small>(macOS 14 o mas bago)</small></p>
+</aside>
+<nav>
+<h2>Mga kaugnay na tanong</h2>
+<ul>
+<li><a href="/fil/screen-time-csv-export/">Puwede bang i-export ang Screen Time sa CSV?</a></li>
+<li><a href="/fil/knowledgec-db-screen-time/">Ano ang knowledgeC.db at kaugnayan nito sa Screen Time sa Mac?</a></li>
+<li><a href="/fil/export-screen-time-data-iphone/">Paano i-export ang Screen Time data mula sa iPhone</a></li>
+<li><a href="/fil/mac-screen-time-history/">Paano makita ang Screen Time history sa Mac</a></li>
+<li><a href="/fil/keep-screen-time-history-forever/">Paano permanenteng itago ang Screen Time history</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Iba pang wika: <a href="/export-screen-time-data-mac/" hreflang="en" lang="en">English</a> &middot; <a href="/ar/export-screen-time-data-mac/" hreflang="ar" lang="ar">العربية</a> &middot; <a href="/cs/export-screen-time-data-mac/" hreflang="cs" lang="cs">Čeština</a> &middot; <a href="/de/export-screen-time-data-mac/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/export-screen-time-data-mac/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/export-screen-time-data-mac/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/hi/export-screen-time-data-mac/" hreflang="hi" lang="hi">हिन्दी</a> &middot; <a href="/id/export-screen-time-data-mac/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/export-screen-time-data-mac/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/export-screen-time-data-mac/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/export-screen-time-data-mac/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/ms/export-screen-time-data-mac/" hreflang="ms" lang="ms">Bahasa Melayu</a> &middot; <a href="/nl/export-screen-time-data-mac/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/export-screen-time-data-mac/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/export-screen-time-data-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ro/export-screen-time-data-mac/" hreflang="ro" lang="ro">Română</a> &middot; <a href="/ru/export-screen-time-data-mac/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/export-screen-time-data-mac/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/th/export-screen-time-data-mac/" hreflang="th" lang="th">ไทย</a> &middot; <a href="/tr/export-screen-time-data-mac/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/uk/export-screen-time-data-mac/" hreflang="uk" lang="uk">Українська</a> &middot; <a href="/vi/export-screen-time-data-mac/" hreflang="vi" lang="vi">Tiếng Việt</a> &middot; <a href="/zh-hans/export-screen-time-data-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/export-screen-time-data-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Privacy</a> &middot; Hindi kaugnay ng Apple.</small>
+</body>
+</html>
