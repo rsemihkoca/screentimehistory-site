@@ -1,0 +1,28 @@
+{
+  "_comment": "Interface strings for this language. Copy to content/<lang>/_ui.json and translate the values; keys stay in English. Missing keys fall back to English.",
+  "home": "Screen Time History",
+  "faq": "よくある質問",
+  "faq_title": "スクリーンタイムの疑問と答え",
+  "faq_description": "iPhoneとMacのスクリーンタイムの疑問にストレートに答えます。どこまで過去を見られるか、1ヶ月前の履歴の確認、書き出し、リセットされた・更新されないときの対処まで。",
+  "faq_intro": "iPhoneとMacのスクリーンタイムについて、1ページにつき1つの疑問に答えています。まず手順、そのあとに解説です。",
+  "updated": "更新日",
+  "related": "関連する質問",
+  "languages": "他の言語",
+  "box_title": "Screen Time History",
+  "box_text": "Appleのスクリーンタイムに残るのは約4週間分だけ。Screen Time Historyはインストールした日からの毎日を保存するMacアプリです。「デバイス間で共有」を使えばiPhoneの分も残せるので、週・月・年単位で振り返ったり書き出したりできます。",
+  "box_more": "アプリについて",
+  "box_download": "Mac版をダウンロード",
+  "box_requires": "macOS 14以降",
+  "not_affiliated": "Appleとは提携していません。",
+  "privacy": "プライバシー",
+  "themes": {
+    "history": "スクリーンタイムはどこまで遡れる？",
+    "reports": "週・月・年ごとの使用時間",
+    "export": "スクリーンタイムのデータを書き出す",
+    "problems": "リセットされた・消えた・おかしいとき",
+    "mac": "Macのスクリーンタイム",
+    "other": "その他の質問",
+    "apps": "アプリごとのスクリーンタイム",
+    "wellbeing": "デジタルウェルビーイング"
+  }
+}

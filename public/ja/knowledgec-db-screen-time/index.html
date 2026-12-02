@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>knowledgeC.dbとは？Macのスクリーンタイムのデータベースを解説 · Screen Time History</title>
+<meta name="description" content="knowledgeC.dbは、スクリーンタイムの裏でアプリの使用状況を記録しているmacOSのSQLiteデータベースです。場所、安全な読み方、数週間分しか入っていない理由を解説します。">
+<link rel="canonical" href="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="knowledgeC.dbとは？Macのスクリーンタイムのデータベースを解説 · Screen Time History">
+<meta property="og:description" content="knowledgeC.dbは、スクリーンタイムの裏でアプリの使用状況を記録しているmacOSのSQLiteデータベースです。場所、安全な読み方、数週間分しか入っていない理由を解説します。">
+<meta property="og:url" content="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="ja">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "knowledgeC.dbとは？Macのスクリーンタイムのデータベースを解説",
+ "description": "knowledgeC.dbは、スクリーンタイムの裏でアプリの使用状況を記録しているmacOSのSQLiteデータベースです。場所、安全な読み方、数週間分しか入っていない理由を解説します。",
+ "inLanguage": "ja",
+ "url": "https://screentimehistory.com/ja/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/ja/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "knowledgeC.dbとは何ですか？そこからスクリーンタイムのデータを読むには？",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ja",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "フルディスクアクセスなしでknowledgeC.dbを開ける？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "開けません。macOSはKnowledgeフォルダを保護しているので、フルディスクアクセスを許可するまでターミナル（やほかのアプリ）には「Operation not permitted」と表示されます。macOSがスクリーンタイムのデータの読み取りを許可する方法はこれしかありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "knowledgeC.dbには、システム設定より古いスクリーンタイムのデータがある？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "実際にはありません。ほぼ同じスケジュールで消されるので、たいてい数週間分で、数ヶ月分はありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "iPhoneにもknowledgeC.dbはある？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOSにも似たデータベースはありますが、通常のiPhoneではアクセスできません。アプリもユーザも開けないので、このデータを読むならMacが現実的です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "削除したり編集したりしてもいい？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "やめてください。システムのデータベースを編集すると、スクリーンタイムやほかの機能が壊れることがあり、得るものもありません。作業はコピーだけで行いましょう。"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "よくある質問",
+   "item": "https://screentimehistory.com/ja/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "knowledgeC.dbとは？Macのスクリーンタイムのデータベースを解説",
+   "item": "https://screentimehistory.com/ja/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/ja/faq/">よくある質問</a> &rsaquo; knowledgeC.dbとは？Macのスクリーンタイムのデータベースを解説</nav>
+<hr>
+<main>
+<article>
+<h1>knowledgeC.dbとは？Macのスクリーンタイムのデータベースを解説</h1>
+<p><small>更新日 <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.dbは、どのアプリをいつ使っていたかなどのアクティビティをmacOSが記録しているSQLiteデータベースです。</b> ユーザごとのファイルは <code>~/Library/Application Support/Knowledge/knowledgeC.db</code> にあり、スクリーンタイムのデータ元の1つです。ターミナルにフルディスクアクセスを許可すれば、標準の <code>sqlite3</code> コマンドで読めます（できればコピーに対して）。仕様は非公開で、入っているのはスクリーンタイムのレポートとほぼ同じ約4週間分。また、最近のmacOSでは使用状況の多くがBiomeという新しい保存場所に移っています。</p>
+<h2>場所と中身</h2>
+<p>ファイルはユーザのライブラリにあり、隣に <code>-wal</code> と <code>-shm</code> で終わる関連ファイルがあります（最近の書き込みが入っています）。メインのテーブルは <code>ZOBJECT</code> です。各行が1つのイベントで、開始・終了時刻と、イベントの種類を表す「ストリーム」名を持っています。スクリーンタイムに関係するのは次のものです。</p>
+<ul>
+<li><code>/app/usage</code>: 前面にあったアプリ。<code>ZVALUESTRING</code> にバンドルID（例: <code>com.apple.Safari</code>）が入っています。</li>
+<li><code>/app/webUsage</code>: ブラウザで記録されたウェブサイトの時間。</li>
+</ul>
+<p><code>ZSTARTDATE</code> と <code>ZENDDATE</code> はMacの絶対時間、つまり2001年1月1日からの秒数です。978307200を足すとUnix時間になります。<code>ZSOURCE</code> 列は <code>ZSOURCE</code> テーブルを指しており、そこにデバイスIDが含まれるので、ほかのデバイスから同期された行を区別できます。</p>
+<p>システム全体用のコピーも <code>/private/var/db/CoreDuet/Knowledge/</code> にありますが、こちらはより厳しく保護されています。自分の使用状況を見るなら、ライブラリにあるほうで十分です。</p>
+<h2>安全な読み方</h2>
+<ol>
+<li><b>アップルメニュー &gt; システム設定 &gt; プライバシーとセキュリティ &gt; フルディスクアクセス</b> を開き、<b>ターミナル</b> をオンにします。ターミナルを終了して開き直します。</li>
+<li>データベースと関連ファイルを自分のフォルダにコピーします: <code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>コピーを開きます: <code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>Macが記録しているストリームを一覧表示します: <code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>日付の範囲を確認します: <code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>終わったら <code>.quit</code> と入力し、もう必要なければターミナルのフルディスクアクセスをオフにします。</li>
+</ol>
+<p>先にコピーする理由: 本物のファイルはシステムが使用中だからです。コピーを読めば干渉することはなく、うっかり何かを変えてしまう心配もありません。<code>-wal</code> ファイルも一緒にコピーしないと、最新の記録が抜けることがあります。</p>
+<p>アプリ別・日別に集計してスプレッドシート用のファイルに書き出すクエリは、<a href="/ja/screen-time-csv-export/">スクリーンタイムをCSVに書き出す</a> にあります。</p>
+<h2>知っておきたい限界</h2>
+<ul>
+<li><b>期間は同じく短い。</b> 記録はスクリーンタイムとほぼ同じスケジュール、約4週間で削除されます。隠れた長期保存庫ではなく、消えた日をここから取り戻すこともできません。</li>
+<li><b>Biome。</b> macOS 13とiOS 16以降、Appleは使用状況の多くを <code>~/Library/Biome</code> の下のBiomeに、非公開の形式で記録しています。バージョンによっては、<code>knowledgeC.db</code> の内容がスクリーンタイムのレポートより少なかったり、一部のストリームが空だったりします。</li>
+<li><b>非公開で、変わる。</b> Appleはどのアップデートでもテーブル名やストリーム名を変えられます。今日動くクエリが、アップデート後には何も返さないこともあります。</li>
+<li><b>合計が一致するとは限らない。</b> スクリーンタイムは重なったセッションやごく短いセッションに独自のルールを適用するので、自分で合計した数字がAppleのレポートと違うことがあります。</li>
+<li><b>iPhoneのデータ。</b> iPhoneの使用状況がMacに届くのは「デバイス間で共有」がオンのときだけで、どこに保存されるかはmacOSのバージョンによります。</li>
+</ul>
+<h2>よくある質問</h2>
+<h3>フルディスクアクセスなしでknowledgeC.dbを開ける？</h3>
+<p>開けません。macOSはKnowledgeフォルダを保護しているので、フルディスクアクセスを許可するまでターミナル（やほかのアプリ）には「Operation not permitted」と表示されます。macOSがスクリーンタイムのデータの読み取りを許可する方法はこれしかありません。</p>
+<h3>knowledgeC.dbには、システム設定より古いスクリーンタイムのデータがある？</h3>
+<p>実際にはありません。ほぼ同じスケジュールで消されるので、たいてい数週間分で、数ヶ月分はありません。</p>
+<h3>iPhoneにもknowledgeC.dbはある？</h3>
+<p>iOSにも似たデータベースはありますが、通常のiPhoneではアクセスできません。アプリもユーザも開けないので、このデータを読むならMacが現実的です。</p>
+<h3>削除したり編集したりしてもいい？</h3>
+<p>やめてください。システムのデータベースを編集すると、スクリーンタイムやほかの機能が壊れることがあり、得るものもありません。作業はコピーだけで行いましょう。</p>
+<h2>Screen Time Historyでできること</h2>
+<p><a href="/">Screen Time History</a> は、フルディスクアクセスでスクリーンタイムのデータを読むMacアプリなので、自分でクエリを書いたり形式の変更を追いかけたりする必要がありません。インストールした日から毎日を保存し、「デバイス間で共有」がオンならiPhoneも含みます。システムがすでに削除した日は取り戻せません。</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Appleのスクリーンタイムに残るのは約4週間分だけ。Screen Time Historyはインストールした日からの毎日を保存するMacアプリです。「デバイス間で共有」を使えばiPhoneの分も残せるので、週・月・年単位で振り返ったり書き出したりできます。</p>
+<p><a href="/"><b>アプリについて</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Mac版をダウンロード</a> <small>(macOS 14以降)</small></p>
+</aside>
+<nav>
+<h2>関連する質問</h2>
+<ul>
+<li><a href="/ja/screen-time-csv-export/">スクリーンタイムをCSVで書き出す方法はある？</a></li>
+<li><a href="/ja/export-screen-time-data-mac/">Macのスクリーンタイムのデータを書き出す方法</a></li>
+<li><a href="/ja/mac-screen-time-history/">Macでスクリーンタイムの履歴を見る方法</a></li>
+<li><a href="/ja/how-far-back-does-screen-time-go/">スクリーンタイムはどこまで遡れる？過去の履歴は何日前まで見られるか</a></li>
+<li><a href="/ja/keep-screen-time-history-forever/">スクリーンタイムの履歴をずっと残す方法（消える前に保存）</a></li>
+</ul>
+</nav>
+</main>
+<p><small>他の言語: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/es/knowledgec-db-screen-time/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/knowledgec-db-screen-time/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/tr/knowledgec-db-screen-time/" hreflang="tr" lang="tr">Türkçe</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">プライバシー</a> &middot; Appleとは提携していません。</small>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スクリーンタイムをCSVで書き出す方法はある？ · Screen Time History</title>
+<meta name="description" content="Appleのスクリーンタイムには、CSVへの書き出し機能はありません。MacならknowledgeC.dbからsqlite3でCSVを作れます。iPhoneはスクリーンショットと手入力の記録で対応します。">
+<link rel="canonical" href="https://screentimehistory.com/ja/screen-time-csv-export/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/screen-time-csv-export/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/screen-time-csv-export/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/screen-time-csv-export/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/screen-time-csv-export/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/screen-time-csv-export/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="スクリーンタイムをCSVで書き出す方法はある？ · Screen Time History">
+<meta property="og:description" content="Appleのスクリーンタイムには、CSVへの書き出し機能はありません。MacならknowledgeC.dbからsqlite3でCSVを作れます。iPhoneはスクリーンショットと手入力の記録で対応します。">
+<meta property="og:url" content="https://screentimehistory.com/ja/screen-time-csv-export/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="ja">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "スクリーンタイムをCSVで書き出す方法はある？",
+ "description": "Appleのスクリーンタイムには、CSVへの書き出し機能はありません。MacならknowledgeC.dbからsqlite3でCSVを作れます。iPhoneはスクリーンショットと手入力の記録で対応します。",
+ "inLanguage": "ja",
+ "url": "https://screentimehistory.com/ja/screen-time-csv-export/",
+ "dateModified": "2026-12-01",
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "text": "アップルメニュー > システム設定 > プライバシーとセキュリティ > フルディスクアクセス を開き、ターミナル をオンにします（一覧にない場合は + ボタンで追加します）。そのあとターミナルを終了して開き直します。"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "text": "作業用のフォルダを作ります: mkdir -p ~/Desktop/screentime-copy"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "text": "使用中のデータベースに触れないよう、データベースと付随ファイルをコピーします: cp ~/Library/Application\\ Support/Knowledge/knowledgeC.db ~/Desktop/screentime-copy/"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "text": "コピーが開けるか確認します: sqlite3 ~/Desktop/screentime-copy/knowledgeC.db \".tables\" を実行して、ZOBJECT や ZSOURCE を含むテーブルの一覧が出ればOKです。"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "text": "下のクエリをCSV出力で実行し、デスクトップのファイルに保存します。"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "text": "screen-time.csv をNumbersかExcelで開きます。"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 7,
+   "text": "もう必要なければ、ターミナルのフルディスクアクセスをオフに戻します。"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "よくある質問",
+   "item": "https://screentimehistory.com/ja/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "スクリーンタイムをCSVで書き出す方法はある？",
+   "item": "https://screentimehistory.com/ja/screen-time-csv-export/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/ja/faq/">よくある質問</a> &rsaquo; スクリーンタイムをCSVで書き出す方法はある？</nav>
+<hr>
+<main>
+<article>
+<h1>スクリーンタイムをCSVで書き出す方法はある？</h1>
+<p><small>更新日 <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Appleのスクリーンタイムからはできません。CSVに限らず、書き出し機能そのものがありません。</b> Macなら、ターミナルにフルディスクアクセスを許可したうえで、標準の <code>sqlite3</code> ツールでシステムのデータベース <code>knowledgeC.db</code> を読み出せば、自分でCSVを作れます。ただし対象はおおむね直近4週間分だけで、数字がAppleのレポートと完全には一致しないこともあります。Macがない場合は、スクリーンショットの数字を表計算シートに手で入力するしかありません。</p>
+<h2>MacでknowledgeC.dbからCSVを作る</h2>
+<ol>
+<li><b>アップルメニュー &gt; システム設定 &gt; プライバシーとセキュリティ &gt; フルディスクアクセス</b> を開き、<b>ターミナル</b> をオンにします（一覧にない場合は <b>+</b> ボタンで追加します）。そのあとターミナルを終了して開き直します。</li>
+<li>作業用のフォルダを作ります: <code>mkdir -p ~/Desktop/screentime-copy</code></li>
+<li>使用中のデータベースに触れないよう、データベースと付随ファイルをコピーします: <code>cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/Desktop/screentime-copy/</code></li>
+<li>コピーが開けるか確認します: <code>sqlite3 ~/Desktop/screentime-copy/knowledgeC.db ".tables"</code> を実行して、<code>ZOBJECT</code> や <code>ZSOURCE</code> を含むテーブルの一覧が出ればOKです。</li>
+<li>下のクエリをCSV出力で実行し、デスクトップのファイルに保存します。</li>
+<li><code>screen-time.csv</code> をNumbersかExcelで開きます。</li>
+<li>もう必要なければ、ターミナルのフルディスクアクセスをオフに戻します。</li>
+</ol>
+<p>このクエリは、日ごと・アプリごとの使用時間を合計します。このデータベースのタイムスタンプはMacの絶対時間（2001年1月1日からの秒数）なので、978307200を足すと通常のUnix時間になります。</p>
+<pre><code>sqlite3 -header -csv ~/Desktop/screentime-copy/knowledgeC.db "
+SELECT
+  date(o.ZSTARTDATE + 978307200, 'unixepoch', 'localtime') AS day,
+  o.ZVALUESTRING AS app,
+  ROUND(SUM(o.ZENDDATE - o.ZSTARTDATE) / 60.0, 1) AS minutes,
+  s.ZDEVICEID AS device
+FROM ZOBJECT o
+LEFT JOIN ZSOURCE s ON o.ZSOURCE = s.Z_PK
+WHERE o.ZSTREAMNAME = '/app/usage'
+GROUP BY day, app, device
+ORDER BY day, minutes DESC;
+" &gt; ~/Desktop/screen-time.csv</code></pre>
+<p><code>app</code> は <code>com.apple.Safari</code> のようなバンドルIDです。ほかのデバイスのデータが入っている場合は、<code>device</code> で行がデバイスごとに分かれます。Webサイトの時間は別のストリーム <code>/app/webUsage</code> に入っていて、同じ方法で取り出せます。</p>
+<h2>結果を見るときの注意</h2>
+<ul>
+<li><b>期間は短い。</b> データベースはレポートとほぼ同じタイミングで古いデータが消されるので、取れるのはおおむね4週間分です。もっと長い履歴が欲しいなら、定期的に実行して毎回のCSVを残しておきましょう。</li>
+<li><b>スクリーンタイムと一致しないことがある。</b> macOS 13以降、Appleは多くの使用データをBiome（<code>~/Library/Biome</code>）という新しい保存先にも記録していて、その形式は公開されていません。macOSのバージョンによっては <code>knowledgeC.db</code> に一部の使用が入っていなかったり、重なったセッションやごく短いセッションの数え方がAppleのレポートと違ったりします。</li>
+<li><b>使えなくなることがある。</b> これらのテーブルはAppleが公開しているものではなく、アップデートで名前が変わったり空になったりすることがあります。クエリが何も返さないときは、<code>SELECT DISTINCT ZSTREAMNAME FROM ZOBJECT;</code> でお使いのバージョンにどんなストリームがあるか確認してください。</li>
+<li><b>「Operation not permitted」</b> と出る場合は、ターミナルにまだフルディスクアクセスがないか、許可したあとにターミナルを再起動していません。</li>
+</ul>
+<p>このファイルについて詳しくは <a href="/ja/knowledgec-db-screen-time/">knowledgeC.dbとスクリーンタイム</a> を参照してください。</p>
+<h2>Macがない場合: スクリーンショットと手入力の記録</h2>
+<p>iPhoneには読み出せるファイルがありません。代わりに次の方法をとります。</p>
+<ul>
+<li><b>設定 &gt; スクリーンタイム &gt; 1日の平均</b>（iOS 26以前は <b>すべてのアプリとWebサイトのアクティビティを確認する</b>）を開き、<b>週</b> や <b>日</b> の表示と <b>よく使われたもの</b> の一覧をスクリーンショットします。</li>
+<li>日付・アプリ・分数の列がある表計算シートを作り、数字を入力します。テキスト認識表示を使えば、スクリーンショットから数字をそのままコピーできます。</li>
+<li>Numbers（<b>ファイル &gt; 書き出す &gt; CSV</b>）かGoogleスプレッドシートでCSVとして保存します。</li>
+</ul>
+<p>日ごと・アプリごとのデータを毎日やるのは大変ですが、週の合計くらいなら現実的です。<b>デバイス間で共有</b> をオンにしてiPhoneの使用状況をMacに送り、上の方法を使うこともできます。<a href="/ja/export-screen-time-data-iphone/">iPhoneからの書き出し</a> を参照してください。</p>
+<h2>Screen Time Historyでできること</h2>
+<p><a href="/">Screen Time History</a> は、フルディスクアクセスで同じスクリーンタイムのデータを読み取るMacアプリなので、ターミナルやSQLは必要ありません。インストールした日からの毎日を保存し、「デバイス間で共有」がオンならiPhoneの分も含めて、保存した全期間の日ごと・アプリごとの時間を書き出せます。インストール前にAppleが削除した日は書き出せません。</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Appleのスクリーンタイムに残るのは約4週間分だけ。Screen Time Historyはインストールした日からの毎日を保存するMacアプリです。「デバイス間で共有」を使えばiPhoneの分も残せるので、週・月・年単位で振り返ったり書き出したりできます。</p>
+<p><a href="/"><b>アプリについて</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Mac版をダウンロード</a> <small>(macOS 14以降)</small></p>
+</aside>
+<nav>
+<h2>関連する質問</h2>
+<ul>
+<li><a href="/ja/export-screen-time-data-mac/">Macのスクリーンタイムのデータを書き出す方法</a></li>
+<li><a href="/ja/knowledgec-db-screen-time/">knowledgeC.dbとは？Macのスクリーンタイムのデータベースを解説</a></li>
+<li><a href="/ja/export-screen-time-data-iphone/">iPhoneのスクリーンタイムのデータを書き出す方法</a></li>
+<li><a href="/ja/keep-screen-time-history-forever/">スクリーンタイムの履歴をずっと残す方法（消える前に保存）</a></li>
+<li><a href="/ja/screen-time-by-app/">スクリーンタイムでアプリごとの使用時間を見る方法（iPhone・Mac）</a></li>
+</ul>
+</nav>
+</main>
+<p><small>他の言語: <a href="/screen-time-csv-export/" hreflang="en" lang="en">English</a> &middot; <a href="/es/screen-time-csv-export/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/screen-time-csv-export/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/pt-br/screen-time-csv-export/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/tr/screen-time-csv-export/" hreflang="tr" lang="tr">Türkçe</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">プライバシー</a> &middot; Appleとは提携していません。</small>
+</body>
+</html>

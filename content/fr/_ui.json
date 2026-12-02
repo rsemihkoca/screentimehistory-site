@@ -1,0 +1,28 @@
+{
+  "_comment": "Textes d’interface pour cette langue. Copie ce fichier dans content/<lang>/_ui.json et traduis les valeurs ; les clés restent en anglais. Les clés manquantes utilisent l’anglais.",
+  "home": "Screen Time History",
+  "faq": "FAQ",
+  "faq_title": "Questions et réponses sur Temps d’écran",
+  "faq_description": "Des réponses claires sur Temps d’écran sur iPhone et Mac : durée de l’historique, anciens mois, export et solutions en cas de réinitialisation ou de blocage.",
+  "faq_intro": "Chaque page répond à une question sur Temps d’écran d’Apple sur iPhone et Mac, en commençant par les étapes à suivre.",
+  "updated": "Mis à jour le",
+  "related": "Questions liées",
+  "languages": "Autres langues",
+  "box_title": "Screen Time History",
+  "box_text": "Temps d’écran d’Apple conserve environ quatre semaines. Screen Time History est une app Mac qui garde chaque journée dès son installation, y compris celles de ton iPhone grâce à Partager entre les appareils. Tu peux ainsi consulter et exporter ton historique par semaine, mois et année.",
+  "box_more": "À propos de l’app",
+  "box_download": "Télécharger pour Mac",
+  "box_requires": "macOS 14 ou version ultérieure",
+  "not_affiliated": "Sans affiliation avec Apple.",
+  "privacy": "Confidentialité",
+  "themes": {
+    "history": "Jusqu’où remonte Temps d’écran",
+    "reports": "Les chiffres par semaine, mois et année",
+    "export": "Exporter les données de Temps d’écran",
+    "problems": "Temps d’écran se réinitialise, disparaît ou affiche des chiffres faux",
+    "mac": "Temps d’écran sur Mac",
+    "other": "Autres questions",
+    "apps": "Le temps passé dans chaque app",
+    "wellbeing": "Bien-être numérique"
+  }
+}
