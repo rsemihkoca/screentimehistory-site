@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cum exporți datele din Timp de utilizare pe Mac · Screen Time History</title>
+<meta name="description" content="Pe Mac, Timp de utilizare nu are export. Copiază raportul, citește baza de date cu sqlite3 și Acces complet la disc sau folosește o aplicație.">
+<link rel="canonical" href="https://screentimehistory.com/ro/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ar" href="https://screentimehistory.com/ar/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="cs" href="https://screentimehistory.com/cs/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="hi" href="https://screentimehistory.com/hi/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ms" href="https://screentimehistory.com/ms/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ro" href="https://screentimehistory.com/ro/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="th" href="https://screentimehistory.com/th/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="uk" href="https://screentimehistory.com/uk/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Cum exporți datele din Timp de utilizare pe Mac · Screen Time History">
+<meta property="og:description" content="Pe Mac, Timp de utilizare nu are export. Copiază raportul, citește baza de date cu sqlite3 și Acces complet la disc sau folosește o aplicație.">
+<meta property="og:url" content="https://screentimehistory.com/ro/export-screen-time-data-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="ro">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Cum exporți datele din Timp de utilizare pe Mac",
+ "description": "Pe Mac, Timp de utilizare nu are export. Copiază raportul, citește baza de date cu sqlite3 și Acces complet la disc sau folosește o aplicație.",
+ "inLanguage": "ro",
+ "url": "https://screentimehistory.com/ro/export-screen-time-data-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/ro/export-screen-time-data-mac/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Cum export datele din Timp de utilizare pe Mac?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ro",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Este sigur să acord Terminalului Acces complet la disc?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Permisiunea permite oricărui program rulat în Terminal să citească fișiere protejate. Acord-o doar cât ai nevoie de ea și dezactiveaz-o apoi în Intimitate și securitate > Acces complet la disc. Interogarea unei copii a bazei de date nu modifică datele Timp de utilizare."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "De ce nu pot exporta date mai vechi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pentru că nu mai există. Apple elimină datele Timp de utilizare după aproximativ patru săptămâni, atât din raport, cât și din înregistrările pe care se bazează."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pot exporta datele pentru o singură aplicație?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Dacă folosești baza de date, poți filtra interogarea după identificatorul pachetului aplicației. În Configurări sistem, alege aplicația din meniul pop-up Afișați și copiază valorile ei."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Întrebări frecvente",
+   "item": "https://screentimehistory.com/ro/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Cum exporți datele din Timp de utilizare pe Mac",
+   "item": "https://screentimehistory.com/ro/export-screen-time-data-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/ro/faq/">Întrebări frecvente</a> &rsaquo; Cum exporți datele din Timp de utilizare pe Mac</nav>
+<hr>
+<main>
+<article>
+<h1>Cum exporți datele din Timp de utilizare pe Mac</h1>
+<p><small>Actualizat <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Configurări sistem nu poate exporta datele Timp de utilizare.</b> Panoul Timp de utilizare de pe Mac nu oferă export, partajare sau salvare. Poți copia manual raportul, poți citi baza de date din spatele lui prin Terminal sau poți folosi o aplicație care citește aceste date. Toate variantele ajung doar la ce mai păstrează Apple: aproximativ ultimele patru săptămâni.</p>
+<h2>Opțiunea 1: copiază raportul din Configurări sistem</h2>
+<ol>
+<li>Alege <b>meniul Apple &gt; Configurări sistem</b> și fă clic pe <b>Timp de utilizare</b> în bara laterală.</li>
+<li>Fă clic pe <b>Activitate aplicații și site‑uri web</b>.</li>
+<li>Alege un dispozitiv sau <b>Toate dispozitivele</b> din meniul pop-up <b>Dispozitiv</b>.</li>
+<li>Folosește meniul pop-up pentru dată ca să treci de la zi la săptămână și săgețile ca să mergi înapoi.</li>
+<li>Din meniul pop-up <b>Afișați</b> de sub grafic, afișează aplicațiile sau categoriile.</li>
+<li>Fă o captură de ecran (<b>Shift-Command-4</b>, apoi trage peste fereastră) sau transcrie valorile într-o foaie de calcul.</li>
+</ol>
+<p>Poți copia la fel și panourile <b>Notificări</b> și <b>Accesări</b> din Timp de utilizare. Pagina Apple <a href="https://support.apple.com/guide/mac-help/view-app-website-activity-settings-screen-mchle37ec855/mac" rel="nofollow noopener">Vizualizarea activității aplicațiilor și site-urilor web în Timp de utilizare pe Mac</a> explică fiecare control.</p>
+<p>Metoda este potrivită pentru câteva totaluri săptămânale. Pentru valori pe aplicații de-a lungul multor zile devine lentă.</p>
+<h2>Opțiunea 2: citește singur baza de date (avansat)</h2>
+<p>macOS înregistrează utilizarea aplicațiilor în baze de date ale sistemului, cea mai cunoscută fiind <code>knowledgeC.db</code>, la <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>. Este un fișier SQLite, iar macOS include instrumentul de linie de comandă <code>sqlite3</code>, cu care poți face interogări și salva rezultatele.</p>
+<p>Pe scurt:</p>
+<ul>
+<li>Acordă Terminalului acces în <b>Configurări sistem &gt; Intimitate și securitate &gt; Acces complet la disc</b>. Fără el, macOS împiedică Terminal să citească fișierul.</li>
+<li>Copiază baza de date și fișierele alăturate ale căror nume se termină în <code>-wal</code> și <code>-shm</code> într-un dosar propriu. Lucrează doar pe copie.</li>
+<li>Rulează o interogare care adună utilizarea pe aplicație și zi și convertește marcajele temporale, măsurate în secunde de la 1 ianuarie 2001.</li>
+</ul>
+<p>Comenzile complete, inclusiv un exemplu de interogare, se află în <a href="/ro/screen-time-csv-export/">exportul CSV al datelor Timp de utilizare</a>. Semnificația tabelelor este explicată în <a href="/ro/knowledgec-db-screen-time/">knowledgeC.db și Timp de utilizare</a>.</p>
+<p>Ține cont de limite înainte să începi. Apple nu documentează aceste baze de date. Din macOS 13, multe date de utilizare sunt înregistrate și într-un sistem mai nou, numit Biome, sub <code>~/Library/Biome</code>. Prin urmare, <code>knowledgeC.db</code> poate să nu conțină tot ce apare în raport, iar totalurile tale pot diferi de cele Apple. Formatul se poate schimba la orice actualizare macOS, iar înregistrările acoperă aceeași perioadă scurtă ca raportul.</p>
+<h2>Opțiunea 3: o aplicație care citește datele Timp de utilizare</h2>
+<p>O aplicație cu Acces complet la disc poate citi datele în locul tău, poate stoca fiecare zi și le poate exporta ulterior. Acces complet la disc este necesar, fiind singura cale prin care macOS permite unei aplicații să citească datele Timp de utilizare.</p>
+<h2>Cum incluzi iPhone-ul</h2>
+<p>Mac-ul are datele de utilizare ale iPhone-ului doar dacă <b>Partajare între dispozitive</b> este activată atât pe iPhone (<b>Configurări &gt; Timp de utilizare</b>), cât și pe Mac (<b>Configurări sistem &gt; Timp de utilizare</b>), cu același cont Apple. Atunci iPhone-ul apare în meniul pop-up <b>Dispozitiv</b>, iar utilizarea lui este disponibilă pe Mac. Vezi <a href="/ro/export-screen-time-data-iphone/">exportarea de pe iPhone</a>.</p>
+<h2>Întrebări frecvente</h2>
+<h3>Este sigur să acord Terminalului Acces complet la disc?</h3>
+<p>Permisiunea permite oricărui program rulat în Terminal să citească fișiere protejate. Acord-o doar cât ai nevoie de ea și dezactiveaz-o apoi în <b>Intimitate și securitate &gt; Acces complet la disc</b>. Interogarea unei copii a bazei de date nu modifică datele Timp de utilizare.</p>
+<h3>De ce nu pot exporta date mai vechi?</h3>
+<p>Pentru că nu mai există. Apple elimină datele Timp de utilizare după aproximativ patru săptămâni, atât din raport, cât și din înregistrările pe care se bazează.</p>
+<h3>Pot exporta datele pentru o singură aplicație?</h3>
+<p>Da. Dacă folosești baza de date, poți filtra interogarea după identificatorul pachetului aplicației. În Configurări sistem, alege aplicația din meniul pop-up <b>Afișați</b> și copiază valorile ei.</p>
+<h2>Cum te ajută Screen Time History</h2>
+<p><a href="/">Screen Time History</a> este o aplicație pentru macOS 14 sau o versiune ulterioară. Citește datele Timp de utilizare cu Acces complet la disc, păstrează fiecare zi de la instalare, inclusiv datele iPhone-ului când Partajare între dispozitive este activată, și exportă timpul zilnic pe aplicații pentru întregul istoric. Nu poate exporta zilele șterse de Apple înainte să o instalezi.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Funcția Timp de utilizare de la Apple păstrează aproximativ patru săptămâni. Screen Time History este o aplicație pentru Mac care păstrează fiecare zi de la instalare, inclusiv datele iPhone-ului prin Partajare între dispozitive. Poți consulta istoricul pe săptămâni, luni și ani și poți exporta datele.</p>
+<p><a href="/"><b>Despre aplicație</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Descarcă pentru Mac</a> <small>(macOS 14 sau o versiune ulterioară)</small></p>
+</aside>
+<nav>
+<h2>Întrebări similare</h2>
+<ul>
+<li><a href="/ro/screen-time-csv-export/">Cum exporți datele Timp de utilizare în CSV</a></li>
+<li><a href="/ro/knowledgec-db-screen-time/">Ce este knowledgeC.db și ce legătură are cu Timp de utilizare?</a></li>
+<li><a href="/ro/export-screen-time-data-iphone/">Cum exporți datele din Timp de utilizare de pe iPhone</a></li>
+<li><a href="/ro/mac-screen-time-history/">Cum vezi istoricul Timp de utilizare pe Mac</a></li>
+<li><a href="/ro/keep-screen-time-history-forever/">Cum păstrezi permanent istoricul Timp de utilizare</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Alte limbi: <a href="/export-screen-time-data-mac/" hreflang="en" lang="en">English</a> &middot; <a href="/ar/export-screen-time-data-mac/" hreflang="ar" lang="ar">العربية</a> &middot; <a href="/cs/export-screen-time-data-mac/" hreflang="cs" lang="cs">Čeština</a> &middot; <a href="/de/export-screen-time-data-mac/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/export-screen-time-data-mac/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/export-screen-time-data-mac/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/hi/export-screen-time-data-mac/" hreflang="hi" lang="hi">हिन्दी</a> &middot; <a href="/id/export-screen-time-data-mac/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/export-screen-time-data-mac/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/export-screen-time-data-mac/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/export-screen-time-data-mac/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/ms/export-screen-time-data-mac/" hreflang="ms" lang="ms">Bahasa Melayu</a> &middot; <a href="/nl/export-screen-time-data-mac/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/export-screen-time-data-mac/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/export-screen-time-data-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ru/export-screen-time-data-mac/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/export-screen-time-data-mac/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/th/export-screen-time-data-mac/" hreflang="th" lang="th">ไทย</a> &middot; <a href="/tr/export-screen-time-data-mac/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/uk/export-screen-time-data-mac/" hreflang="uk" lang="uk">Українська</a> &middot; <a href="/vi/export-screen-time-data-mac/" hreflang="vi" lang="vi">Tiếng Việt</a> &middot; <a href="/zh-hans/export-screen-time-data-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/export-screen-time-data-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Confidențialitate</a> &middot; Fără afiliere cu Apple.</small>
+</body>
+</html>

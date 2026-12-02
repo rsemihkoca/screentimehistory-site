@@ -1,0 +1,28 @@
+{
+  "_comment": "Textele interfeței pentru această limbă. Cheile rămân în engleză. Valorile lipsă sunt afișate în engleză.",
+  "home": "Screen Time History",
+  "faq": "Întrebări frecvente",
+  "faq_title": "Întrebări și răspunsuri despre Timp de utilizare",
+  "faq_description": "Răspunsuri clare despre Timp de utilizare pe iPhone și Mac: cât istoric păstrează, cum vezi lunile anterioare, cum exporți datele și ce faci când se resetează sau nu se actualizează.",
+  "faq_intro": "Fiecare pagină răspunde la o întrebare despre funcția Timp de utilizare de la Apple pe iPhone și Mac, începând cu pașii de urmat.",
+  "updated": "Actualizat",
+  "related": "Întrebări similare",
+  "languages": "Alte limbi",
+  "box_title": "Screen Time History",
+  "box_text": "Funcția Timp de utilizare de la Apple păstrează aproximativ patru săptămâni. Screen Time History este o aplicație pentru Mac care păstrează fiecare zi de la instalare, inclusiv datele iPhone-ului prin Partajare între dispozitive. Poți consulta istoricul pe săptămâni, luni și ani și poți exporta datele.",
+  "box_more": "Despre aplicație",
+  "box_download": "Descarcă pentru Mac",
+  "box_requires": "macOS 14 sau o versiune ulterioară",
+  "not_affiliated": "Fără afiliere cu Apple.",
+  "privacy": "Confidențialitate",
+  "themes": {
+    "history": "Cât istoric păstrează Timp de utilizare",
+    "reports": "Statistici săptămânale, lunare și anuale",
+    "export": "Exportarea datelor din Timp de utilizare",
+    "problems": "Când Timp de utilizare se resetează, dispare sau arată date greșite",
+    "mac": "Timp de utilizare pe Mac",
+    "other": "Alte întrebări",
+    "apps": "Timpul petrecut în anumite aplicații",
+    "wellbeing": "Bunăstare digitală"
+  }
+}

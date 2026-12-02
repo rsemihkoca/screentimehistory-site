@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ce este knowledgeC.db și ce legătură are cu Timp de utilizare? · Screen Time History</title>
+<meta name="description" content="knowledgeC.db este o bază SQLite din macOS care înregistrează utilizarea aplicațiilor. Află unde se află, cum o citești și de ce păstrează puțin istoric.">
+<link rel="canonical" href="https://screentimehistory.com/ro/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ar" href="https://screentimehistory.com/ar/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="cs" href="https://screentimehistory.com/cs/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="hi" href="https://screentimehistory.com/hi/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ms" href="https://screentimehistory.com/ms/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ro" href="https://screentimehistory.com/ro/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="th" href="https://screentimehistory.com/th/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="uk" href="https://screentimehistory.com/uk/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Ce este knowledgeC.db și ce legătură are cu Timp de utilizare? · Screen Time History">
+<meta property="og:description" content="knowledgeC.db este o bază SQLite din macOS care înregistrează utilizarea aplicațiilor. Află unde se află, cum o citești și de ce păstrează puțin istoric.">
+<meta property="og:url" content="https://screentimehistory.com/ro/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="ro">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Ce este knowledgeC.db și ce legătură are cu Timp de utilizare?",
+ "description": "knowledgeC.db este o bază SQLite din macOS care înregistrează utilizarea aplicațiilor. Află unde se află, cum o citești și de ce păstrează puțin istoric.",
+ "inLanguage": "ro",
+ "url": "https://screentimehistory.com/ro/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/ro/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Ce este knowledgeC.db și cum citesc din ea datele Timp de utilizare?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ro",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Pot deschide knowledgeC.db fără Acces complet la disc?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nu. macOS protejează dosarul Knowledge, așa că Terminal sau orice altă aplicație primește „Operation not permitted” până când are Acces complet la disc. Doar așa permite macOS citirea datelor Timp de utilizare."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "knowledgeC.db conține date mai vechi decât Configurări sistem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "În practică, nu. Este curățată aproximativ în același ritm, deci vei vedea de obicei câteva săptămâni, nu luni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Există knowledgeC.db și pe iPhone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOS are baze de date similare, dar nu sunt accesibile pe un iPhone obișnuit. Aplicațiile și utilizatorii nu le pot deschide, deci Mac-ul este locul practic pentru a citi aceste date."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pot să o șterg sau să o modific?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nu face asta. Modificarea bazelor de date ale sistemului poate strica Timp de utilizare sau alte funcții și nu aduce niciun beneficiu. Lucrează doar pe copii."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Întrebări frecvente",
+   "item": "https://screentimehistory.com/ro/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Ce este knowledgeC.db și ce legătură are cu Timp de utilizare?",
+   "item": "https://screentimehistory.com/ro/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/ro/faq/">Întrebări frecvente</a> &rsaquo; Ce este knowledgeC.db și ce legătură are cu Timp de utilizare?</nav>
+<hr>
+<main>
+<article>
+<h1>Ce este knowledgeC.db și ce legătură are cu Timp de utilizare?</h1>
+<p><small>Actualizat <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.db este o bază de date SQLite în care macOS înregistrează activități, de exemplu ce aplicație era folosită și când.</b> Copia fiecărui utilizator se află la <code>~/Library/Application Support/Knowledge/knowledgeC.db</code> și este una dintre sursele funcției Timp de utilizare. O poți citi cu instrumentul inclus <code>sqlite3</code>, după ce acorzi Terminalului Acces complet la disc, de preferat lucrând pe o copie. Nu este documentată, acoperă aproximativ aceleași patru săptămâni ca raportul Timp de utilizare, iar în versiunile recente de macOS multe date au fost mutate într-un sistem mai nou, numit Biome.</p>
+<h2>Unde se află și ce conține</h2>
+<p>Fișierul se află în dosarul Library al utilizatorului, alături de fișiere auxiliare cu terminațiile <code>-wal</code> și <code>-shm</code>, care conțin scrieri recente. Tabelul principal este <code>ZOBJECT</code>. Fiecare rând este un eveniment cu o oră de început, una de sfârșit și un nume de „flux” care indică tipul evenimentului. Fluxurile relevante pentru Timp de utilizare sunt:</p>
+<ul>
+<li><code>/app/usage</code>: aplicația aflată în prim-plan, cu identificatorul pachetului în <code>ZVALUESTRING</code>, de exemplu <code>com.apple.Safari</code>.</li>
+<li><code>/app/webUsage</code>: timpul petrecut pe site-uri web, înregistrat pentru browsere.</li>
+</ul>
+<p><code>ZSTARTDATE</code> și <code>ZENDDATE</code> sunt exprimate în timpul absolut Mac: secunde de la 1 ianuarie 2001. Adaugă 978307200 pentru a obține timpul Unix. Coloana <code>ZSOURCE</code> trimite la tabelul <code>ZSOURCE</code>, care include un identificator de dispozitiv, astfel încât rândurile sincronizate de pe alte dispozitive pot fi diferențiate.</p>
+<p>Există și o copie la nivel de sistem în <code>/private/var/db/CoreDuet/Knowledge/</code>, protejată mai strict. Pentru utilizarea proprie, consultă copia din Library-ul tău.</p>
+<h2>Cum o citești în siguranță</h2>
+<ol>
+<li>Deschide <b>meniul Apple &gt; Configurări sistem &gt; Intimitate și securitate &gt; Acces complet la disc</b> și activează permisiunea pentru <b>Terminal</b>. Închide și redeschide Terminal.</li>
+<li>Copiază baza de date și fișierele auxiliare într-un dosar propriu: <code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>Deschide copia: <code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>Afișează fluxurile înregistrate de Mac: <code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>Verifică intervalul de date: <code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>Scrie <code>.quit</code> când ai terminat și dezactivează Acces complet la disc pentru Terminal dacă nu mai ai nevoie de el.</li>
+</ol>
+<p>De ce copiezi mai întâi: fișierul original este folosit de sistem. Citirea unei copii nu îl poate perturba și nu riști să modifici ceva din greșeală. Copiază și fișierul <code>-wal</code>, altfel pot lipsi cele mai recente înregistrări.</p>
+<p>Pentru o interogare gata de folosit care calculează timpul pe aplicație și zi și îl scrie într-un fișier pentru foi de calcul, vezi <a href="/ro/screen-time-csv-export/">exportul CSV al datelor Timp de utilizare</a>.</p>
+<h2>Limite de care să ții cont</h2>
+<ul>
+<li><b>Aceeași perioadă scurtă.</b> Înregistrările sunt eliminate aproximativ în același ritm ca în Timp de utilizare, după circa patru săptămâni. Baza de date nu este o arhivă ascunsă pe termen lung, iar zilele șterse nu pot fi recuperate din ea.</li>
+<li><b>Biome.</b> Din macOS 13 și iOS 16, Apple înregistrează multe date de utilizare în Biome, sub <code>~/Library/Biome</code>, într-un format nedocumentat. În funcție de versiune, <code>knowledgeC.db</code> poate conține mai puțin decât raportul Timp de utilizare sau unele fluxuri pot fi goale.</li>
+<li><b>Nedocumentată și schimbătoare.</b> Apple poate schimba numele tabelelor și fluxurilor la orice actualizare. O interogare care merge azi poate să nu returneze nimic după o actualizare.</li>
+<li><b>Totalurile nu coincid întotdeauna.</b> Timp de utilizare aplică propriile reguli pentru sesiunile suprapuse și cele foarte scurte, deci sumele tale pot diferi de raportul Apple.</li>
+<li><b>Datele iPhone-ului.</b> Utilizarea iPhone-ului ajunge pe Mac doar când Partajare între dispozitive este activată, iar locul unde este stocată depinde de versiunea macOS.</li>
+</ul>
+<h2>Întrebări frecvente</h2>
+<h3>Pot deschide knowledgeC.db fără Acces complet la disc?</h3>
+<p>Nu. macOS protejează dosarul Knowledge, așa că Terminal sau orice altă aplicație primește „Operation not permitted” până când are Acces complet la disc. Doar așa permite macOS citirea datelor Timp de utilizare.</p>
+<h3>knowledgeC.db conține date mai vechi decât Configurări sistem?</h3>
+<p>În practică, nu. Este curățată aproximativ în același ritm, deci vei vedea de obicei câteva săptămâni, nu luni.</p>
+<h3>Există knowledgeC.db și pe iPhone?</h3>
+<p>iOS are baze de date similare, dar nu sunt accesibile pe un iPhone obișnuit. Aplicațiile și utilizatorii nu le pot deschide, deci Mac-ul este locul practic pentru a citi aceste date.</p>
+<h3>Pot să o șterg sau să o modific?</h3>
+<p>Nu face asta. Modificarea bazelor de date ale sistemului poate strica Timp de utilizare sau alte funcții și nu aduce niciun beneficiu. Lucrează doar pe copii.</p>
+<h2>Cum te ajută Screen Time History</h2>
+<p><a href="/">Screen Time History</a> este o aplicație pentru Mac care citește datele Timp de utilizare cu Acces complet la disc. Nu mai trebuie să scrii interogări sau să urmărești singur schimbările de format. Păstrează fiecare zi de la instalare, inclusiv iPhone-ul când Partajare între dispozitive este activată, și nu poate readuce zilele eliminate deja de sistem.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Funcția Timp de utilizare de la Apple păstrează aproximativ patru săptămâni. Screen Time History este o aplicație pentru Mac care păstrează fiecare zi de la instalare, inclusiv datele iPhone-ului prin Partajare între dispozitive. Poți consulta istoricul pe săptămâni, luni și ani și poți exporta datele.</p>
+<p><a href="/"><b>Despre aplicație</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Descarcă pentru Mac</a> <small>(macOS 14 sau o versiune ulterioară)</small></p>
+</aside>
+<nav>
+<h2>Întrebări similare</h2>
+<ul>
+<li><a href="/ro/screen-time-csv-export/">Cum exporți datele Timp de utilizare în CSV</a></li>
+<li><a href="/ro/export-screen-time-data-mac/">Cum exporți datele din Timp de utilizare pe Mac</a></li>
+<li><a href="/ro/mac-screen-time-history/">Cum vezi istoricul Timp de utilizare pe Mac</a></li>
+<li><a href="/ro/how-far-back-does-screen-time-go/">Cât istoric păstrează Timp de utilizare pe iPhone și Mac?</a></li>
+<li><a href="/ro/keep-screen-time-history-forever/">Cum păstrezi permanent istoricul Timp de utilizare</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Alte limbi: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/ar/knowledgec-db-screen-time/" hreflang="ar" lang="ar">العربية</a> &middot; <a href="/cs/knowledgec-db-screen-time/" hreflang="cs" lang="cs">Čeština</a> &middot; <a href="/de/knowledgec-db-screen-time/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/knowledgec-db-screen-time/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/knowledgec-db-screen-time/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/hi/knowledgec-db-screen-time/" hreflang="hi" lang="hi">हिन्दी</a> &middot; <a href="/id/knowledgec-db-screen-time/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/knowledgec-db-screen-time/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/knowledgec-db-screen-time/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/knowledgec-db-screen-time/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/ms/knowledgec-db-screen-time/" hreflang="ms" lang="ms">Bahasa Melayu</a> &middot; <a href="/nl/knowledgec-db-screen-time/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/knowledgec-db-screen-time/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ru/knowledgec-db-screen-time/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/knowledgec-db-screen-time/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/th/knowledgec-db-screen-time/" hreflang="th" lang="th">ไทย</a> &middot; <a href="/tr/knowledgec-db-screen-time/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/uk/knowledgec-db-screen-time/" hreflang="uk" lang="uk">Українська</a> &middot; <a href="/vi/knowledgec-db-screen-time/" hreflang="vi" lang="vi">Tiếng Việt</a> &middot; <a href="/zh-hans/knowledgec-db-screen-time/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/knowledgec-db-screen-time/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Confidențialitate</a> &middot; Fără afiliere cu Apple.</small>
+</body>
+</html>
