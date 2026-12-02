@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac 的 knowledgeC.db 是什么？怎么读取屏幕使用时间？ · Screen Time History</title>
+<meta name="description" content="knowledgeC.db 是 macOS 记录 App 使用活动的 SQLite 数据库，也是屏幕使用时间的数据来源之一。给终端完全磁盘访问权限后，可以复制数据库并用 sqlite3 查询。它没有公开文档，通常也只保留约四周，不是旧记录的隐藏存档；较新系统还把大量使用数据存放在 Biome 中，结果可能不完整。">
+<link rel="canonical" href="https://screentimehistory.com/zh-hans/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Mac 的 knowledgeC.db 是什么？怎么读取屏幕使用时间？ · Screen Time History">
+<meta property="og:description" content="knowledgeC.db 是 macOS 记录 App 使用活动的 SQLite 数据库，也是屏幕使用时间的数据来源之一。给终端完全磁盘访问权限后，可以复制数据库并用 sqlite3 查询。它没有公开文档，通常也只保留约四周，不是旧记录的隐藏存档；较新系统还把大量使用数据存放在 Biome 中，结果可能不完整。">
+<meta property="og:url" content="https://screentimehistory.com/zh-hans/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="zh_Hans">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Mac 的 knowledgeC.db 是什么？怎么读取屏幕使用时间？",
+ "description": "knowledgeC.db 是 macOS 记录 App 使用活动的 SQLite 数据库，也是屏幕使用时间的数据来源之一。给终端完全磁盘访问权限后，可以复制数据库并用 sqlite3 查询。它没有公开文档，通常也只保留约四周，不是旧记录的隐藏存档；较新系统还把大量使用数据存放在 Biome 中，结果可能不完整。",
+ "inLanguage": "zh-Hans",
+ "url": "https://screentimehistory.com/zh-hans/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/zh-hans/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "knowledgeC.db 是什么，怎么用它读取屏幕使用时间？",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "zh-Hans",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "没有完全磁盘访问权限能打开 knowledgeC.db 吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不能。macOS 保护着 Knowledge 文件夹，未获完全磁盘访问权限时，“终端”（或任何 App）会提示“Operation not permitted”。这是 macOS 允许读取屏幕使用时间数据的唯一方式。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "knowledgeC.db 的数据会比“系统设置”更早吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "实际通常不会。它们的清理周期相近，所以一般只能看到几周，而不是几个月。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "iPhone 上有 knowledgeC.db 吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOS 有类似数据库，但普通 iPhone 无法访问。App 和用户都不能直接打开，因此读取这类数据，Mac 才是实际可行的平台。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "可以删除或修改它吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不要这样做。编辑系统数据库可能破坏屏幕使用时间或其他功能，也没有好处。只操作副本。"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "常见问题",
+   "item": "https://screentimehistory.com/zh-hans/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Mac 的 knowledgeC.db 是什么？怎么读取屏幕使用时间？",
+   "item": "https://screentimehistory.com/zh-hans/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/zh-hans/faq/">常见问题</a> &rsaquo; Mac 的 knowledgeC.db 是什么？怎么读取屏幕使用时间？</nav>
+<hr>
+<main>
+<article>
+<h1>Mac 的 knowledgeC.db 是什么？怎么读取屏幕使用时间？</h1>
+<p><small>更新日期 <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.db 是 macOS 用来记录活动的 SQLite 数据库，例如哪个 App 在什么时间被使用。</b> 每位用户的副本位于 <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>，它是屏幕使用时间的数据来源之一。给“终端”完全磁盘访问权限后，可以用自带的 <code>sqlite3</code> 工具读取，最好只查询副本。它没有公开文档，覆盖范围也与屏幕使用时间报告相近，约四周；较新的 macOS 已将大量使用数据转移到名为 Biome 的新存储中。</p>
+<h2>文件在哪里，里面有什么</h2>
+<p>文件位于用户“资源库”中，旁边名称以 <code>-wal</code> 和 <code>-shm</code> 结尾的配套文件存有最近写入的数据。主表是 <code>ZOBJECT</code>，每行是一条事件，包含开始时间、结束时间，以及说明事件类型的“流”名称。与屏幕使用时间相关的有：</p>
+<ul>
+<li><code>/app/usage</code>：前台使用的是哪个 App，<code>ZVALUESTRING</code> 保存软件包标识符（例如 <code>com.apple.Safari</code>）。</li>
+<li><code>/app/webUsage</code>：浏览器记录的网站使用时长。</li>
+</ul>
+<p><code>ZSTARTDATE</code> 和 <code>ZENDDATE</code> 使用 Mac 绝对时间，即从 2001 年 1 月 1 日起经过的秒数。加上 978307200 即可转换为 Unix 时间。<code>ZSOURCE</code> 列指向 <code>ZSOURCE</code> 表，其中包含设备标识符，可以据此区分从其他设备同步过来的记录。</p>
+<p><code>/private/var/db/CoreDuet/Knowledge/</code> 下还有系统级副本，保护更严格。要查看自己的使用情况，看用户“资源库”里的那份即可。</p>
+<h2>如何安全读取</h2>
+<ol>
+<li>打开<b>苹果菜单 &gt; 系统设置 &gt; 隐私与安全性 &gt; 完全磁盘访问权限</b>，为<b>终端</b>开启权限。退出并重新打开“终端”。</li>
+<li>把数据库及配套文件复制到自己的文件夹：<code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>打开副本：<code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>列出这台 Mac 记录的流：<code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>查看日期范围：<code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>完成后输入 <code>.quit</code>；不再需要权限时，关闭“终端”的完全磁盘访问权限。</li>
+</ol>
+<p>为什么先复制：原文件正在被系统使用。读取副本不会干扰系统，也不会意外修改数据。<code>-wal</code> 文件也要一起复制，否则可能缺少最新记录。</p>
+<p>要直接使用按 App、按天汇总并输出电子表格文件的查询，见<a href="/zh-hans/screen-time-csv-export/">导出屏幕使用时间 CSV</a>。</p>
+<h2>需要了解的局限</h2>
+<ul>
+<li><b>保留范围同样很短。</b> 记录的清理周期与屏幕使用时间大致相同，约四周。数据库不是隐藏的长期存档，无法从中找回已删除日期。</li>
+<li><b>Biome。</b> 自 macOS 13 和 iOS 16 起，Apple 把大量使用数据记录到 <code>~/Library/Biome</code> 下的 Biome 中，格式没有公开。不同系统版本下，<code>knowledgeC.db</code> 可能比报告少一些内容，部分流也可能为空。</li>
+<li><b>没有文档，且会变化。</b> Apple 可在任何更新中更改表名和流名称。今天有效的查询，更新后可能查不到任何结果。</li>
+<li><b>总数不一定一致。</b> 屏幕使用时间会对重叠及极短的使用片段应用自己的规则，所以自行求和可能与 Apple 报告不同。</li>
+<li><b>iPhone 数据。</b> 只有开启“在设备之间共享”，iPhone 使用情况才会到达 Mac；具体存储位置取决于 macOS 版本。</li>
+</ul>
+<h2>常见问题</h2>
+<h3>没有完全磁盘访问权限能打开 knowledgeC.db 吗？</h3>
+<p>不能。macOS 保护着 Knowledge 文件夹，未获完全磁盘访问权限时，“终端”（或任何 App）会提示“Operation not permitted”。这是 macOS 允许读取屏幕使用时间数据的唯一方式。</p>
+<h3>knowledgeC.db 的数据会比“系统设置”更早吗？</h3>
+<p>实际通常不会。它们的清理周期相近，所以一般只能看到几周，而不是几个月。</p>
+<h3>iPhone 上有 knowledgeC.db 吗？</h3>
+<p>iOS 有类似数据库，但普通 iPhone 无法访问。App 和用户都不能直接打开，因此读取这类数据，Mac 才是实际可行的平台。</p>
+<h3>可以删除或修改它吗？</h3>
+<p>不要这样做。编辑系统数据库可能破坏屏幕使用时间或其他功能，也没有好处。只操作副本。</p>
+<h2>Screen Time History 能帮上什么忙</h2>
+<p><a href="/">Screen Time History</a> 是一款 Mac App，通过完全磁盘访问权限读取屏幕使用时间，省去自己写查询和跟进格式变化的麻烦。它从安装当天起保存每天的数据，开启“在设备之间共享”后包含 iPhone，但无法恢复系统已经删除的日期。</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Apple 的屏幕使用时间只保留约四周记录。Screen Time History 是一款 Mac App，从安装当天起保存每天的数据；开启“在设备之间共享”后也能保存 iPhone 的记录，方便按周、月、年回顾和导出。</p>
+<p><a href="/"><b>了解这款 App</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">下载 Mac 版</a> <small>(需要 macOS 14 或更高版本)</small></p>
+</aside>
+<nav>
+<h2>相关问题</h2>
+<ul>
+<li><a href="/zh-hans/screen-time-csv-export/">屏幕使用时间怎么导出成 CSV？</a></li>
+<li><a href="/zh-hans/export-screen-time-data-mac/">Mac 屏幕使用时间怎么导出？</a></li>
+<li><a href="/zh-hans/mac-screen-time-history/">Mac 怎么查看以前的屏幕使用时间？</a></li>
+<li><a href="/zh-hans/how-far-back-does-screen-time-go/">屏幕使用时间能查多久以前的记录？</a></li>
+<li><a href="/zh-hans/keep-screen-time-history-forever/">怎么永久保存屏幕使用时间历史记录？</a></li>
+</ul>
+</nav>
+</main>
+<p><small>其他语言: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/de/knowledgec-db-screen-time/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/knowledgec-db-screen-time/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/knowledgec-db-screen-time/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/id/knowledgec-db-screen-time/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/knowledgec-db-screen-time/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/knowledgec-db-screen-time/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/knowledgec-db-screen-time/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/knowledgec-db-screen-time/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/knowledgec-db-screen-time/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ru/knowledgec-db-screen-time/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/knowledgec-db-screen-time/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/knowledgec-db-screen-time/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/zh-hant/knowledgec-db-screen-time/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">隐私</a> &middot; 与 Apple 无关联。</small>
+</body>
+</html>

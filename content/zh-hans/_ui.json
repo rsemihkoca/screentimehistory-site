@@ -1,0 +1,28 @@
+{
+  "_comment": "本语言的界面文字。键名保留英文，缺少的项目会回退为英文。",
+  "home": "Screen Time History",
+  "faq": "常见问题",
+  "faq_title": "屏幕使用时间常见问题解答",
+  "faq_description": "解答 iPhone 和 Mac 屏幕使用时间的常见问题：记录保留多久、如何查看几个月前的数据、怎样导出，以及数据重置或停止更新时怎么办。",
+  "faq_intro": "每篇文章回答一个关于 iPhone 和 Mac 屏幕使用时间的问题，先给出操作步骤。",
+  "updated": "更新日期",
+  "related": "相关问题",
+  "languages": "其他语言",
+  "box_title": "Screen Time History",
+  "box_text": "Apple 的屏幕使用时间只保留约四周记录。Screen Time History 是一款 Mac App，从安装当天起保存每天的数据；开启“在设备之间共享”后也能保存 iPhone 的记录，方便按周、月、年回顾和导出。",
+  "box_more": "了解这款 App",
+  "box_download": "下载 Mac 版",
+  "box_requires": "需要 macOS 14 或更高版本",
+  "not_affiliated": "与 Apple 无关联。",
+  "privacy": "隐私",
+  "themes": {
+    "history": "屏幕使用时间能查到多久以前",
+    "reports": "每周、每月和每年的使用数据",
+    "export": "导出屏幕使用时间数据",
+    "problems": "屏幕使用时间重置、消失或不准确",
+    "mac": "Mac 上的屏幕使用时间",
+    "other": "更多问题",
+    "apps": "特定 App 的使用时间",
+    "wellbeing": "数字健康"
+  }
+}
