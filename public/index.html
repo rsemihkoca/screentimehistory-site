@@ -37,7 +37,7 @@ header .title { flex: 1; }
 header .title img { float: left; margin-right: 10px; }
 header .coffee { text-align: center; font-size: small; }
 .cols { display: flex; flex-wrap: wrap; gap: 8px 40px; }
-.info { flex: 1 1 360px; }
+.info { flex: 0 1 auto; }
 .side { flex: 1 1 240px; }
 h3 { margin: 8px 0 2px; font-size: 1.05em; }
 .story { display: flex; align-items: center; gap: 12px; }
@@ -46,13 +46,13 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 .story img { border-radius: 6px; }
 .side ul { margin: 0; padding-left: 20px; }
 .more { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 24px; }
-.more .shot { flex: 0 1 280px; }
-.more .shot img { width: 100%; height: auto; border-radius: 8px; }
+.more .shots { flex: 0 1 300px; display: flex; flex-direction: column; gap: 8px; }
+.more .shots img { width: 100%; height: auto; border-radius: 8px; }
 .more .qa { flex: 1 1 360px; }
 .more .qa h3:first-child { margin-top: 0; }
-#fb .row { display: flex; gap: 6px; align-items: center; }
-#fb .row input { flex: 1; }
-#fb select, #fb textarea, #fb input { width: 100%; box-sizing: border-box; margin: 2px 0; font: inherit; }
+#fb { display: flex; gap: 6px; align-items: center; }
+#fb input[name=message] { flex: 1; }
+#fb input { box-sizing: border-box; margin: 2px 0; font: inherit; }
 #fb .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
 @media (min-width: 640px) { .side { border-left: 1px solid #ccc; padding-left: 20px; } }
 </style>
@@ -112,17 +112,12 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 
 <h3 id="feedback">Feedback</h3>
 <form id="fb" method="post" action="/api/feedback">
-<select name="kind" aria-label="Type">
-<option value="feature">Request a feature</option>
-<option value="problem">Report a problem</option>
-<option value="works">Works on my Mac</option>
-<option value="other">Something else</option>
-</select><br>
-<textarea name="message" rows="4" maxlength="4000" required placeholder="Your message. For &quot;works on my Mac&quot;, your macOS version and chip (e.g. macOS 26.4.1, M5)."></textarea><br>
-<div class="row"><input name="email" type="email" maxlength="200" placeholder="Email, only if you want a reply"><button type="submit">Send</button></div>
+<input type="hidden" name="kind" value="other">
+<input name="message" maxlength="4000" required aria-label="Feedback" placeholder="Idea, problem or your macOS version. Add your email for a reply.">
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-<small id="fbstatus" role="status"></small>
+<button type="submit">Send</button>
 </form>
+<small id="fbstatus" role="status"></small>
 </div>
 
 </div>
@@ -130,7 +125,11 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 <hr>
 
 <div class="more">
-<div class="shot"><img src="/assets/shots.webp" width="560" height="323" alt="The app cycling through its week view, most used apps and time of day heatmap" loading="lazy" decoding="async"></div>
+<div class="shots">
+<img src="/assets/shot-week.webp" width="700" height="404" alt="Week view: daily average with a stacked bar per day by category" loading="lazy" decoding="async">
+<img src="/assets/shot-apps.webp" width="700" height="404" alt="Most used apps for the week, each with its category and time" loading="lazy" decoding="async">
+<img src="/assets/shot-hours.webp" width="700" height="404" alt="Time of day heatmap: usage per app for every hour" loading="lazy" decoding="async">
+</div>
 <div class="qa">
 <h3>Why not Apple's Screen Time?</h3>
 <p>It only shows the last four weeks, then the older days are gone. Screen Time History keeps every day from then on, iPhone and Mac together, so you can look back by week, month and year.</p>
