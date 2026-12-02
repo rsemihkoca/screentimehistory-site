@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Що таке knowledgeC.db і як вона пов’язана з Екранним часом Mac · Screen Time History</title>
+<meta name="description" content="knowledgeC.db — база SQLite у macOS із записами використання програм. Її можна читати з повним доступом до диска, але вона зберігає лише кілька тижнів.">
+<link rel="canonical" href="https://screentimehistory.com/uk/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ar" href="https://screentimehistory.com/ar/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="hi" href="https://screentimehistory.com/hi/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="uk" href="https://screentimehistory.com/uk/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Що таке knowledgeC.db і як вона пов’язана з Екранним часом Mac · Screen Time History">
+<meta property="og:description" content="knowledgeC.db — база SQLite у macOS із записами використання програм. Її можна читати з повним доступом до диска, але вона зберігає лише кілька тижнів.">
+<meta property="og:url" content="https://screentimehistory.com/uk/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="uk">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Що таке knowledgeC.db і як вона пов’язана з Екранним часом Mac",
+ "description": "knowledgeC.db — база SQLite у macOS із записами використання програм. Її можна читати з повним доступом до диска, але вона зберігає лише кілька тижнів.",
+ "inLanguage": "uk",
+ "url": "https://screentimehistory.com/uk/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/uk/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Що таке knowledgeC.db і як прочитати з неї дані Екранного часу?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "uk",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Чи можна відкрити knowledgeC.db без повного доступу до диска?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ні. macOS захищає папку Knowledge, тож Термінал чи будь-яка програма отримує «Operation not permitted», доки не має повного доступу до диска. Лише так macOS дозволяє читати дані Екранного часу."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Чи є в knowledgeC.db старіші дані, ніж у Системних параметрах?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "На практиці ні. Її очищують приблизно за тим самим графіком, тож зазвичай видно кілька тижнів, а не місяці."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Чи є knowledgeC.db на iPhone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "В iOS є подібні бази, але на звичайному iPhone вони недоступні. Програми й користувачі не можуть їх відкрити, тож практично читати ці дані варто на Mac."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Чи можна її видаляти або редагувати?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Не робіть цього. Редагування системних баз може порушити роботу Екранного часу чи інших функцій і нічого корисного не дає. Працюйте лише з копіями."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Запитання й відповіді",
+   "item": "https://screentimehistory.com/uk/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Що таке knowledgeC.db і як вона пов’язана з Екранним часом Mac",
+   "item": "https://screentimehistory.com/uk/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/uk/faq/">Запитання й відповіді</a> &rsaquo; Що таке knowledgeC.db і як вона пов’язана з Екранним часом Mac</nav>
+<hr>
+<main>
+<article>
+<h1>Що таке knowledgeC.db і як вона пов’язана з Екранним часом Mac</h1>
+<p><small>Оновлено <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.db — база SQLite, у якій macOS записує активність, зокрема яку програму й коли використовували.</b> Копія для окремого користувача міститься в <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>. Це одне з джерел Екранного часу. Її можна прочитати вбудованим інструментом <code>sqlite3</code>, надавши Терміналу повний доступ до диска; краще працювати з копією. База не задокументована, охоплює приблизно ті самі чотири тижні, що й звіт Екранного часу, а в новіших macOS значна частина даних перейшла до нового сховища Biome.</p>
+<h2>Де вона міститься й що в ній є</h2>
+<p>Файл лежить у бібліотеці користувача поруч із допоміжними файлами із закінченнями <code>-wal</code> і <code>-shm</code>, що містять останні записи. Основна таблиця — <code>ZOBJECT</code>. Кожен рядок — подія з часом початку й завершення та назвою потоку, яка визначає її тип. Для Екранного часу важливі:</p>
+<ul>
+<li><code>/app/usage</code>: програма на передньому плані; <code>ZVALUESTRING</code> містить ідентифікатор пакета (наприклад, <code>com.apple.Safari</code>).</li>
+<li><code>/app/webUsage</code>: час на вебсайтах, записаний для браузерів.</li>
+</ul>
+<p><code>ZSTARTDATE</code> і <code>ZENDDATE</code> мають формат абсолютного часу Mac: секунди від 1 січня 2001 року. Додайте 978307200, щоб отримати час Unix. Стовпець <code>ZSOURCE</code> посилається на таблицю <code>ZSOURCE</code>, яка містить ідентифікатор пристрою, тож можна розрізняти рядки, синхронізовані з інших пристроїв.</p>
+<p>Є також загальносистемна копія в <code>/private/var/db/CoreDuet/Knowledge/</code>, захищена суворіше. Для власних даних використання дивіться копію у своїй бібліотеці.</p>
+<h2>Як безпечно її прочитати</h2>
+<ol>
+<li>Відкрийте <b>меню Apple &gt; Системні параметри &gt; Приватність і безпека &gt; Повний доступ до диска</b> й увімкніть доступ для Термінала. Завершіть і знову відкрийте Термінал.</li>
+<li>Скопіюйте базу та допоміжні файли у власну папку: <code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>Відкрийте копію: <code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>Перегляньте потоки, які записує Mac: <code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>Перевірте діапазон дат: <code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>Наприкінці введіть <code>.quit</code> і вимкніть повний доступ до диска для Термінала, якщо він більше не потрібен.</li>
+</ol>
+<p>Навіщо спершу копіювати: робочий файл використовує система. Читання копії не завадить їй і не дасть випадково щось змінити. Скопіюйте також файл <code>-wal</code>, інакше найновіших записів може не бути.</p>
+<p>Готовий запит для збереження часу за програмами й днями у файл для таблиць є на сторінці <a href="/uk/screen-time-csv-export/">експорт Екранного часу в CSV</a>.</p>
+<h2>Обмеження, які варто врахувати</h2>
+<ul>
+<li><b>Той самий короткий період.</b> Записи очищуються приблизно за тим самим графіком, що й Екранний час, — близько чотирьох тижнів. База не є прихованим багаторічним архівом, і видалені дні з неї не відновити.</li>
+<li><b>Biome.</b> Починаючи з macOS 13 та iOS 16, Apple записує значну частину даних у Biome, у <code>~/Library/Biome</code>, у незадокументованому форматі. Залежно від версії, <code>knowledgeC.db</code> може містити менше за звіт Екранного часу, а деякі потоки — бути порожніми.</li>
+<li><b>Немає документації, формат змінюється.</b> Apple може змінити назви таблиць і потоків у будь-якому оновленні. Запит, що працює сьогодні, після оновлення може нічого не повернути.</li>
+<li><b>Підсумки не завжди збігаються.</b> Екранний час застосовує власні правила до сеансів, що перекриваються, і дуже коротких сеансів, тому ваші суми можуть відрізнятися від звіту Apple.</li>
+<li><b>Дані iPhone.</b> Використання iPhone потрапляє на Mac лише зі ввімкненою Синхронізацією пристроїв, а місце зберігання залежить від версії macOS.</li>
+</ul>
+<h2>Поширені запитання</h2>
+<h3>Чи можна відкрити knowledgeC.db без повного доступу до диска?</h3>
+<p>Ні. macOS захищає папку Knowledge, тож Термінал чи будь-яка програма отримує «Operation not permitted», доки не має повного доступу до диска. Лише так macOS дозволяє читати дані Екранного часу.</p>
+<h3>Чи є в knowledgeC.db старіші дані, ніж у Системних параметрах?</h3>
+<p>На практиці ні. Її очищують приблизно за тим самим графіком, тож зазвичай видно кілька тижнів, а не місяці.</p>
+<h3>Чи є knowledgeC.db на iPhone?</h3>
+<p>В iOS є подібні бази, але на звичайному iPhone вони недоступні. Програми й користувачі не можуть їх відкрити, тож практично читати ці дані варто на Mac.</p>
+<h3>Чи можна її видаляти або редагувати?</h3>
+<p>Не робіть цього. Редагування системних баз може порушити роботу Екранного часу чи інших функцій і нічого корисного не дає. Працюйте лише з копіями.</p>
+<h2>Чим допоможе Screen Time History</h2>
+<p><a href="/">Screen Time History</a> — програма для Mac, яка читає дані Екранного часу з повним доступом до диска, тож вам не потрібно писати запити чи стежити за змінами форматів. Вона зберігає кожен день від встановлення, включно з iPhone зі ввімкненою Синхронізацією пристроїв, але не повертає дні, які система вже видалила.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Екранний час Apple зберігає приблизно чотири тижні. Screen Time History — програма для Mac, яка зберігає кожен день від моменту встановлення, зокрема дані iPhone через Синхронізацію пристроїв. Переглядайте історію за тижнями, місяцями й роками та експортуйте її.</p>
+<p><a href="/"><b>Про програму</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Завантажити для Mac</a> <small>(macOS 14 або новіша)</small></p>
+</aside>
+<nav>
+<h2>Пов’язані запитання</h2>
+<ul>
+<li><a href="/uk/screen-time-csv-export/">Як експортувати Екранний час у CSV</a></li>
+<li><a href="/uk/export-screen-time-data-mac/">Як експортувати дані Екранного часу на Mac</a></li>
+<li><a href="/uk/mac-screen-time-history/">Як переглянути історію Екранного часу на Mac</a></li>
+<li><a href="/uk/how-far-back-does-screen-time-go/">За який період зберігається Екранний час на iPhone і Mac?</a></li>
+<li><a href="/uk/keep-screen-time-history-forever/">Як зберегти історію Екранного часу назавжди</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Іншими мовами: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/ar/knowledgec-db-screen-time/" hreflang="ar" lang="ar">العربية</a> &middot; <a href="/de/knowledgec-db-screen-time/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/knowledgec-db-screen-time/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/knowledgec-db-screen-time/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/hi/knowledgec-db-screen-time/" hreflang="hi" lang="hi">हिन्दी</a> &middot; <a href="/id/knowledgec-db-screen-time/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/knowledgec-db-screen-time/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/knowledgec-db-screen-time/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/knowledgec-db-screen-time/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/knowledgec-db-screen-time/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/knowledgec-db-screen-time/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ru/knowledgec-db-screen-time/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/knowledgec-db-screen-time/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/knowledgec-db-screen-time/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/vi/knowledgec-db-screen-time/" hreflang="vi" lang="vi">Tiếng Việt</a> &middot; <a href="/zh-hans/knowledgec-db-screen-time/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/knowledgec-db-screen-time/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Приватність</a> &middot; Не пов’язано з Apple.</small>
+</body>
+</html>
