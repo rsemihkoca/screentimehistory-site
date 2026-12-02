@@ -1,0 +1,28 @@
+{
+  "_comment": "Testi dell’interfaccia per questa lingua. Le chiavi restano in inglese; per quelle mancanti viene usato il testo inglese.",
+  "home": "Screen Time History",
+  "faq": "Domande frequenti",
+  "faq_title": "Tempo di utilizzo: domande e risposte",
+  "faq_description": "Risposte chiare su Tempo di utilizzo su iPhone e Mac: durata della cronologia, mesi precedenti, esportazione e problemi di azzeramento o aggiornamento.",
+  "faq_intro": "Ogni pagina risponde a una domanda su Tempo di utilizzo di Apple su iPhone e Mac, partendo dai passaggi da seguire.",
+  "updated": "Aggiornato",
+  "related": "Domande correlate",
+  "languages": "Altre lingue",
+  "box_title": "Screen Time History",
+  "box_text": "Tempo di utilizzo di Apple conserva circa quattro settimane. Screen Time History è un’app per Mac che conserva ogni giorno a partire dall’installazione, anche per iPhone grazie a Condividi sui dispositivi. Puoi così consultare settimane, mesi e anni precedenti ed esportare i dati.",
+  "box_more": "Scopri l’app",
+  "box_download": "Scarica per Mac",
+  "box_requires": "macOS 14 o successivo",
+  "not_affiliated": "Non affiliata ad Apple.",
+  "privacy": "Privacy",
+  "themes": {
+    "history": "Quanto dura la cronologia di Tempo di utilizzo",
+    "reports": "Dati settimanali, mensili e annuali",
+    "export": "Esportare i dati di Tempo di utilizzo",
+    "problems": "Quando Tempo di utilizzo si azzera, scompare o mostra dati errati",
+    "mac": "Tempo di utilizzo su Mac",
+    "other": "Altre domande",
+    "apps": "Tempo di utilizzo nelle singole app",
+    "wellbeing": "Benessere digitale"
+  }
+}
