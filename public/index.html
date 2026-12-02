@@ -37,11 +37,12 @@ header .title { flex: 1; }
 header .title img { float: left; margin-right: 10px; }
 header .coffee { text-align: center; font-size: small; }
 .top { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: stretch; }
-.top .story { flex: 1 1 360px; justify-content: space-between; }
-.top .story img { flex: 0 1 300px; width: 300px; max-width: 55%; height: auto; }
-.top .right { flex: 0 1 390px; }
+.top .left { flex: 1 1 360px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.top .story img { width: 130px; height: auto; }
+.top .right { flex: 0 1 390px; display: flex; flex-direction: column; justify-content: space-between; }
+.chart { align-self: center; }
 .top h3.first { margin-top: 0; }
-.meta { display: flex; gap: 6px 20px; margin-top: 8px; }
+.meta { display: flex; gap: 6px 24px; }
 .meta > div { flex: 1 1 0; white-space: nowrap; }
 .meta h3 { margin-top: 0; }
 h3 { margin: 8px 0 2px; font-size: 1.05em; }
@@ -54,6 +55,7 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 .more .shots img { width: 100%; height: auto; border-radius: 8px; }
 .more .qa { flex: 1 1 360px; }
 .more .qa h3:first-child { margin-top: 0; }
+.more .qa p { text-indent: 1.5em; }
 #fb { display: flex; gap: 6px; align-items: center; }
 #fb input[name=message] { flex: 1; }
 #fb input { box-sizing: border-box; margin: 2px 0; font: inherit; }
@@ -75,6 +77,7 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 <hr>
 
 <div class="top">
+<div class="left">
 <div class="story">
 <ul>
 <li>Too much screen time?</li>
@@ -85,8 +88,14 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 </ul>
 <img src="/assets/thinking-monkey.jpg" width="360" height="357" alt="A thinking monkey">
 </div>
+<div class="meta">
+<div><h3>Download</h3>Mac: <a href="/download/ScreenTimeHistory-1.0.25.dmg"><b>Download</b></a> <small>1.0.25 &middot; macOS 14+</small><br><small>iPhone: coming soon</small></div>
+<div><h3>Tested on</h3>&#9989; <small>macOS 26.4.1 &middot; Apple M5</small><br><small><a href="#feedback" data-kind="works">Works on yours? Tell us</a></small></div>
+</div>
+</div>
 
 <div class="right">
+<div class="chart">
 <h3 class="first">Sample week <small>&middot; daily average 3h 12m</small></h3>
 <table cellspacing="0" cellpadding="1">
 <tr><td nowrap><small>Mon&nbsp;</small></td><td><table cellspacing="0" cellpadding="0"><tr><td bgcolor="#2a78d6" width="75" height="10"></td><td bgcolor="#eb6834" width="37"></td><td bgcolor="#1baf7a" width="20"></td><td bgcolor="#b9b8b2" width="13"></td></tr></table></td><td nowrap><small>&nbsp;3h 17m</small></td></tr>
@@ -98,10 +107,6 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 <tr><td nowrap><small>Sun&nbsp;</small></td><td><table cellspacing="0" cellpadding="0"><tr><td bgcolor="#2a78d6" width="69" height="10"></td><td bgcolor="#eb6834" width="49"></td><td bgcolor="#1baf7a" width="9"></td><td bgcolor="#b9b8b2" width="13"></td></tr></table></td><td nowrap><small>&nbsp;3h 9m</small></td></tr>
 </table>
 <small><font color="#2a78d6">&#9632;</font> Social <font color="#eb6834">&#9632;</font> Entertainment <font color="#1baf7a">&#9632;</font> Productivity <font color="#b9b8b2">&#9632;</font> Other</small>
-
-<div class="meta">
-<div><h3>Download</h3>Mac: <a href="/download/ScreenTimeHistory-1.0.25.dmg"><b>Download</b></a> <small>1.0.25 &middot; macOS 14+</small><br><small>iPhone: coming soon</small></div>
-<div><h3>Tested on</h3>&#9989; <small>macOS 26.4.1 &middot; Apple M5</small><br><small><a href="#feedback" data-kind="works">Works on yours? Tell us</a></small></div>
 </div>
 
 <h3 id="feedback">Feedback</h3>
@@ -126,7 +131,7 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 </div>
 <div class="qa">
 <h3>Why not Apple's Screen Time?</h3>
-<p>It only shows the last four weeks, then the older days are gone. Screen Time History keeps every day from then on, iPhone and Mac together, so you can look back by week, month and year.</p>
+<p>It only shows the last four weeks, then the older days are gone.</p>
 
 <h3>Why does it need Full Disk Access? Is there another way?</h3>
 <p>Fair question. Your iPhone's Screen Time data syncs to your Mac, but macOS keeps it locked away, and Full Disk Access is the only way an app can read it. Apple doesn't offer any other way to get this data out, not from the iPhone and not from the Mac. If Apple ever makes this easier, I'll drop the Full Disk Access requirement.</p>
