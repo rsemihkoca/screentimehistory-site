@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف أصدّر بيانات مدة استخدام الجهاز على Mac؟ · Screen Time History</title>
+<meta name="description" content="لا تتضمن مدة استخدام الجهاز على Mac زر تصدير. انسخ التقرير يدويًا، أو استخدم sqlite3 بعد منح الوصول الكامل إلى القرص لقراءة قاعدة البيانات، أو تطبيقًا.">
+<link rel="canonical" href="https://screentimehistory.com/ar/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ar" href="https://screentimehistory.com/ar/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="كيف أصدّر بيانات مدة استخدام الجهاز على Mac؟ · Screen Time History">
+<meta property="og:description" content="لا تتضمن مدة استخدام الجهاز على Mac زر تصدير. انسخ التقرير يدويًا، أو استخدم sqlite3 بعد منح الوصول الكامل إلى القرص لقراءة قاعدة البيانات، أو تطبيقًا.">
+<meta property="og:url" content="https://screentimehistory.com/ar/export-screen-time-data-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="ar">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "كيف أصدّر بيانات مدة استخدام الجهاز على Mac؟",
+ "description": "لا تتضمن مدة استخدام الجهاز على Mac زر تصدير. انسخ التقرير يدويًا، أو استخدم sqlite3 بعد منح الوصول الكامل إلى القرص لقراءة قاعدة البيانات، أو تطبيقًا.",
+ "inLanguage": "ar",
+ "url": "https://screentimehistory.com/ar/export-screen-time-data-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/ar/export-screen-time-data-mac/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "كيف أصدّر بيانات مدة استخدام الجهاز على Mac؟",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ar",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "هل منح الوحدة الطرفية الوصول الكامل إلى القرص آمن؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "يسمح ذلك لأي شيء تشغّله فيها بقراءة الملفات المحمية، فامنح الإذن وقت الحاجة فقط، ثم أوقفه من الخصوصية والأمن > الوصول الكامل إلى القرص. والاستعلام من نسخة قاعدة البيانات لا يغيّر بيانات مدة استخدام الجهاز."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "لماذا لا أستطيع تصدير بيانات أقدم؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "لأنها لم تعد موجودة. تحذف Apple بيانات مدة استخدام الجهاز بعد نحو أربعة أسابيع، من التقرير ومن السجلات الأساسية معًا."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل يمكن تصدير مدة استخدام تطبيق واحد فقط؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "نعم، في طريقة قاعدة البيانات يمكنك تصفية الاستعلام بمعرّف حزمة التطبيق. وفي إعدادات النظام، اختر التطبيق من القائمة المنبثقة إظهار وانسخ أرقامه."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "الأسئلة الشائعة",
+   "item": "https://screentimehistory.com/ar/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "كيف أصدّر بيانات مدة استخدام الجهاز على Mac؟",
+   "item": "https://screentimehistory.com/ar/export-screen-time-data-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/ar/faq/">الأسئلة الشائعة</a> &rsaquo; كيف أصدّر بيانات مدة استخدام الجهاز على Mac؟</nav>
+<hr>
+<main>
+<article>
+<h1>كيف أصدّر بيانات مدة استخدام الجهاز على Mac؟</h1>
+<p><small>آخر تحديث <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>لا تستطيع إعدادات النظام تصدير مدة استخدام الجهاز.</b> لا يوجد خيار للتصدير أو المشاركة أو الحفظ في لوحة مدة استخدام الجهاز على Mac. لاستخراج البيانات، يمكنك نسخ التقرير يدويًا، أو قراءة قاعدة البيانات الأساسية بنفسك عبر الوحدة الطرفية، أو استخدام تطبيق يقرأ بيانات مدة استخدام الجهاز. وكل هذه الطرق لا تصل إلا إلى ما ما زالت Apple تحتفظ به، أي نحو أربعة أسابيع.</p>
+<h2>الخيار الأول: نسخ التقرير من إعدادات النظام</h2>
+<ol>
+<li>اختر <b>قائمة Apple &gt; إعدادات النظام</b> وانقر على <b>مدة استخدام الجهاز</b> في الشريط الجانبي.</li>
+<li>انقر على <b>النشاط على التطبيقات ومواقع الويب</b>.</li>
+<li>اختر جهازًا أو <b>كل الأجهزة</b> من القائمة المنبثقة <b>الجهاز</b>.</li>
+<li>استخدم القائمة المنبثقة للتاريخ للتبديل بين يوم وأسبوع، وأزرار الأسهم للعودة إلى الوراء.</li>
+<li>استخدم القائمة المنبثقة <b>إظهار</b> أسفل الرسم لعرض التطبيقات أو الفئات.</li>
+<li>التقط صورة للشاشة (<b>Shift-Command-4</b>، ثم اسحب فوق النافذة) أو اكتب الأرقام في جدول بيانات.</li>
+</ol>
+<p>يمكن نسخ لوحتي <b>الإشعارات</b> و<b>مرات التقاط الجهاز</b> بالطريقة نفسها. تشرح صفحة Apple <a href="https://support.apple.com/guide/mac-help/view-app-website-activity-settings-screen-mchle37ec855/mac" rel="nofollow noopener">عرض النشاط على التطبيقات ومواقع الويب في مدة استخدام الجهاز على Mac</a> كل عنصر تحكم.</p>
+<p>يناسب ذلك بضعة إجماليات أسبوعية، لكنه يصبح بطيئًا مع أرقام كل تطبيق على مدى أيام كثيرة.</p>
+<h2>الخيار الثاني: قراءة قاعدة البيانات بنفسك (للمتقدمين)</h2>
+<p>يسجّل macOS استخدام التطبيقات في قواعد بيانات النظام، وأشهرها <code>knowledgeC.db</code> الموجودة في <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>. وهي ملف SQLite، ويتضمن macOS أداة سطر الأوامر <code>sqlite3</code>، لذا يمكنك الاستعلام منه وحفظ النتائج.</p>
+<p>الخطوات العامة:</p>
+<ul>
+<li>امنح الوحدة الطرفية الوصول الكامل إلى القرص من <b>إعدادات النظام &gt; الخصوصية والأمن &gt; الوصول الكامل إلى القرص</b>. من دونه، يمنعها macOS من قراءة الملف.</li>
+<li>انسخ قاعدة البيانات، والملفات المجاورة التي تنتهي أسماؤها بـ <code>-wal</code> و<code>-shm</code>، إلى مجلد خاص بك. اعمل على النسخة فقط.</li>
+<li>شغّل استعلامًا يجمع الاستخدام لكل تطبيق في كل يوم، وحوّل الطوابع الزمنية التي تحسب الثواني منذ ١ يناير ٢٠٠١.</li>
+</ul>
+<p>تجد الأوامر الكاملة مع مثال لاستعلام في <a href="/ar/screen-time-csv-export/">تصدير مدة استخدام الجهاز بصيغة CSV</a>، وشرح الجداول في <a href="/ar/knowledgec-db-screen-time/">knowledgeC.db ومدة استخدام الجهاز</a>.</p>
+<p>تعرّف على القيود قبل البدء. لا توثّق Apple قواعد البيانات هذه. ومنذ macOS 13 تُسجَّل بيانات استخدام كثيرة أيضًا في مخزن أحدث يُسمى Biome داخل <code>~/Library/Biome</code>، لذلك قد لا تتضمن <code>knowledgeC.db</code> كل ما يعرضه التقرير، وقد لا تتطابق إجمالياتك تمامًا مع Apple. يمكن أن يتغير التنسيق مع أي تحديث لـ macOS، وتغطي السجلات الفترة القصيرة نفسها التي يغطيها التقرير.</p>
+<h2>الخيار الثالث: تطبيق يقرأ بيانات مدة استخدام الجهاز</h2>
+<p>يمكن لتطبيق مُنح الوصول الكامل إلى القرص أن يقرأ البيانات عنك ويحفظ كل يوم ويصدّرها لاحقًا. هذا الإذن ضروري، لأنه الطريقة الوحيدة التي يتيح بها macOS لأي تطبيق قراءة بيانات مدة استخدام الجهاز.</p>
+<h2>تضمين iPhone</h2>
+<p>لن تتوفر بيانات استخدام iPhone على Mac إلا عند تشغيل <b>المشاركة على جميع الأجهزة</b> على iPhone (<b>الإعدادات &gt; مدة استخدام الجهاز</b>) وعلى Mac (<b>إعدادات النظام &gt; مدة استخدام الجهاز</b>)، مع استخدام حساب Apple نفسه. عندها يظهر iPhone في القائمة المنبثقة <b>الجهاز</b> وتصبح بياناته متاحة على Mac. راجع <a href="/ar/export-screen-time-data-iphone/">التصدير من iPhone</a>.</p>
+<h2>أسئلة شائعة</h2>
+<h3>هل منح الوحدة الطرفية الوصول الكامل إلى القرص آمن؟</h3>
+<p>يسمح ذلك لأي شيء تشغّله فيها بقراءة الملفات المحمية، فامنح الإذن وقت الحاجة فقط، ثم أوقفه من <b>الخصوصية والأمن &gt; الوصول الكامل إلى القرص</b>. والاستعلام من نسخة قاعدة البيانات لا يغيّر بيانات مدة استخدام الجهاز.</p>
+<h3>لماذا لا أستطيع تصدير بيانات أقدم؟</h3>
+<p>لأنها لم تعد موجودة. تحذف Apple بيانات مدة استخدام الجهاز بعد نحو أربعة أسابيع، من التقرير ومن السجلات الأساسية معًا.</p>
+<h3>هل يمكن تصدير مدة استخدام تطبيق واحد فقط؟</h3>
+<p>نعم، في طريقة قاعدة البيانات يمكنك تصفية الاستعلام بمعرّف حزمة التطبيق. وفي إعدادات النظام، اختر التطبيق من القائمة المنبثقة <b>إظهار</b> وانسخ أرقامه.</p>
+<h2>كيف يساعدك Screen Time History؟</h2>
+<p><a href="/">Screen Time History</a> تطبيق لـ Mac يتطلب macOS 14 أو أحدث، ويقرأ بيانات مدة استخدام الجهاز بإذن الوصول الكامل إلى القرص. يحفظ كل يوم بدءًا من التثبيت، بما في ذلك iPhone عند تشغيل المشاركة على جميع الأجهزة، ويصدّر مدة الاستخدام اليومية لكل تطبيق في السجل كله. لا يستطيع تصدير أيام حذفتها Apple قبل تثبيته.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">تحتفظ مدة استخدام الجهاز من Apple بنحو أربعة أسابيع. أما Screen Time History فهو تطبيق لـ Mac يحفظ كل يوم بدءًا من تثبيته، بما في ذلك بيانات iPhone عبر المشاركة على جميع الأجهزة، لتراجع استخدامك بالأسبوع والشهر والسنة وتصدّره.</p>
+<p><a href="/"><b>عن التطبيق</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">تنزيل لـ Mac</a> <small>(يتطلب macOS 14 أو أحدث)</small></p>
+</aside>
+<nav>
+<h2>أسئلة ذات صلة</h2>
+<ul>
+<li><a href="/ar/screen-time-csv-export/">هل يمكن تصدير مدة استخدام الجهاز بصيغة CSV؟</a></li>
+<li><a href="/ar/knowledgec-db-screen-time/">ما هي knowledgeC.db وما علاقتها بمدة استخدام الجهاز على Mac؟</a></li>
+<li><a href="/ar/export-screen-time-data-iphone/">كيف أصدّر بيانات مدة استخدام الجهاز من iPhone؟</a></li>
+<li><a href="/ar/mac-screen-time-history/">كيف أعرض سجل مدة استخدام الجهاز على Mac؟</a></li>
+<li><a href="/ar/keep-screen-time-history-forever/">كيف أحتفظ بسجل مدة استخدام الجهاز دائمًا؟</a></li>
+</ul>
+</nav>
+</main>
+<p><small>لغات أخرى: <a href="/export-screen-time-data-mac/" hreflang="en" lang="en">English</a> &middot; <a href="/de/export-screen-time-data-mac/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/export-screen-time-data-mac/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/export-screen-time-data-mac/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/id/export-screen-time-data-mac/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/export-screen-time-data-mac/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/export-screen-time-data-mac/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/export-screen-time-data-mac/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/export-screen-time-data-mac/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/export-screen-time-data-mac/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/export-screen-time-data-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ru/export-screen-time-data-mac/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/export-screen-time-data-mac/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/export-screen-time-data-mac/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/vi/export-screen-time-data-mac/" hreflang="vi" lang="vi">Tiếng Việt</a> &middot; <a href="/zh-hans/export-screen-time-data-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/export-screen-time-data-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">الخصوصية</a> &middot; غير تابع لشركة Apple.</small>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ما هي knowledgeC.db وما علاقتها بمدة استخدام الجهاز على Mac؟ · Screen Time History</title>
+<meta name="description" content="knowledgeC.db قاعدة بيانات SQLite في macOS تسجّل استخدام التطبيقات خلف مدة استخدام الجهاز. تعرّف على مكانها وقراءتها بأمان وسبب احتفاظها بأسابيع قليلة فقط.">
+<link rel="canonical" href="https://screentimehistory.com/ar/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ar" href="https://screentimehistory.com/ar/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="ما هي knowledgeC.db وما علاقتها بمدة استخدام الجهاز على Mac؟ · Screen Time History">
+<meta property="og:description" content="knowledgeC.db قاعدة بيانات SQLite في macOS تسجّل استخدام التطبيقات خلف مدة استخدام الجهاز. تعرّف على مكانها وقراءتها بأمان وسبب احتفاظها بأسابيع قليلة فقط.">
+<meta property="og:url" content="https://screentimehistory.com/ar/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="ar">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "ما هي knowledgeC.db وما علاقتها بمدة استخدام الجهاز على Mac؟",
+ "description": "knowledgeC.db قاعدة بيانات SQLite في macOS تسجّل استخدام التطبيقات خلف مدة استخدام الجهاز. تعرّف على مكانها وقراءتها بأمان وسبب احتفاظها بأسابيع قليلة فقط.",
+ "inLanguage": "ar",
+ "url": "https://screentimehistory.com/ar/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/ar/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "ما هي knowledgeC.db وكيف أقرأ بيانات مدة استخدام الجهاز منها؟",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ar",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "هل يمكن فتح knowledgeC.db دون الوصول الكامل إلى القرص؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "لا. يحمي macOS مجلد Knowledge، فتتلقى الوحدة الطرفية أو أي تطبيق رسالة «Operation not permitted» حتى تحصل على الإذن. هذه هي الطريقة الوحيدة التي يسمح بها macOS بقراءة بيانات مدة استخدام الجهاز."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل تضم knowledgeC.db بيانات أقدم من إعدادات النظام؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "عمليًا لا. تُنظَّف وفق الجدول نفسه تقريبًا، ولذلك سترى عادة بضعة أسابيع لا أشهرًا."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل توجد knowledgeC.db على iPhone؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "توجد قواعد مشابهة في iOS، لكنها غير متاحة على iPhone عادي. لا يستطيع المستخدمون أو التطبيقات فتحها، لذا يبقى Mac المكان العملي لقراءة هذه البيانات."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل يمكن حذفها أو تعديلها؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "لا تفعل ذلك. قد يعطّل تعديل قواعد بيانات النظام مدة استخدام الجهاز أو ميزات أخرى، ولا فائدة تُرجى منه. اعمل على نسخ فقط."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "الأسئلة الشائعة",
+   "item": "https://screentimehistory.com/ar/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "ما هي knowledgeC.db وما علاقتها بمدة استخدام الجهاز على Mac؟",
+   "item": "https://screentimehistory.com/ar/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/ar/faq/">الأسئلة الشائعة</a> &rsaquo; ما هي knowledgeC.db وما علاقتها بمدة استخدام الجهاز على Mac؟</nav>
+<hr>
+<main>
+<article>
+<h1>ما هي knowledgeC.db وما علاقتها بمدة استخدام الجهاز على Mac؟</h1>
+<p><small>آخر تحديث <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.db قاعدة بيانات SQLite يسجّل فيها macOS نشاطًا مثل التطبيق المستخدم ووقت استخدامه.</b> توجد نسخة المستخدم في <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>، وهي أحد مصادر مدة استخدام الجهاز. يمكنك قراءتها بأداة <code>sqlite3</code> المدمجة بعد منح الوحدة الطرفية الوصول الكامل إلى القرص، ويُفضّل العمل على نسخة. القاعدة غير موثقة، وتغطي نحو أربعة أسابيع مثل التقرير، وقد انتقل كثير من بيانات الاستخدام في إصدارات macOS الحديثة إلى مخزن أحدث يُسمى Biome.</p>
+<h2>مكان الملف ومحتوياته</h2>
+<p>يوجد الملف في مكتبة المستخدم، بجوار ملفات مساندة تنتهي بـ <code>-wal</code> و<code>-shm</code> وتحتوي على عمليات الكتابة الحديثة. الجدول الرئيسي هو <code>ZOBJECT</code>. كل صف حدث له وقت بداية ونهاية واسم «تدفق» يحدد نوعه. وأهم ما يتعلق بمدة استخدام الجهاز:</p>
+<ul>
+<li><code>/app/usage</code>: التطبيق الموجود في الواجهة، ويحتوي <code>ZVALUESTRING</code> على معرّف الحزمة، مثل <code>com.apple.Safari</code>.</li>
+<li><code>/app/webUsage</code>: وقت استخدام مواقع الويب المسجّل للمتصفحات.</li>
+</ul>
+<p>يستخدم <code>ZSTARTDATE</code> و<code>ZENDDATE</code> توقيت Mac المطلق: الثواني منذ ١ يناير ٢٠٠١. أضف 978307200 للحصول على توقيت Unix. ويشير عمود <code>ZSOURCE</code> إلى جدول <code>ZSOURCE</code> الذي يتضمن معرّف الجهاز، ما يسمح بتمييز الصفوف المتزامنة من أجهزة أخرى.</p>
+<p>توجد أيضًا نسخة على مستوى النظام في <code>/private/var/db/CoreDuet/Knowledge/</code> تخضع لحماية أشد. لمراجعة استخدامك، اعتمد النسخة الموجودة في مكتبتك.</p>
+<h2>قراءتها بأمان</h2>
+<ol>
+<li>افتح <b>قائمة Apple &gt; إعدادات النظام &gt; الخصوصية والأمن &gt; الوصول الكامل إلى القرص</b> وفعّله لـ <b>الوحدة الطرفية</b>. أغلق الوحدة الطرفية وأعد فتحها.</li>
+<li>انسخ قاعدة البيانات وملفاتها المساندة إلى مجلد خاص بك: <code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>افتح النسخة: <code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>اعرض التدفقات التي يسجّلها Mac: <code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>افحص نطاق التواريخ: <code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>اكتب <code>.quit</code> عند الانتهاء، وأوقف الوصول الكامل إلى القرص للوحدة الطرفية إن لم تعد تحتاجه.</li>
+</ol>
+<p>سبب النسخ أولًا أن النظام يستخدم الملف الأصلي. قراءة نسخة لا تتداخل معه ولا تعرّضه لتغييرات غير مقصودة. انسخ ملف <code>-wal</code> أيضًا، وإلا فقد تغيب أحدث السجلات.</p>
+<p>لاستعلام جاهز يجمع الاستخدام لكل تطبيق في كل يوم ويحفظ ملفًا لجدول بيانات، راجع <a href="/ar/screen-time-csv-export/">تصدير مدة استخدام الجهاز بصيغة CSV</a>.</p>
+<h2>قيود يجب تذكرها</h2>
+<ul>
+<li><b>الفترة القصيرة نفسها.</b> تُحذف السجلات وفق جدول يقارب مدة استخدام الجهاز، أي نحو أربعة أسابيع. ليست القاعدة أرشيفًا خفيًا طويل الأمد، ولا يمكن استعادة الأيام المحذوفة منها.</li>
+<li><b>Biome.</b> منذ macOS 13 وiOS 16 تسجّل Apple كثيرًا من بيانات الاستخدام في Biome داخل <code>~/Library/Biome</code> بتنسيق غير موثق. حسب إصدارك، قد تحتوي <code>knowledgeC.db</code> على بيانات أقل مما يعرضه التقرير، أو قد تكون بعض التدفقات فارغة.</li>
+<li><b>غير موثقة وقابلة للتغيير.</b> قد تغيّر Apple أسماء الجداول والتدفقات مع أي تحديث. استعلام يعمل اليوم قد لا يعيد شيئًا بعد التحديث.</li>
+<li><b>الإجماليات لا تتطابق دائمًا.</b> تطبّق مدة استخدام الجهاز قواعد خاصة للجلسات المتداخلة والقصيرة جدًا، لذا قد تختلف مجاميعك عن تقرير Apple.</li>
+<li><b>بيانات iPhone.</b> لا تصل إلى Mac إلا عند تشغيل المشاركة على جميع الأجهزة، ويعتمد مكان تخزينها على إصدار macOS.</li>
+</ul>
+<h2>أسئلة شائعة</h2>
+<h3>هل يمكن فتح knowledgeC.db دون الوصول الكامل إلى القرص؟</h3>
+<p>لا. يحمي macOS مجلد Knowledge، فتتلقى الوحدة الطرفية أو أي تطبيق رسالة «Operation not permitted» حتى تحصل على الإذن. هذه هي الطريقة الوحيدة التي يسمح بها macOS بقراءة بيانات مدة استخدام الجهاز.</p>
+<h3>هل تضم knowledgeC.db بيانات أقدم من إعدادات النظام؟</h3>
+<p>عمليًا لا. تُنظَّف وفق الجدول نفسه تقريبًا، ولذلك سترى عادة بضعة أسابيع لا أشهرًا.</p>
+<h3>هل توجد knowledgeC.db على iPhone؟</h3>
+<p>توجد قواعد مشابهة في iOS، لكنها غير متاحة على iPhone عادي. لا يستطيع المستخدمون أو التطبيقات فتحها، لذا يبقى Mac المكان العملي لقراءة هذه البيانات.</p>
+<h3>هل يمكن حذفها أو تعديلها؟</h3>
+<p>لا تفعل ذلك. قد يعطّل تعديل قواعد بيانات النظام مدة استخدام الجهاز أو ميزات أخرى، ولا فائدة تُرجى منه. اعمل على نسخ فقط.</p>
+<h2>كيف يساعدك Screen Time History؟</h2>
+<p><a href="/">Screen Time History</a> تطبيق لـ Mac يقرأ بيانات مدة استخدام الجهاز بإذن الوصول الكامل إلى القرص، فلا تحتاج إلى كتابة استعلامات أو متابعة تغييرات التنسيق بنفسك. يحفظ كل يوم منذ تثبيته، بما في ذلك iPhone عند تشغيل المشاركة على جميع الأجهزة، ولا يستطيع إعادة أيام حذفها النظام بالفعل.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">تحتفظ مدة استخدام الجهاز من Apple بنحو أربعة أسابيع. أما Screen Time History فهو تطبيق لـ Mac يحفظ كل يوم بدءًا من تثبيته، بما في ذلك بيانات iPhone عبر المشاركة على جميع الأجهزة، لتراجع استخدامك بالأسبوع والشهر والسنة وتصدّره.</p>
+<p><a href="/"><b>عن التطبيق</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">تنزيل لـ Mac</a> <small>(يتطلب macOS 14 أو أحدث)</small></p>
+</aside>
+<nav>
+<h2>أسئلة ذات صلة</h2>
+<ul>
+<li><a href="/ar/screen-time-csv-export/">هل يمكن تصدير مدة استخدام الجهاز بصيغة CSV؟</a></li>
+<li><a href="/ar/export-screen-time-data-mac/">كيف أصدّر بيانات مدة استخدام الجهاز على Mac؟</a></li>
+<li><a href="/ar/mac-screen-time-history/">كيف أعرض سجل مدة استخدام الجهاز على Mac؟</a></li>
+<li><a href="/ar/how-far-back-does-screen-time-go/">كم يحتفظ iPhone وMac بسجل مدة استخدام الجهاز؟</a></li>
+<li><a href="/ar/keep-screen-time-history-forever/">كيف أحتفظ بسجل مدة استخدام الجهاز دائمًا؟</a></li>
+</ul>
+</nav>
+</main>
+<p><small>لغات أخرى: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/de/knowledgec-db-screen-time/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/knowledgec-db-screen-time/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/knowledgec-db-screen-time/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/id/knowledgec-db-screen-time/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/knowledgec-db-screen-time/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/knowledgec-db-screen-time/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/knowledgec-db-screen-time/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/knowledgec-db-screen-time/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/knowledgec-db-screen-time/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ru/knowledgec-db-screen-time/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/knowledgec-db-screen-time/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/knowledgec-db-screen-time/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/vi/knowledgec-db-screen-time/" hreflang="vi" lang="vi">Tiếng Việt</a> &middot; <a href="/zh-hans/knowledgec-db-screen-time/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/knowledgec-db-screen-time/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">الخصوصية</a> &middot; غير تابع لشركة Apple.</small>
+</body>
+</html>
