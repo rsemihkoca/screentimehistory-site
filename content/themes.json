@@ -173,7 +173,17 @@
         "communication-limits",
         "screen-time-and-sleep",
         "screen-time-downtime",
-        "screen-time-family-sharing"
+        "screen-time-family-sharing",
+        "dumbphone",
+        "light-phone",
+        "minimalist-phone",
+        "brick-app",
+        "opal-app",
+        "screenzen",
+        "one-sec-app",
+        "how-to-stop-scrolling",
+        "social-media-addiction",
+        "grayscale-iphone"
       ]
     }
   ]
