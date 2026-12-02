@@ -503,34 +503,45 @@ def write(path, text):
         f.write(text)
 
 
+def _urlset(urls):
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for path, lastmod, alts in urls:
+        out.append("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>" % (SITE + path, lastmod))
+        if len(alts) > 1:
+            for c, p in alts:
+                out.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (LANG[c]["hreflang"], SITE + p))
+            xd = dict(alts).get("en")
+            if xd:
+                out.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (SITE + xd))
+        out.append("  </url>")
+    out.append("</urlset>\n")
+    return "\n".join(out)
+
+
 def sitemaps(pages, hubs):
+    """English is split by theme (sitemap-en-<theme>.xml + sitemap-en-core.xml) so Search Console
+    shows indexing per theme; other languages get one sitemap each."""
     today = date.today().isoformat()
     langs = [c for c in LANG if pages.get(c)]
+    with open(os.path.join(CONTENT, "themes.json"), encoding="utf-8") as f:
+        theme_of = {s: t["id"] for t in json.load(f)["themes"] for s in t["slugs"]}
     files = []
     for lang in langs:
-        urls = []
+        groups = {}
+        core = [(hub_path(lang), hubs[lang], [(c, hub_path(c)) for c in langs])]
         if lang == "en":
-            urls.append(("/", today, []))
-            urls.append(("/privacy", today, []))
-        urls.append((hub_path(lang), hubs[lang], [(c, hub_path(c)) for c in langs]))
+            core = [("/", today, []), ("/privacy", today, [])] + core
+        groups["core" if lang == "en" else lang] = core
         for slug, p in sorted(pages[lang].items()):
-            urls.append((page_path(lang, slug), p["meta"]["updated"],
-                         [(c, page_path(c, slug)) for c in LANG if slug in pages.get(c, {})]))
-        out = ['<?xml version="1.0" encoding="UTF-8"?>',
-               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-        for path, lastmod, alts in urls:
-            out.append("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>" % (SITE + path, lastmod))
-            if len(alts) > 1:
-                for c, p in alts:
-                    out.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (LANG[c]["hreflang"], SITE + p))
-                xd = dict(alts).get("en")
-                if xd:
-                    out.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (SITE + xd))
-            out.append("  </url>")
-        out.append("</urlset>\n")
-        name = "sitemap-%s.xml" % lang
-        write(os.path.join(PUBLIC, name), "\n".join(out))
-        files.append((name, max(u[1] for u in urls)))
+            entry = (page_path(lang, slug), p["meta"]["updated"],
+                     [(c, page_path(c, slug)) for c in LANG if slug in pages.get(c, {})])
+            key = theme_of.get(slug, "other") if lang == "en" else lang
+            groups.setdefault(key, []).append(entry)
+        for key, urls in groups.items():
+            name = "sitemap-en-%s.xml" % key if lang == "en" else "sitemap-%s.xml" % lang
+            write(os.path.join(PUBLIC, name), _urlset(urls))
+            files.append((name, max(u[1] for u in urls)))
     idx = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for name, lastmod in files:
