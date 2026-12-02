@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak wyeksportować dane Czasu przed ekranem na Macu? · Screen Time History</title>
+<meta name="description" content="Czas przed ekranem na Macu nie ma eksportu. Skopiuj raport ręcznie, odczytaj bazę przez sqlite3 z pełnym dostępem do dysku albo użyj aplikacji.">
+<link rel="canonical" href="https://screentimehistory.com/pl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Jak wyeksportować dane Czasu przed ekranem na Macu? · Screen Time History">
+<meta property="og:description" content="Czas przed ekranem na Macu nie ma eksportu. Skopiuj raport ręcznie, odczytaj bazę przez sqlite3 z pełnym dostępem do dysku albo użyj aplikacji.">
+<meta property="og:url" content="https://screentimehistory.com/pl/export-screen-time-data-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="pl">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Jak wyeksportować dane Czasu przed ekranem na Macu?",
+ "description": "Czas przed ekranem na Macu nie ma eksportu. Skopiuj raport ręcznie, odczytaj bazę przez sqlite3 z pełnym dostępem do dysku albo użyj aplikacji.",
+ "inLanguage": "pl",
+ "url": "https://screentimehistory.com/pl/export-screen-time-data-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/pl/export-screen-time-data-mac/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Jak wyeksportować dane Czasu przed ekranem na Macu?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "pl",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Czy nadanie Terminalowi pełnego dostępu do dysku jest bezpieczne?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pozwala odczytywać chronione pliki wszystkiemu, co uruchomisz w Terminalu. Nadaj więc to uprawnienie tylko na czas pracy, a potem wyłącz je w Prywatność i ochrona > Pełny dostęp do dysku. Odczytywanie kopii bazy nie zmienia danych Czasu przed ekranem."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dlaczego nie mogę wyeksportować starszych danych?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bo już nie istnieją. Apple usuwa dane po około czterech tygodniach — zarówno z raportu, jak i z bazowych rekordów."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy mogę wyeksportować dane tylko jednej aplikacji?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. Przy odczycie bazy możesz filtrować zapytanie według identyfikatora pakietu aplikacji. W Ustawieniach systemowych wybierz aplikację w menu Pokaż i skopiuj jej wyniki."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Pytania i odpowiedzi",
+   "item": "https://screentimehistory.com/pl/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Jak wyeksportować dane Czasu przed ekranem na Macu?",
+   "item": "https://screentimehistory.com/pl/export-screen-time-data-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/pl/faq/">Pytania i odpowiedzi</a> &rsaquo; Jak wyeksportować dane Czasu przed ekranem na Macu?</nav>
+<hr>
+<main>
+<article>
+<h1>Jak wyeksportować dane Czasu przed ekranem na Macu?</h1>
+<p><small>Aktualizacja <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Ustawienia systemowe nie eksportują Czasu przed ekranem.</b> Panel na Macu nie ma opcji eksportowania, udostępniania ani zapisywania. Możesz ręcznie skopiować raport, samodzielnie odczytać bazę w Terminalu albo skorzystać z aplikacji, która odczytuje dane Czasu przed ekranem. Każdy z tych sposobów sięga tylko do danych zachowanych przez Apple, czyli mniej więcej ostatnich czterech tygodni.</p>
+<h2>Opcja 1: skopiuj raport z Ustawień systemowych</h2>
+<ol>
+<li>Wybierz <b>menu Apple &gt; Ustawienia systemowe</b> i kliknij w <b>Czas przed ekranem</b> na pasku bocznym.</li>
+<li>Kliknij w <b>Aktywność w aplikacjach i witrynach</b>.</li>
+<li>W menu podręcznym <b>Urządzenie</b> wybierz urządzenie lub <b>Wszystkie urządzenia</b>.</li>
+<li>W menu daty przełączaj widok dnia i tygodnia, a przyciskami ze strzałkami cofaj się w czasie.</li>
+<li>Użyj menu podręcznego <b>Pokaż</b> pod wykresem, aby wyświetlić aplikacje lub kategorie.</li>
+<li>Zrób zrzut ekranu (<b>Shift-Command-4</b>, a następnie przeciągnij po oknie) albo przepisz liczby do arkusza.</li>
+</ol>
+<p>Tak samo możesz skopiować panele <b>Powiadomienia</b> i <b>Aktywacje ekranu</b>. Strona Apple <a href="https://support.apple.com/guide/mac-help/view-app-website-activity-settings-screen-mchle37ec855/mac" rel="nofollow noopener">Wyświetlanie aktywności aplikacji i witryn w Czasie przed ekranem na Macu</a> opisuje poszczególne elementy sterujące.</p>
+<p>To wystarczy do zapisania kilku sum tygodniowych. Przy danych poszczególnych aplikacji z wielu dni robi się czasochłonne.</p>
+<h2>Opcja 2: samodzielnie odczytaj bazę danych (dla zaawansowanych)</h2>
+<p>macOS zapisuje użycie aplikacji w bazach systemowych. Najbardziej znaną jest <code>knowledgeC.db</code> w <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>. To plik SQLite, a macOS zawiera narzędzie wiersza poleceń <code>sqlite3</code>, więc możesz wykonać zapytanie i zapisać wynik.</p>
+<p>W skrócie:</p>
+<ul>
+<li>Nadaj Terminalowi pełny dostęp do dysku w <b>Ustawienia systemowe &gt; Prywatność i ochrona &gt; Pełny dostęp do dysku</b>. Bez tego macOS blokuje odczyt pliku.</li>
+<li>Skopiuj bazę oraz sąsiadujące z nią pliki o nazwach zakończonych na <code>-wal</code> i <code>-shm</code> do własnego folderu. Pracuj wyłącznie na kopii.</li>
+<li>Wykonaj zapytanie sumujące czas według aplikacji i dnia. Przelicz znaczniki czasu, które liczą sekundy od 1 stycznia 2001 roku.</li>
+</ul>
+<p>Pełne polecenia z przykładowym zapytaniem znajdziesz na stronie <a href="/pl/screen-time-csv-export/">eksport Czasu przed ekranem do CSV</a>. Znaczenie tabel opisuje strona <a href="/pl/knowledgec-db-screen-time/">knowledgeC.db a Czas przed ekranem</a>.</p>
+<p>Zanim zaczniesz, poznaj ograniczenia. Apple nie dokumentuje tych baz. Od macOS 13 wiele danych o użyciu trafia też do nowszego magazynu Biome (w <code>~/Library/Biome</code>), więc <code>knowledgeC.db</code> może nie zawierać wszystkiego, co widać w raporcie. Twoje sumy mogą nie pokrywać się dokładnie z wynikami Apple. Format może zmienić się po dowolnej aktualizacji macOS, a rekordy obejmują ten sam krótki okres co raport.</p>
+<h2>Opcja 3: aplikacja odczytująca dane Czasu przed ekranem</h2>
+<p>Aplikacja z pełnym dostępem do dysku może odczytywać dane za Ciebie, zachowywać kolejne dni i później je eksportować. To uprawnienie jest wymagane, bo tylko w ten sposób macOS pozwala aplikacjom odczytywać dane Czasu przed ekranem.</p>
+<h2>Uwzględnienie iPhone’a</h2>
+<p>Mac ma dane iPhone’a tylko wtedy, gdy opcja <b>Na wszystkich urządzeniach</b> jest włączona na iPhonie (<b>Ustawienia &gt; Czas przed ekranem</b>) i Macu (<b>Ustawienia systemowe &gt; Czas przed ekranem</b>), przy tym samym koncie Apple. Wtedy iPhone pojawia się w menu podręcznym <b>Urządzenie</b>, a jego statystyki są dostępne na Macu. Zobacz <a href="/pl/export-screen-time-data-iphone/">eksport z iPhone’a</a>.</p>
+<h2>Częste pytania</h2>
+<h3>Czy nadanie Terminalowi pełnego dostępu do dysku jest bezpieczne?</h3>
+<p>Pozwala odczytywać chronione pliki wszystkiemu, co uruchomisz w Terminalu. Nadaj więc to uprawnienie tylko na czas pracy, a potem wyłącz je w <b>Prywatność i ochrona &gt; Pełny dostęp do dysku</b>. Odczytywanie kopii bazy nie zmienia danych Czasu przed ekranem.</p>
+<h3>Dlaczego nie mogę wyeksportować starszych danych?</h3>
+<p>Bo już nie istnieją. Apple usuwa dane po około czterech tygodniach — zarówno z raportu, jak i z bazowych rekordów.</p>
+<h3>Czy mogę wyeksportować dane tylko jednej aplikacji?</h3>
+<p>Tak. Przy odczycie bazy możesz filtrować zapytanie według identyfikatora pakietu aplikacji. W Ustawieniach systemowych wybierz aplikację w menu <b>Pokaż</b> i skopiuj jej wyniki.</p>
+<h2>W czym pomaga Screen Time History</h2>
+<p><a href="/">Screen Time History</a> to aplikacja na Maca z macOS 14 lub nowszym. Dzięki pełnemu dostępowi do dysku odczytuje Czas przed ekranem, zachowuje każdy dzień od instalacji (również z iPhone’a po włączeniu opcji Na wszystkich urządzeniach) i eksportuje dzienny czas poszczególnych aplikacji z całej historii. Nie wyeksportuje dni usuniętych przez Apple przed instalacją.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Czas przed ekranem Apple przechowuje dane z około czterech tygodni. Screen Time History to aplikacja na Maca, która zachowuje każdy dzień od instalacji — również z iPhone’a dzięki opcji Na wszystkich urządzeniach. Możesz przeglądać tygodnie, miesiące i lata oraz eksportować dane.</p>
+<p><a href="/"><b>O aplikacji</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Pobierz na Maca</a> <small>(macOS 14 lub nowszy)</small></p>
+</aside>
+<nav>
+<h2>Powiązane pytania</h2>
+<ul>
+<li><a href="/pl/screen-time-csv-export/">Czy można wyeksportować Czas przed ekranem do CSV?</a></li>
+<li><a href="/pl/knowledgec-db-screen-time/">knowledgeC.db a Czas przed ekranem na Macu — co warto wiedzieć?</a></li>
+<li><a href="/pl/export-screen-time-data-iphone/">Jak wyeksportować dane Czasu przed ekranem z iPhone’a?</a></li>
+<li><a href="/pl/mac-screen-time-history/">Jak sprawdzić historię Czasu przed ekranem na Macu?</a></li>
+<li><a href="/pl/keep-screen-time-history-forever/">Jak zachować historię Czasu przed ekranem na zawsze?</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Inne języki: <a href="/export-screen-time-data-mac/" hreflang="en" lang="en">English</a> &middot; <a href="/de/export-screen-time-data-mac/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/export-screen-time-data-mac/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/export-screen-time-data-mac/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/id/export-screen-time-data-mac/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/export-screen-time-data-mac/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/export-screen-time-data-mac/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/export-screen-time-data-mac/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/export-screen-time-data-mac/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pt-br/export-screen-time-data-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/sv/export-screen-time-data-mac/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/export-screen-time-data-mac/" hreflang="tr" lang="tr">Türkçe</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Prywatność</a> &middot; Bez powiązań z Apple.</small>
+</body>
+</html>

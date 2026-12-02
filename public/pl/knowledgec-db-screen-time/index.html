@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>knowledgeC.db a Czas przed ekranem na Macu — co warto wiedzieć? · Screen Time History</title>
+<meta name="description" content="knowledgeC.db to baza SQLite macOS z danymi użycia aplikacji. Sprawdź, gdzie jest, jak bezpiecznie ją odczytać i dlaczego zawiera tylko kilka tygodni.">
+<link rel="canonical" href="https://screentimehistory.com/pl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="knowledgeC.db a Czas przed ekranem na Macu — co warto wiedzieć? · Screen Time History">
+<meta property="og:description" content="knowledgeC.db to baza SQLite macOS z danymi użycia aplikacji. Sprawdź, gdzie jest, jak bezpiecznie ją odczytać i dlaczego zawiera tylko kilka tygodni.">
+<meta property="og:url" content="https://screentimehistory.com/pl/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="pl">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "knowledgeC.db a Czas przed ekranem na Macu — co warto wiedzieć?",
+ "description": "knowledgeC.db to baza SQLite macOS z danymi użycia aplikacji. Sprawdź, gdzie jest, jak bezpiecznie ją odczytać i dlaczego zawiera tylko kilka tygodni.",
+ "inLanguage": "pl",
+ "url": "https://screentimehistory.com/pl/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/pl/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Czym jest knowledgeC.db i jak odczytać z niej dane Czasu przed ekranem?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "pl",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Czy mogę otworzyć knowledgeC.db bez pełnego dostępu do dysku?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie. macOS chroni folder Knowledge, więc Terminal (lub inna aplikacja) zwróci „Operation not permitted”, dopóki nie otrzyma pełnego dostępu do dysku. Tylko w ten sposób macOS pozwala odczytać dane Czasu przed ekranem."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy knowledgeC.db zawiera starsze dane niż Ustawienia systemowe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "W praktyce nie. Jest czyszczona mniej więcej w tym samym tempie, więc zwykle zobaczysz kilka tygodni, a nie miesięcy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy knowledgeC.db istnieje na iPhonie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOS ma podobne bazy, ale na zwykłym iPhonie nie są dostępne. Aplikacje i użytkownicy nie mogą ich otwierać, dlatego do odczytu tych danych w praktyce służy Mac."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy mogę ją usunąć lub edytować?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie rób tego. Edytowanie baz systemowych może zepsuć Czas przed ekranem lub inne funkcje i nie przynosi korzyści. Pracuj wyłącznie na kopiach."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Pytania i odpowiedzi",
+   "item": "https://screentimehistory.com/pl/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "knowledgeC.db a Czas przed ekranem na Macu — co warto wiedzieć?",
+   "item": "https://screentimehistory.com/pl/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/pl/faq/">Pytania i odpowiedzi</a> &rsaquo; knowledgeC.db a Czas przed ekranem na Macu — co warto wiedzieć?</nav>
+<hr>
+<main>
+<article>
+<h1>knowledgeC.db a Czas przed ekranem na Macu — co warto wiedzieć?</h1>
+<p><small>Aktualizacja <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.db to baza SQLite, w której macOS zapisuje aktywność, na przykład kiedy i z jakiej aplikacji korzystano.</b> Kopia użytkownika znajduje się w <code>~/Library/Application Support/Knowledge/knowledgeC.db</code> i jest jednym ze źródeł Czasu przed ekranem. Możesz ją odczytać wbudowanym narzędziem <code>sqlite3</code>, gdy Terminal otrzyma pełny dostęp do dysku — najlepiej pracować na kopii. Baza nie jest udokumentowana, obejmuje mniej więcej te same cztery tygodnie co raport, a w nowszych wersjach macOS wiele danych użycia trafiło do nowszego magazynu Biome.</p>
+<h2>Gdzie jest i co zawiera</h2>
+<p>Plik znajduje się w bibliotece użytkownika obok plików zakończonych na <code>-wal</code> i <code>-shm</code>, które przechowują ostatnie zapisy. Główna tabela to <code>ZOBJECT</code>. Każdy wiersz jest zdarzeniem z czasem początku i końca oraz nazwą „strumienia”, określającą rodzaj zdarzenia. Dla Czasu przed ekranem istotne są:</p>
+<ul>
+<li><code>/app/usage</code>: aplikacja działająca na pierwszym planie; pole <code>ZVALUESTRING</code> zawiera identyfikator jej pakietu (np. <code>com.apple.Safari</code>).</li>
+<li><code>/app/webUsage</code>: czas spędzony w witrynach, zapisany dla przeglądarek.</li>
+</ul>
+<p><code>ZSTARTDATE</code> i <code>ZENDDATE</code> używają czasu bezwzględnego Maca: sekund od 1 stycznia 2001 roku. Dodaj 978307200, aby uzyskać czas uniksowy. Kolumna <code>ZSOURCE</code> wskazuje tabelę <code>ZSOURCE</code>, która zawiera identyfikator urządzenia. Pozwala to odróżnić wiersze zsynchronizowane z innych urządzeń.</p>
+<p>Istnieje też kopia ogólnosystemowa w <code>/private/var/db/CoreDuet/Knowledge/</code>, objęta ściślejszą ochroną. Do własnych danych użycia sprawdzaj kopię w swojej bibliotece.</p>
+<h2>Jak bezpiecznie ją odczytać</h2>
+<ol>
+<li>Otwórz <b>menu Apple &gt; Ustawienia systemowe &gt; Prywatność i ochrona &gt; Pełny dostęp do dysku</b> i włącz uprawnienie dla aplikacji <b>Terminal</b>. Zamknij Terminal i otwórz go ponownie.</li>
+<li>Skopiuj bazę i jej pliki towarzyszące do własnego folderu: <code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>Otwórz kopię: <code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>Wyświetl strumienie rejestrowane przez Maca: <code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>Sprawdź zakres dat: <code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>Po zakończeniu wpisz <code>.quit</code>. Jeśli pełny dostęp do dysku nie jest już potrzebny, wyłącz go dla Terminala.</li>
+</ol>
+<p>Dlaczego najpierw kopia? System korzysta z oryginalnego pliku. Odczyt kopii nie zakłóci jego pracy i nie zmienisz niczego przypadkiem. Skopiuj też plik <code>-wal</code>, inaczej może brakować najnowszych rekordów.</p>
+<p>Gotowe zapytanie zapisujące czas według aplikacji i dni do pliku arkusza znajdziesz na stronie <a href="/pl/screen-time-csv-export/">eksport Czasu przed ekranem do CSV</a>.</p>
+<h2>Ograniczenia, o których trzeba pamiętać</h2>
+<ul>
+<li><b>Ten sam krótki okres.</b> Rekordy są usuwane mniej więcej w tym samym tempie co dane Czasu przed ekranem — po około czterech tygodniach. Baza nie jest ukrytym wieloletnim archiwum i nie odzyskasz z niej usuniętych dni.</li>
+<li><b>Biome.</b> Od macOS 13 i iOS 16 Apple zapisuje wiele danych użycia w Biome, w <code>~/Library/Biome</code>, w nieudokumentowanym formacie. W zależności od wersji <code>knowledgeC.db</code> może zawierać mniej niż raport, a niektóre strumienie mogą być puste.</li>
+<li><b>Brak dokumentacji i zmiany.</b> Apple może zmienić nazwy tabel i strumieni przy każdej aktualizacji. Zapytanie działające dziś po aktualizacji może nie zwrócić niczego.</li>
+<li><b>Sumy nie zawsze będą zgodne.</b> Czas przed ekranem stosuje własne reguły wobec nakładających się i bardzo krótkich sesji, więc Twoje sumy mogą różnić się od raportu Apple.</li>
+<li><b>Dane iPhone’a.</b> Trafiają na Maca tylko przy włączonej opcji Na wszystkich urządzeniach, a miejsce ich przechowywania zależy od wersji macOS.</li>
+</ul>
+<h2>Częste pytania</h2>
+<h3>Czy mogę otworzyć knowledgeC.db bez pełnego dostępu do dysku?</h3>
+<p>Nie. macOS chroni folder Knowledge, więc Terminal (lub inna aplikacja) zwróci „Operation not permitted”, dopóki nie otrzyma pełnego dostępu do dysku. Tylko w ten sposób macOS pozwala odczytać dane Czasu przed ekranem.</p>
+<h3>Czy knowledgeC.db zawiera starsze dane niż Ustawienia systemowe?</h3>
+<p>W praktyce nie. Jest czyszczona mniej więcej w tym samym tempie, więc zwykle zobaczysz kilka tygodni, a nie miesięcy.</p>
+<h3>Czy knowledgeC.db istnieje na iPhonie?</h3>
+<p>iOS ma podobne bazy, ale na zwykłym iPhonie nie są dostępne. Aplikacje i użytkownicy nie mogą ich otwierać, dlatego do odczytu tych danych w praktyce służy Mac.</p>
+<h3>Czy mogę ją usunąć lub edytować?</h3>
+<p>Nie rób tego. Edytowanie baz systemowych może zepsuć Czas przed ekranem lub inne funkcje i nie przynosi korzyści. Pracuj wyłącznie na kopiach.</p>
+<h2>W czym pomaga Screen Time History</h2>
+<p><a href="/">Screen Time History</a> to aplikacja na Maca odczytująca dane Czasu przed ekranem dzięki pełnemu dostępowi do dysku. Nie musisz samodzielnie pisać zapytań ani śledzić zmian formatu. Zachowuje każdy dzień od instalacji, także z iPhone’a po włączeniu opcji Na wszystkich urządzeniach. Nie przywróci dni, które system już usunął.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Czas przed ekranem Apple przechowuje dane z około czterech tygodni. Screen Time History to aplikacja na Maca, która zachowuje każdy dzień od instalacji — również z iPhone’a dzięki opcji Na wszystkich urządzeniach. Możesz przeglądać tygodnie, miesiące i lata oraz eksportować dane.</p>
+<p><a href="/"><b>O aplikacji</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Pobierz na Maca</a> <small>(macOS 14 lub nowszy)</small></p>
+</aside>
+<nav>
+<h2>Powiązane pytania</h2>
+<ul>
+<li><a href="/pl/screen-time-csv-export/">Czy można wyeksportować Czas przed ekranem do CSV?</a></li>
+<li><a href="/pl/export-screen-time-data-mac/">Jak wyeksportować dane Czasu przed ekranem na Macu?</a></li>
+<li><a href="/pl/mac-screen-time-history/">Jak sprawdzić historię Czasu przed ekranem na Macu?</a></li>
+<li><a href="/pl/how-far-back-does-screen-time-go/">Jak daleko sięga historia Czasu przed ekranem na iPhonie i Macu?</a></li>
+<li><a href="/pl/keep-screen-time-history-forever/">Jak zachować historię Czasu przed ekranem na zawsze?</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Inne języki: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/de/knowledgec-db-screen-time/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/knowledgec-db-screen-time/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/knowledgec-db-screen-time/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/id/knowledgec-db-screen-time/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/knowledgec-db-screen-time/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/knowledgec-db-screen-time/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/knowledgec-db-screen-time/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/knowledgec-db-screen-time/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/sv/knowledgec-db-screen-time/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/knowledgec-db-screen-time/" hreflang="tr" lang="tr">Türkçe</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Prywatność</a> &middot; Bez powiązań z Apple.</small>
+</body>
+</html>

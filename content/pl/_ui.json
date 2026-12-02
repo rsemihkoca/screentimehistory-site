@@ -1,0 +1,28 @@
+{
+  "_comment": "Teksty interfejsu dla tego języka. Klucze pozostają po angielsku. Brakujące wartości są zastępowane wersją angielską.",
+  "home": "Screen Time History",
+  "faq": "Pytania i odpowiedzi",
+  "faq_title": "Czas przed ekranem — pytania i odpowiedzi",
+  "faq_description": "Konkretne odpowiedzi o funkcji Czas przed ekranem na iPhonie i Macu: starsza historia, eksport danych oraz problemy z resetowaniem i aktualizacją.",
+  "faq_intro": "Każda strona odpowiada na jedno pytanie o funkcję Czas przed ekranem Apple na iPhonie i Macu. Zaczynamy od instrukcji.",
+  "updated": "Aktualizacja",
+  "related": "Powiązane pytania",
+  "languages": "Inne języki",
+  "box_title": "Screen Time History",
+  "box_text": "Czas przed ekranem Apple przechowuje dane z około czterech tygodni. Screen Time History to aplikacja na Maca, która zachowuje każdy dzień od instalacji — również z iPhone’a dzięki opcji Na wszystkich urządzeniach. Możesz przeglądać tygodnie, miesiące i lata oraz eksportować dane.",
+  "box_more": "O aplikacji",
+  "box_download": "Pobierz na Maca",
+  "box_requires": "macOS 14 lub nowszy",
+  "not_affiliated": "Bez powiązań z Apple.",
+  "privacy": "Prywatność",
+  "themes": {
+    "history": "Jak daleko sięga historia Czasu przed ekranem",
+    "reports": "Podsumowania tygodniowe, miesięczne i roczne",
+    "export": "Eksport danych Czasu przed ekranem",
+    "problems": "Gdy Czas przed ekranem się zeruje, znika lub pokazuje błędne dane",
+    "mac": "Czas przed ekranem na Macu",
+    "other": "Pozostałe pytania",
+    "apps": "Czas spędzony w poszczególnych aplikacjach",
+    "wellbeing": "Cyfrowy dobrostan"
+  }
+}

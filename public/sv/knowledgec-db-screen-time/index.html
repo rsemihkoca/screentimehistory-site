@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>knowledgeC.db och Skärmtid på Mac – så fungerar det · Screen Time History</title>
+<meta name="description" content="knowledgeC.db är en SQLite-databas i macOS med appanvändning bakom Skärmtid. Så hittar och läser du den säkert och därför finns bara några veckor kvar.">
+<link rel="canonical" href="https://screentimehistory.com/sv/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="knowledgeC.db och Skärmtid på Mac – så fungerar det · Screen Time History">
+<meta property="og:description" content="knowledgeC.db är en SQLite-databas i macOS med appanvändning bakom Skärmtid. Så hittar och läser du den säkert och därför finns bara några veckor kvar.">
+<meta property="og:url" content="https://screentimehistory.com/sv/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="sv">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "knowledgeC.db och Skärmtid på Mac – så fungerar det",
+ "description": "knowledgeC.db är en SQLite-databas i macOS med appanvändning bakom Skärmtid. Så hittar och läser du den säkert och därför finns bara några veckor kvar.",
+ "inLanguage": "sv",
+ "url": "https://screentimehistory.com/sv/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/sv/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Vad är knowledgeC.db och hur läser jag skärmtidsdata därifrån?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "sv",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Kan jag öppna knowledgeC.db utan full skivtillgång?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nej. macOS skyddar mappen Knowledge, så Terminal eller andra appar får ”Operation not permitted” tills de har full skivtillgång. Det är det enda sättet macOS tillåter läsning av skärmtidsdata."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Har knowledgeC.db äldre skärmtidsdata än Systeminställningar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I praktiken nej. Den rensas i ungefär samma takt, så du brukar se några veckor, inte månader."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Finns knowledgeC.db på iPhone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOS har liknande databaser, men de går inte att komma åt på en vanlig iPhone. Varken appar eller användare kan öppna dem, så Mac är det praktiska alternativet för att läsa uppgifterna."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan jag radera eller redigera den?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gör inte det. Att redigera systemdatabaser kan förstöra Skärmtid eller andra funktioner, och det finns inget att vinna på det. Arbeta bara med kopior."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Vanliga frågor",
+   "item": "https://screentimehistory.com/sv/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "knowledgeC.db och Skärmtid på Mac – så fungerar det",
+   "item": "https://screentimehistory.com/sv/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/sv/faq/">Vanliga frågor</a> &rsaquo; knowledgeC.db och Skärmtid på Mac – så fungerar det</nav>
+<hr>
+<main>
+<article>
+<h1>knowledgeC.db och Skärmtid på Mac – så fungerar det</h1>
+<p><small>Uppdaterad <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.db är en SQLite-databas där macOS registrerar aktivitet, till exempel vilken app som användes och när.</b> Den användarspecifika kopian finns i <code>~/Library/Application Support/Knowledge/knowledgeC.db</code> och är en av källorna bakom Skärmtid. Du kan läsa den med det inbyggda verktyget <code>sqlite3</code> när Terminal har full skivtillgång, helst genom att arbeta med en kopia. Databasen är odokumenterad, omfattar ungefär samma fyra veckor som skärmtidsrapporten och på senare macOS-versioner har mycket användningsdata flyttats till ett nyare datalager som heter Biome.</p>
+<h2>Här finns filen och det här innehåller den</h2>
+<p>Filen ligger i din användares Bibliotek, bredvid tillhörande filer med ändelserna <code>-wal</code> och <code>-shm</code> som innehåller de senaste skrivningarna. Huvudtabellen heter <code>ZOBJECT</code>. Varje rad är en händelse med starttid, sluttid och ett strömnamn som anger händelsetypen. Följande är relevanta för Skärmtid:</p>
+<ul>
+<li><code>/app/usage</code>: vilken app som var i förgrunden. <code>ZVALUESTRING</code> innehåller paketidentifieraren, till exempel <code>com.apple.Safari</code>.</li>
+<li><code>/app/webUsage</code>: webbplatstid registrerad för webbläsare.</li>
+</ul>
+<p><code>ZSTARTDATE</code> och <code>ZENDDATE</code> anges i Mac absolute time: sekunder sedan den 1 januari 2001. Lägg till 978307200 för att få Unix-tid. Kolumnen <code>ZSOURCE</code> pekar på tabellen <code>ZSOURCE</code>, som innehåller en enhetsidentifierare. På så sätt går det att skilja ut rader som synkats från andra enheter.</p>
+<p>Det finns även en systemgemensam kopia under <code>/private/var/db/CoreDuet/Knowledge/</code> med striktare skydd. För din egen användning är det kopian i ditt Bibliotek du ska titta på.</p>
+<h2>Så läser du den säkert</h2>
+<ol>
+<li>Öppna <b>Apple-menyn &gt; Systeminställningar &gt; Integritet och säkerhet &gt; Full skivtillgång</b> och aktivera det för <b>Terminal</b>. Avsluta och öppna Terminal igen.</li>
+<li>Kopiera databasen och dess tillhörande filer till en egen mapp: <code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>Öppna kopian: <code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>Lista strömmarna som din Mac registrerar: <code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>Kontrollera datumintervallet: <code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>Skriv <code>.quit</code> när du är klar och stäng av full skivtillgång för Terminal om du inte behöver behörigheten längre.</li>
+</ol>
+<p>Varför kopiera först? Systemet använder originalfilen. Att läsa en kopia stör inte systemet och du riskerar inte att råka ändra något. Kopiera även filen <code>-wal</code>, annars kan de senaste posterna saknas.</p>
+<p>En färdig fråga som sparar en kalkylbladsfil med tid per app och dag finns i <a href="/sv/screen-time-csv-export/">exportera Skärmtid till CSV</a>.</p>
+<h2>Begränsningar att känna till</h2>
+<ul>
+<li><b>Samma korta period.</b> Poster rensas i ungefär samma takt som Skärmtid, efter cirka fyra veckor. Databasen är inget dolt långtidsarkiv, och raderade dagar kan inte återskapas därifrån.</li>
+<li><b>Biome.</b> Sedan macOS 13 och iOS 16 registrerar Apple mycket användningsdata i Biome, under <code>~/Library/Biome</code>, i ett odokumenterat format. Beroende på version kan <code>knowledgeC.db</code> innehålla mindre än skärmtidsrapporten visar, eller så kan vissa strömmar vara tomma.</li>
+<li><b>Odokumenterat och föränderligt.</b> Apple kan ändra tabell- och strömnamn i vilken uppdatering som helst. En fråga som fungerar i dag kan sluta ge resultat efter en uppdatering.</li>
+<li><b>Summorna stämmer inte alltid.</b> Skärmtid har egna regler för överlappande och mycket korta sessioner, så dina summor kan skilja sig från Apples rapport.</li>
+<li><b>iPhone-data.</b> Användning på iPhone når bara Mac när Dela mellan enheter är aktiverat. Var uppgifterna lagras beror på macOS-versionen.</li>
+</ul>
+<h2>Vanliga frågor</h2>
+<h3>Kan jag öppna knowledgeC.db utan full skivtillgång?</h3>
+<p>Nej. macOS skyddar mappen Knowledge, så Terminal eller andra appar får ”Operation not permitted” tills de har full skivtillgång. Det är det enda sättet macOS tillåter läsning av skärmtidsdata.</p>
+<h3>Har knowledgeC.db äldre skärmtidsdata än Systeminställningar?</h3>
+<p>I praktiken nej. Den rensas i ungefär samma takt, så du brukar se några veckor, inte månader.</p>
+<h3>Finns knowledgeC.db på iPhone?</h3>
+<p>iOS har liknande databaser, men de går inte att komma åt på en vanlig iPhone. Varken appar eller användare kan öppna dem, så Mac är det praktiska alternativet för att läsa uppgifterna.</p>
+<h3>Kan jag radera eller redigera den?</h3>
+<p>Gör inte det. Att redigera systemdatabaser kan förstöra Skärmtid eller andra funktioner, och det finns inget att vinna på det. Arbeta bara med kopior.</p>
+<h2>När Screen Time History är till hjälp</h2>
+<p><a href="/">Screen Time History</a> är en Mac-app som läser skärmtidsdata med full skivtillgång, så att du slipper skriva frågor och följa formatändringar själv. Den sparar varje dag från installationen, inklusive iPhone när Dela mellan enheter är aktiverat. Appen kan inte ta tillbaka dagar som systemet redan har raderat.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Apples Skärmtid sparar ungefär fyra veckor. Screen Time History är en Mac-app som sparar varje dag från installationen, även för iPhone via Dela mellan enheter. Du kan gå tillbaka till tidigare veckor, månader och år och exportera uppgifterna.</p>
+<p><a href="/"><b>Om appen</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Hämta för Mac</a> <small>(macOS 14 eller senare)</small></p>
+</aside>
+<nav>
+<h2>Relaterade frågor</h2>
+<ul>
+<li><a href="/sv/screen-time-csv-export/">Går det att exportera Skärmtid till CSV?</a></li>
+<li><a href="/sv/export-screen-time-data-mac/">Exportera skärmtidsdata på Mac</a></li>
+<li><a href="/sv/mac-screen-time-history/">Se skärmtidshistorik på Mac</a></li>
+<li><a href="/sv/how-far-back-does-screen-time-go/">Hur långt bakåt går Skärmtid på iPhone och Mac?</a></li>
+<li><a href="/sv/keep-screen-time-history-forever/">Spara din skärmtidshistorik för alltid</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Andra språk: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/de/knowledgec-db-screen-time/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/knowledgec-db-screen-time/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/knowledgec-db-screen-time/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/id/knowledgec-db-screen-time/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/knowledgec-db-screen-time/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/knowledgec-db-screen-time/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/knowledgec-db-screen-time/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/knowledgec-db-screen-time/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/knowledgec-db-screen-time/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/tr/knowledgec-db-screen-time/" hreflang="tr" lang="tr">Türkçe</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Integritet</a> &middot; Ingen koppling till Apple.</small>
+</body>
+</html>

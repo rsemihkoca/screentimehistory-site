@@ -1,0 +1,28 @@
+{
+  "_comment": "Gränssnittstexter för svenska. Nycklarna behålls på engelska. Saknade nycklar använder den engelska texten.",
+  "home": "Screen Time History",
+  "faq": "Vanliga frågor",
+  "faq_title": "Frågor och svar om Skärmtid",
+  "faq_description": "Raka svar om Skärmtid på iPhone och Mac: hur långt bakåt historiken går, äldre månader, export och vad du gör när data nollställs eller slutar uppdateras.",
+  "faq_intro": "Varje sida besvarar en fråga om Apples Skärmtid på iPhone och Mac, med instruktionerna först.",
+  "updated": "Uppdaterad",
+  "related": "Relaterade frågor",
+  "languages": "Andra språk",
+  "box_title": "Screen Time History",
+  "box_text": "Apples Skärmtid sparar ungefär fyra veckor. Screen Time History är en Mac-app som sparar varje dag från installationen, även för iPhone via Dela mellan enheter. Du kan gå tillbaka till tidigare veckor, månader och år och exportera uppgifterna.",
+  "box_more": "Om appen",
+  "box_download": "Hämta för Mac",
+  "box_requires": "macOS 14 eller senare",
+  "not_affiliated": "Ingen koppling till Apple.",
+  "privacy": "Integritet",
+  "themes": {
+    "history": "Så långt bakåt går Skärmtid",
+    "reports": "Vecko-, månads- och årsstatistik",
+    "export": "Exportera skärmtidsdata",
+    "problems": "När Skärmtid nollställs, försvinner eller visar fel",
+    "mac": "Skärmtid på Mac",
+    "other": "Fler frågor",
+    "apps": "Skärmtid i enskilda appar",
+    "wellbeing": "Digitalt välbefinnande"
+  }
+}
