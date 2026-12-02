@@ -1,0 +1,28 @@
+{
+  "_comment": "Interfaceteksten voor deze taal. Kopieer dit bestand naar content/<lang>/_ui.json en vertaal de waarden; de sleutels blijven Engels. Ontbrekende sleutels vallen terug op het Engels.",
+  "home": "Screen Time History",
+  "faq": "Veelgestelde vragen",
+  "faq_title": "Vragen en antwoorden over Schermtijd",
+  "faq_description": "Duidelijke antwoorden over Schermtijd op iPhone en Mac: hoever je terug kunt kijken, oudere maanden bekijken, gegevens exporteren en problemen oplossen.",
+  "faq_intro": "Elke pagina beantwoordt één vraag over Schermtijd van Apple op iPhone en Mac, met de stappen voorop.",
+  "updated": "Bijgewerkt",
+  "related": "Gerelateerde vragen",
+  "languages": "Andere talen",
+  "box_title": "Screen Time History",
+  "box_text": "Schermtijd van Apple bewaart ongeveer vier weken. Screen Time History is een Mac-app die vanaf de installatie elke dag bewaart, ook van je iPhone via Deel op alle apparaten. Zo kun je per week, maand en jaar terugkijken en je gegevens exporteren.",
+  "box_more": "Over de app",
+  "box_download": "Download voor Mac",
+  "box_requires": "macOS 14 of nieuwer",
+  "not_affiliated": "Niet verbonden aan Apple.",
+  "privacy": "Privacy",
+  "themes": {
+    "history": "Hoever je terug kunt kijken in Schermtijd",
+    "reports": "Cijfers per week, maand en jaar",
+    "export": "Schermtijdgegevens exporteren",
+    "problems": "Als Schermtijd wordt gereset, verdwijnt of niet klopt",
+    "mac": "Schermtijd op de Mac",
+    "other": "Meer vragen",
+    "apps": "Schermtijd in specifieke apps",
+    "wellbeing": "Digitaal welzijn"
+  }
+}

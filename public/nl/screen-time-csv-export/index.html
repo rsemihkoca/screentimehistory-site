@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kun je Schermtijd exporteren als CSV? · Screen Time History</title>
+<meta name="description" content="Schermtijd heeft geen CSV-export. Op de Mac kun je met sqlite3 gegevens uit knowledgeC.db halen. Gebruik op de iPhone schermafbeeldingen en een logboek.">
+<link rel="canonical" href="https://screentimehistory.com/nl/screen-time-csv-export/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/screen-time-csv-export/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/screen-time-csv-export/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/screen-time-csv-export/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/screen-time-csv-export/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/screen-time-csv-export/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/screen-time-csv-export/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/screen-time-csv-export/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Kun je Schermtijd exporteren als CSV? · Screen Time History">
+<meta property="og:description" content="Schermtijd heeft geen CSV-export. Op de Mac kun je met sqlite3 gegevens uit knowledgeC.db halen. Gebruik op de iPhone schermafbeeldingen en een logboek.">
+<meta property="og:url" content="https://screentimehistory.com/nl/screen-time-csv-export/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="nl">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Kun je Schermtijd exporteren als CSV?",
+ "description": "Schermtijd heeft geen CSV-export. Op de Mac kun je met sqlite3 gegevens uit knowledgeC.db halen. Gebruik op de iPhone schermafbeeldingen en een logboek.",
+ "inLanguage": "nl",
+ "url": "https://screentimehistory.com/nl/screen-time-csv-export/",
+ "dateModified": "2026-12-01",
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "text": "Open Apple-menu > Systeeminstellingen > Privacy en beveiliging > Volledige schijftoegang, zet de toegang aan voor Terminal (voeg het met de knop + toe als het niet in de lijst staat) en sluit Terminal af en open het opnieuw."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "text": "Maak een werkmap: mkdir -p ~/Desktop/screentime-copy"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "text": "Kopieer de database en de bijbehorende bestanden, zodat je het origineel nooit aanraakt: cp ~/Library/Application\\ Support/Knowledge/knowledgeC.db ~/Desktop/screentime-copy/"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "text": "Controleer of je de kopie kunt openen: sqlite3 ~/Desktop/screentime-copy/knowledgeC.db \".tables\" hoort tabellen te tonen, waaronder ZOBJECT en ZSOURCE."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "text": "Voer de onderstaande query uit met CSV-uitvoer en schrijf die naar een bestand op je bureaublad."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "text": "Open screen-time.csv in Numbers of Excel."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 7,
+   "text": "Zet Volledige schijftoegang voor Terminal weer uit als je die niet meer nodig hebt."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Veelgestelde vragen",
+   "item": "https://screentimehistory.com/nl/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Kun je Schermtijd exporteren als CSV?",
+   "item": "https://screentimehistory.com/nl/screen-time-csv-export/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/nl/faq/">Veelgestelde vragen</a> &rsaquo; Kun je Schermtijd exporteren als CSV?</nav>
+<hr>
+<main>
+<article>
+<h1>Kun je Schermtijd exporteren als CSV?</h1>
+<p><small>Bijgewerkt <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Niet vanuit Schermtijd van Apple; dat heeft geen CSV-export of andere exportfunctie.</b> Op een Mac kun je zelf een CSV maken door de systeemdatabase <code>knowledgeC.db</code> te bevragen met het ingebouwde programma <code>sqlite3</code>, nadat je Terminal Volledige schijftoegang hebt gegeven. Dat levert alleen de laatste vier weken of daaromtrent op en de cijfers komen mogelijk niet precies overeen met het rapport van Apple. Zonder Mac kun je alleen de cijfers uit schermafbeeldingen in een spreadsheet overtypen.</p>
+<h2>Een CSV maken uit knowledgeC.db op de Mac</h2>
+<ol>
+<li>Open <b>Apple-menu &gt; Systeeminstellingen &gt; Privacy en beveiliging &gt; Volledige schijftoegang</b>, zet de toegang aan voor <b>Terminal</b> (voeg het met de knop <b>+</b> toe als het niet in de lijst staat) en sluit Terminal af en open het opnieuw.</li>
+<li>Maak een werkmap: <code>mkdir -p ~/Desktop/screentime-copy</code></li>
+<li>Kopieer de database en de bijbehorende bestanden, zodat je het origineel nooit aanraakt: <code>cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/Desktop/screentime-copy/</code></li>
+<li>Controleer of je de kopie kunt openen: <code>sqlite3 ~/Desktop/screentime-copy/knowledgeC.db ".tables"</code> hoort tabellen te tonen, waaronder <code>ZOBJECT</code> en <code>ZSOURCE</code>.</li>
+<li>Voer de onderstaande query uit met CSV-uitvoer en schrijf die naar een bestand op je bureaublad.</li>
+<li>Open <code>screen-time.csv</code> in Numbers of Excel.</li>
+<li>Zet Volledige schijftoegang voor Terminal weer uit als je die niet meer nodig hebt.</li>
+</ol>
+<p>De query telt appgebruik per dag en per app op. De tijdstempels in deze database gebruiken Mac absolute time: seconden sinds 1 januari 2001. Door er 978307200 bij op te tellen, zet je ze om naar gewone Unix-tijd:</p>
+<pre><code>sqlite3 -header -csv ~/Desktop/screentime-copy/knowledgeC.db "
+SELECT
+  date(o.ZSTARTDATE + 978307200, 'unixepoch', 'localtime') AS day,
+  o.ZVALUESTRING AS app,
+  ROUND(SUM(o.ZENDDATE - o.ZSTARTDATE) / 60.0, 1) AS minutes,
+  s.ZDEVICEID AS device
+FROM ZOBJECT o
+LEFT JOIN ZSOURCE s ON o.ZSOURCE = s.Z_PK
+WHERE o.ZSTREAMNAME = '/app/usage'
+GROUP BY day, app, device
+ORDER BY day, minutes DESC;
+" &gt; ~/Desktop/screen-time.csv</code></pre>
+<p><code>app</code> is de bundle-ID, zoals <code>com.apple.Safari</code>. <code>device</code> scheidt rijen van verschillende apparaten als er ook gegevens van andere apparaten aanwezig zijn. Websitegebruik staat in een aparte stream, <code>/app/webUsage</code>, die je op dezelfde manier kunt bevragen.</p>
+<h2>Bekijk het resultaat kritisch</h2>
+<ul>
+<li><b>Het is een korte periode.</b> De database wordt volgens ongeveer hetzelfde schema als het rapport opgeschoond, dus je krijgt grofweg vier weken. Herhaal dit regelmatig en bewaar elke CSV als je een langere geschiedenis wilt.</li>
+<li><b>De cijfers kunnen afwijken van Schermtijd.</b> Sinds macOS 13 legt Apple veel gebruik ook vast in een nieuwere opslag, Biome (<code>~/Library/Biome</code>), waarvan het formaat niet gedocumenteerd is. Afhankelijk van je macOS-versie kan er gebruik ontbreken in <code>knowledgeC.db</code>. Ook worden overlappende of heel korte sessies anders geteld dan in het Apple-rapport.</li>
+<li><b>Het kan ophouden te werken.</b> Apple documenteert deze tabellen niet. Een update kan ze hernoemen of leegmaken. Levert de query niets op? Controleer dan met <code>SELECT DISTINCT ZSTREAMNAME FROM ZOBJECT;</code> welke streams jouw versie opslaat.</li>
+<li><b>'Operation not permitted'</b> betekent dat Terminal nog geen Volledige schijftoegang heeft of dat je Terminal niet opnieuw hebt gestart na het verlenen van toestemming.</li>
+</ul>
+<p>Meer achtergrond over het bestand vind je op <a href="/nl/knowledgec-db-screen-time/">knowledgeC.db en Schermtijd</a>.</p>
+<h2>Zonder Mac: schermafbeeldingen en een handmatig logboek</h2>
+<p>Op de iPhone is er geen bestand dat je kunt bevragen. Doe in plaats daarvan het volgende:</p>
+<ul>
+<li>Open <b>Instellingen &gt; Schermtijd &gt; Gemiddelde per dag</b> (in iOS 26 en ouder: <b>Bekijk alle app- en websiteactiviteit</b>) en maak schermafbeeldingen van elke <b>Week</b>- of <b>Dag</b>-weergave en van <b>Meest gebruikt</b>.</li>
+<li>Maak een spreadsheet met kolommen voor datum, app en minuten en typ de waarden over. Met Livetekst kun je cijfers rechtstreeks uit een schermafbeelding kopiëren.</li>
+<li>Bewaar het bestand als CSV vanuit Numbers (<b>Archief &gt; Exporteer naar &gt; CSV</b>) of Google Spreadsheets.</li>
+</ul>
+<p>Voor dagelijkse gegevens per app is dit omslachtig, maar voor weektotalen is het haalbaar. Je kunt ook <b>Deel op alle apparaten</b> aanzetten, zodat je iPhone-gebruik naar een Mac wordt gesynchroniseerd, en dan de bovenstaande methode gebruiken. Zie <a href="/nl/export-screen-time-data-iphone/">exporteren vanaf je iPhone</a>.</p>
+<h2>Wat heb je aan Screen Time History?</h2>
+<p><a href="/">Screen Time History</a> is een Mac-app die dezelfde Schermtijdgegevens uitleest met Volledige schijftoegang. Je hebt dus geen Terminal of SQL nodig. De app bewaart vanaf de installatie elke dag, ook van je iPhone als Deel op alle apparaten aanstaat, en exporteert de dagelijkse gebruiksduur per app voor de hele geschiedenis. Dagen die Apple vóór de installatie al heeft verwijderd, kan de app niet exporteren.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Schermtijd van Apple bewaart ongeveer vier weken. Screen Time History is een Mac-app die vanaf de installatie elke dag bewaart, ook van je iPhone via Deel op alle apparaten. Zo kun je per week, maand en jaar terugkijken en je gegevens exporteren.</p>
+<p><a href="/"><b>Over de app</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Download voor Mac</a> <small>(macOS 14 of nieuwer)</small></p>
+</aside>
+<nav>
+<h2>Gerelateerde vragen</h2>
+<ul>
+<li><a href="/nl/export-screen-time-data-mac/">Schermtijdgegevens exporteren op de Mac</a></li>
+<li><a href="/nl/knowledgec-db-screen-time/">knowledgeC.db en Schermtijd op de Mac uitgelegd</a></li>
+<li><a href="/nl/export-screen-time-data-iphone/">Schermtijdgegevens exporteren van je iPhone</a></li>
+<li><a href="/nl/keep-screen-time-history-forever/">Je Schermtijdgeschiedenis voor altijd bewaren</a></li>
+<li><a href="/nl/screen-time-by-app/">Schermtijd per app bekijken op iPhone en Mac</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Andere talen: <a href="/screen-time-csv-export/" hreflang="en" lang="en">English</a> &middot; <a href="/de/screen-time-csv-export/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/screen-time-csv-export/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/screen-time-csv-export/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/ja/screen-time-csv-export/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/pt-br/screen-time-csv-export/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/tr/screen-time-csv-export/" hreflang="tr" lang="tr">Türkçe</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Privacy</a> &middot; Niet verbonden aan Apple.</small>
+</body>
+</html>

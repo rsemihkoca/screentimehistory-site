@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schermtijdgegevens exporteren op de Mac · Screen Time History</title>
+<meta name="description" content="Schermtijd op de Mac heeft geen exportknop. Neem het rapport over, lees de database met sqlite3 en Volledige schijftoegang of gebruik een app.">
+<link rel="canonical" href="https://screentimehistory.com/nl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Schermtijdgegevens exporteren op de Mac · Screen Time History">
+<meta property="og:description" content="Schermtijd op de Mac heeft geen exportknop. Neem het rapport over, lees de database met sqlite3 en Volledige schijftoegang of gebruik een app.">
+<meta property="og:url" content="https://screentimehistory.com/nl/export-screen-time-data-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="nl">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Schermtijdgegevens exporteren op de Mac",
+ "description": "Schermtijd op de Mac heeft geen exportknop. Neem het rapport over, lees de database met sqlite3 en Volledige schijftoegang of gebruik een app.",
+ "inLanguage": "nl",
+ "url": "https://screentimehistory.com/nl/export-screen-time-data-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/nl/export-screen-time-data-mac/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Hoe exporteer ik Schermtijdgegevens op mijn Mac?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "nl",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is het veilig om Terminal Volledige schijftoegang te geven?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alles wat je in Terminal uitvoert, kan daarmee beveiligde bestanden lezen. Geef die toestemming dus alleen zolang je die nodig hebt en zet haar daarna uit via Privacy en beveiliging > Volledige schijftoegang. Een kopie van de database bevragen verandert je Schermtijdgegevens niet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Waarom kan ik geen oudere gegevens exporteren?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Omdat ze niet meer bestaan. Apple verwijdert Schermtijdgegevens na ongeveer vier weken, zowel uit het rapport als uit de onderliggende records."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan ik Schermtijd van één app exporteren?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Bij de databaseroute kun je de query filteren op de bundle-ID van de app. Kies in Systeeminstellingen de app in het venstermenu Toon en neem de cijfers over."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Veelgestelde vragen",
+   "item": "https://screentimehistory.com/nl/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Schermtijdgegevens exporteren op de Mac",
+   "item": "https://screentimehistory.com/nl/export-screen-time-data-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/nl/faq/">Veelgestelde vragen</a> &rsaquo; Schermtijdgegevens exporteren op de Mac</nav>
+<hr>
+<main>
+<article>
+<h1>Schermtijdgegevens exporteren op de Mac</h1>
+<p><small>Bijgewerkt <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Vanuit Systeeminstellingen kun je Schermtijd niet exporteren.</b> Het Schermtijd-paneel op de Mac heeft geen optie om gegevens te exporteren, delen of bewaren. Je kunt het rapport handmatig overnemen, de onderliggende database zelf uitlezen met Terminal of een app gebruiken die Schermtijdgegevens leest. Al deze opties bereiken alleen wat Apple nog bewaart: grofweg de laatste vier weken.</p>
+<h2>Optie 1: het rapport overnemen uit Systeeminstellingen</h2>
+<ol>
+<li>Kies <b>Apple-menu &gt; Systeeminstellingen</b> en klik in de navigatiekolom op <b>Schermtijd</b>.</li>
+<li>Klik op <b>App- en websiteactiviteit</b>.</li>
+<li>Kies een apparaat of <b>Alle apparaten</b> in het venstermenu <b>Apparaat</b>.</li>
+<li>Wissel met het datumvenstermenu tussen een dag en een week en ga met de pijlknoppen terug.</li>
+<li>Gebruik het venstermenu <b>Toon</b> onder de grafiek om apps of categorieën weer te geven.</li>
+<li>Maak een schermafbeelding (<b>Shift-Command-4</b> en sleep vervolgens over het venster) of typ de cijfers in een spreadsheet.</li>
+</ol>
+<p>De panelen <b>Meldingen</b> en <b>Activeringen</b> in Schermtijd kun je op dezelfde manier overnemen. Apple legt alle bedieningselementen uit op <a href="https://support.apple.com/guide/mac-help/view-app-website-activity-settings-screen-mchle37ec855/mac" rel="nofollow noopener">App- en websiteactiviteit bekijken in Schermtijd op de Mac</a>.</p>
+<p>Dit is prima voor een paar weektotalen. Voor cijfers per app over veel dagen kost het veel tijd.</p>
+<h2>Optie 2: de database zelf uitlezen (voor gevorderden)</h2>
+<p>macOS legt appgebruik vast in systeemdatabases. De bekendste is <code>knowledgeC.db</code>, op <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>. Het is een SQLite-bestand en macOS bevat het commandoregelprogramma <code>sqlite3</code>, waarmee je query's kunt uitvoeren en de uitvoer kunt opslaan.</p>
+<p>In grote lijnen:</p>
+<ul>
+<li>Geef Terminal Volledige schijftoegang via <b>Systeeminstellingen &gt; Privacy en beveiliging &gt; Volledige schijftoegang</b>. Zonder die toestemming blokkeert macOS de toegang tot het bestand.</li>
+<li>Kopieer de database (en de bestanden ernaast waarvan de naam eindigt op <code>-wal</code> en <code>-shm</code>) naar een eigen map. Werk alleen met de kopie.</li>
+<li>Voer een query uit die het gebruik per app per dag optelt en de tijdstempels omzet. Die tellen seconden vanaf 1 januari 2001.</li>
+</ul>
+<p>De volledige commando's, met een voorbeeldquery, staan op <a href="/nl/screen-time-csv-export/">Schermtijd exporteren als CSV</a>. De tabellen worden uitgelegd op <a href="/nl/knowledgec-db-screen-time/">knowledgeC.db en Schermtijd</a>.</p>
+<p>Ken de beperkingen voordat je begint. Apple documenteert deze databases niet. Sinds macOS 13 wordt veel gebruik ook vastgelegd in een nieuwere opslag, Biome (onder <code>~/Library/Biome</code>). Daardoor bevat <code>knowledgeC.db</code> mogelijk niet alles wat het Schermtijdrapport toont en komen je totalen misschien niet precies overeen met die van Apple. Het formaat kan bij elke macOS-update veranderen. De records beslaan dezelfde korte periode als het rapport.</p>
+<h2>Optie 3: een app die Schermtijdgegevens uitleest</h2>
+<p>Een app met Volledige schijftoegang kan het uitlezen voor je doen, elke dag opslaan en de gegevens later exporteren. Volledige schijftoegang is nodig, omdat dit de enige manier is waarop macOS een app Schermtijdgegevens laat lezen.</p>
+<h2>Je iPhone meenemen</h2>
+<p>De Mac heeft je iPhone-gebruik alleen als <b>Deel op alle apparaten</b> zowel op de iPhone (<b>Instellingen &gt; Schermtijd</b>) als op de Mac (<b>Systeeminstellingen &gt; Schermtijd</b>) aanstaat, met dezelfde Apple Account. Je iPhone verschijnt dan in het venstermenu <b>Apparaat</b> en de gebruiksgegevens zijn op de Mac beschikbaar. Zie <a href="/nl/export-screen-time-data-iphone/">exporteren vanaf je iPhone</a>.</p>
+<h2>Veelgestelde vragen</h2>
+<h3>Is het veilig om Terminal Volledige schijftoegang te geven?</h3>
+<p>Alles wat je in Terminal uitvoert, kan daarmee beveiligde bestanden lezen. Geef die toestemming dus alleen zolang je die nodig hebt en zet haar daarna uit via <b>Privacy en beveiliging &gt; Volledige schijftoegang</b>. Een kopie van de database bevragen verandert je Schermtijdgegevens niet.</p>
+<h3>Waarom kan ik geen oudere gegevens exporteren?</h3>
+<p>Omdat ze niet meer bestaan. Apple verwijdert Schermtijdgegevens na ongeveer vier weken, zowel uit het rapport als uit de onderliggende records.</p>
+<h3>Kan ik Schermtijd van één app exporteren?</h3>
+<p>Ja. Bij de databaseroute kun je de query filteren op de bundle-ID van de app. Kies in Systeeminstellingen de app in het venstermenu <b>Toon</b> en neem de cijfers over.</p>
+<h2>Wat heb je aan Screen Time History?</h2>
+<p><a href="/">Screen Time History</a> is een Mac-app voor macOS 14 of nieuwer die Schermtijdgegevens uitleest met Volledige schijftoegang, vanaf de installatie elke dag bewaart (ook van je iPhone als Deel op alle apparaten aanstaat) en de dagelijkse gebruiksduur per app voor de hele geschiedenis exporteert. Dagen die Apple vóór de installatie al had verwijderd, kan de app niet exporteren.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Schermtijd van Apple bewaart ongeveer vier weken. Screen Time History is een Mac-app die vanaf de installatie elke dag bewaart, ook van je iPhone via Deel op alle apparaten. Zo kun je per week, maand en jaar terugkijken en je gegevens exporteren.</p>
+<p><a href="/"><b>Over de app</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Download voor Mac</a> <small>(macOS 14 of nieuwer)</small></p>
+</aside>
+<nav>
+<h2>Gerelateerde vragen</h2>
+<ul>
+<li><a href="/nl/screen-time-csv-export/">Kun je Schermtijd exporteren als CSV?</a></li>
+<li><a href="/nl/knowledgec-db-screen-time/">knowledgeC.db en Schermtijd op de Mac uitgelegd</a></li>
+<li><a href="/nl/export-screen-time-data-iphone/">Schermtijdgegevens exporteren van je iPhone</a></li>
+<li><a href="/nl/mac-screen-time-history/">Schermtijdgeschiedenis bekijken op de Mac</a></li>
+<li><a href="/nl/keep-screen-time-history-forever/">Je Schermtijdgeschiedenis voor altijd bewaren</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Andere talen: <a href="/export-screen-time-data-mac/" hreflang="en" lang="en">English</a> &middot; <a href="/de/export-screen-time-data-mac/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/export-screen-time-data-mac/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/export-screen-time-data-mac/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/ja/export-screen-time-data-mac/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/pt-br/export-screen-time-data-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/tr/export-screen-time-data-mac/" hreflang="tr" lang="tr">Türkçe</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Privacy</a> &middot; Niet verbonden aan Apple.</small>
+</body>
+</html>
