@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bildschirmzeit als CSV exportieren – geht das? · Screen Time History</title>
+<meta name="description" content="Apple bietet keinen CSV-Export der Bildschirmzeit. Auf dem Mac kannst du mit sqlite3 eine CSV aus knowledgeC.db erstellen; am iPhone bleibt manuelles Erfassen.">
+<link rel="canonical" href="https://screentimehistory.com/de/screen-time-csv-export/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/screen-time-csv-export/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/screen-time-csv-export/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/screen-time-csv-export/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/screen-time-csv-export/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/screen-time-csv-export/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/screen-time-csv-export/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Bildschirmzeit als CSV exportieren – geht das? · Screen Time History">
+<meta property="og:description" content="Apple bietet keinen CSV-Export der Bildschirmzeit. Auf dem Mac kannst du mit sqlite3 eine CSV aus knowledgeC.db erstellen; am iPhone bleibt manuelles Erfassen.">
+<meta property="og:url" content="https://screentimehistory.com/de/screen-time-csv-export/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="de">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Bildschirmzeit als CSV exportieren – geht das?",
+ "description": "Apple bietet keinen CSV-Export der Bildschirmzeit. Auf dem Mac kannst du mit sqlite3 eine CSV aus knowledgeC.db erstellen; am iPhone bleibt manuelles Erfassen.",
+ "inLanguage": "de",
+ "url": "https://screentimehistory.com/de/screen-time-csv-export/",
+ "dateModified": "2026-12-01",
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "text": "Öffne Apple-Menü > Systemeinstellungen > Datenschutz & Sicherheit > Festplattenvollzugriff und aktiviere ihn für Terminal. Falls Terminal fehlt, füge es über + hinzu. Beende Terminal anschließend und öffne es erneut."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "text": "Erstelle einen Arbeitsordner: mkdir -p ~/Desktop/screentime-copy"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "text": "Kopiere die Datenbank samt Begleitdateien, damit du nie am Original arbeitest: cp ~/Library/Application\\ Support/Knowledge/knowledgeC.db ~/Desktop/screentime-copy/"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "text": "Prüfe, ob sich die Kopie öffnen lässt: sqlite3 ~/Desktop/screentime-copy/knowledgeC.db \".tables\" sollte unter anderem die Tabellen ZOBJECT und ZSOURCE auflisten."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "text": "Führe die folgende Abfrage mit CSV-Ausgabe aus und leite sie in eine Datei auf deinem Schreibtisch um."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "text": "Öffne screen-time.csv in Numbers oder Excel."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 7,
+   "text": "Deaktiviere den Festplattenvollzugriff für Terminal wieder, wenn du ihn nicht mehr brauchst."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "FAQ",
+   "item": "https://screentimehistory.com/de/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Bildschirmzeit als CSV exportieren – geht das?",
+   "item": "https://screentimehistory.com/de/screen-time-csv-export/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/de/faq/">FAQ</a> &rsaquo; Bildschirmzeit als CSV exportieren – geht das?</nav>
+<hr>
+<main>
+<article>
+<h1>Bildschirmzeit als CSV exportieren – geht das?</h1>
+<p><small>Aktualisiert <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Nicht direkt aus Apples Bildschirmzeit: Sie bietet weder CSV noch einen anderen Export.</b> Auf dem Mac kannst du selbst eine CSV erstellen, indem du die Systemdatenbank <code>knowledgeC.db</code> mit dem mitgelieferten Werkzeug <code>sqlite3</code> abfragst. Dafür braucht Terminal Festplattenvollzugriff. Die Daten umfassen nur etwa die letzten vier Wochen und stimmen möglicherweise nicht genau mit Apples Bericht überein. Ohne Mac bleibt nur, die Zahlen von Screenshots in eine Tabelle zu übertragen.</p>
+<h2>Auf dem Mac eine CSV aus knowledgeC.db erstellen</h2>
+<ol>
+<li>Öffne <b>Apple-Menü &gt; Systemeinstellungen &gt; Datenschutz &amp; Sicherheit &gt; Festplattenvollzugriff</b> und aktiviere ihn für <b>Terminal</b>. Falls Terminal fehlt, füge es über <b>+</b> hinzu. Beende Terminal anschließend und öffne es erneut.</li>
+<li>Erstelle einen Arbeitsordner: <code>mkdir -p ~/Desktop/screentime-copy</code></li>
+<li>Kopiere die Datenbank samt Begleitdateien, damit du nie am Original arbeitest: <code>cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/Desktop/screentime-copy/</code></li>
+<li>Prüfe, ob sich die Kopie öffnen lässt: <code>sqlite3 ~/Desktop/screentime-copy/knowledgeC.db ".tables"</code> sollte unter anderem die Tabellen <code>ZOBJECT</code> und <code>ZSOURCE</code> auflisten.</li>
+<li>Führe die folgende Abfrage mit CSV-Ausgabe aus und leite sie in eine Datei auf deinem Schreibtisch um.</li>
+<li>Öffne <code>screen-time.csv</code> in Numbers oder Excel.</li>
+<li>Deaktiviere den Festplattenvollzugriff für Terminal wieder, wenn du ihn nicht mehr brauchst.</li>
+</ol>
+<p>Die Abfrage addiert die App-Nutzung pro Tag und App. Die Zeitstempel dieser Datenbank verwenden die absolute Mac-Zeit, also Sekunden seit dem 1. Januar 2001. Durch Addition von 978307200 erhältst du die übliche Unix-Zeit:</p>
+<pre><code>sqlite3 -header -csv ~/Desktop/screentime-copy/knowledgeC.db "
+SELECT
+  date(o.ZSTARTDATE + 978307200, 'unixepoch', 'localtime') AS day,
+  o.ZVALUESTRING AS app,
+  ROUND(SUM(o.ZENDDATE - o.ZSTARTDATE) / 60.0, 1) AS minutes,
+  s.ZDEVICEID AS device
+FROM ZOBJECT o
+LEFT JOIN ZSOURCE s ON o.ZSOURCE = s.Z_PK
+WHERE o.ZSTREAMNAME = '/app/usage'
+GROUP BY day, app, device
+ORDER BY day, minutes DESC;
+" &gt; ~/Desktop/screen-time.csv</code></pre>
+<p><code>app</code> ist die Bundle-ID, zum Beispiel <code>com.apple.Safari</code>. <code>device</code> unterscheidet Zeilen verschiedener Geräte, sofern deren Daten vorhanden sind. Website-Nutzung steht in einem separaten Stream, <code>/app/webUsage</code>, den du auf dieselbe Weise abfragen kannst.</p>
+<h2>Das Ergebnis richtig einordnen</h2>
+<ul>
+<li><b>Der Zeitraum ist kurz.</b> Die Datenbank wird ungefähr im gleichen Rhythmus wie der Bericht bereinigt. Du bekommst also etwa vier Wochen. Führe die Abfrage regelmäßig erneut aus und bewahre jede CSV auf, wenn du einen längeren Verlauf möchtest.</li>
+<li><b>Die Werte können von der Bildschirmzeit abweichen.</b> Seit macOS 13 speichert Apple viele Nutzungsdaten auch in einem neueren Speicher namens Biome (<code>~/Library/Biome</code>), dessen Format undokumentiert ist. Je nach macOS-Version fehlen in <code>knowledgeC.db</code> möglicherweise Daten. Außerdem werden überlappende oder sehr kurze Sitzungen anders gezählt als in Apples Bericht.</li>
+<li><b>Die Abfrage kann irgendwann nicht mehr funktionieren.</b> Apple dokumentiert diese Tabellen nicht. Ein Update kann sie umbenennen oder leeren. Liefert die Abfrage nichts, prüfe mit <code>SELECT DISTINCT ZSTREAMNAME FROM ZOBJECT;</code>, welche Streams deine Version speichert.</li>
+<li><b>„Operation not permitted“</b> bedeutet, dass Terminal noch keinen Festplattenvollzugriff hat oder nach der Freigabe nicht neu gestartet wurde.</li>
+</ul>
+<p>Mehr zur Datei findest du unter <a href="/de/knowledgec-db-screen-time/">knowledgeC.db und Bildschirmzeit</a>.</p>
+<h2>Ohne Mac: Screenshots und ein manuelles Protokoll</h2>
+<p>Auf dem iPhone gibt es keine Datei, die du abfragen kannst. Stattdessen:</p>
+<ul>
+<li>Öffne <b>Einstellungen &gt; Bildschirmzeit &gt; Durchschnitt/Tag</b> (bis iOS 26: <b>Alle App- &amp; Website-Aktivitäten anzeigen</b>) und mache Screenshots jeder Ansicht <b>Woche</b> oder <b>Tag</b> sowie der Liste <b>Am häufigsten verwendet</b>.</li>
+<li>Erstelle eine Tabelle mit Spalten für Datum, App und Minuten und trage die Werte ein. Mit Live Text kannst du Zahlen direkt aus einem Screenshot kopieren.</li>
+<li>Speichere die Datei aus Numbers (<b>Ablage &gt; Exportieren &gt; CSV</b>) oder Google Tabellen als CSV.</li>
+</ul>
+<p>Für tägliche Werte pro App ist das mühsam, für Wochensummen aber machbar. Du kannst auch <b>Geräteübergreifend teilen</b> aktivieren, damit die iPhone-Nutzung auf einem Mac ankommt, und dann die Methode oben verwenden. Siehe <a href="/de/export-screen-time-data-iphone/">Daten vom iPhone exportieren</a>.</p>
+<h2>Wo Screen Time History hilft</h2>
+<p><a href="/">Screen Time History</a> ist eine Mac-App, die dieselben Bildschirmzeit-Daten mit Festplattenvollzugriff ausliest. Du brauchst also weder Terminal noch SQL. Sie bewahrt jeden Tag ab der Installation auf, bei aktiviertem „Geräteübergreifend teilen“ auch für dein iPhone, und exportiert die tägliche Nutzungszeit pro App für den gesamten Verlauf. Tage, die Apple vor der Installation gelöscht hat, kann sie nicht exportieren.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Die Bildschirmzeit von Apple speichert nur etwa vier Wochen. Screen Time History ist eine Mac-App, die jeden Tag ab der Installation aufbewahrt, dein iPhone über „Geräteübergreifend teilen“ inklusive. So kannst du nach Woche, Monat und Jahr zurückblicken und alles exportieren.</p>
+<p><a href="/"><b>Über die App</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Für Mac laden</a> <small>(macOS 14 oder neuer)</small></p>
+</aside>
+<nav>
+<h2>Ähnliche Fragen</h2>
+<ul>
+<li><a href="/de/export-screen-time-data-mac/">Bildschirmzeit-Daten auf dem Mac exportieren: 3 Wege</a></li>
+<li><a href="/de/knowledgec-db-screen-time/">knowledgeC.db und Bildschirmzeit auf dem Mac erklärt</a></li>
+<li><a href="/de/export-screen-time-data-iphone/">Bildschirmzeit-Daten vom iPhone exportieren: Was möglich ist</a></li>
+<li><a href="/de/keep-screen-time-history-forever/">Bildschirmzeit-Verlauf dauerhaft speichern: So geht&#x27;s</a></li>
+<li><a href="/de/screen-time-by-app/">Bildschirmzeit pro App auf iPhone und Mac anzeigen</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Andere Sprachen: <a href="/screen-time-csv-export/" hreflang="en" lang="en">English</a> &middot; <a href="/es/screen-time-csv-export/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/screen-time-csv-export/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/ja/screen-time-csv-export/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/pt-br/screen-time-csv-export/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/tr/screen-time-csv-export/" hreflang="tr" lang="tr">Türkçe</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Datenschutz</a> &middot; Nicht mit Apple verbunden.</small>
+</body>
+</html>
