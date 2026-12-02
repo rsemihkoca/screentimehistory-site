@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как экспортировать данные Экранного времени на Mac · Screen Time History</title>
+<meta name="description" content="На Mac нет кнопки экспорта Экранного времени. Скопируйте отчет вручную, прочитайте базу через sqlite3 с полным доступом к диску или используйте приложение.">
+<link rel="canonical" href="https://screentimehistory.com/ru/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Как экспортировать данные Экранного времени на Mac · Screen Time History">
+<meta property="og:description" content="На Mac нет кнопки экспорта Экранного времени. Скопируйте отчет вручную, прочитайте базу через sqlite3 с полным доступом к диску или используйте приложение.">
+<meta property="og:url" content="https://screentimehistory.com/ru/export-screen-time-data-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="ru">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Как экспортировать данные Экранного времени на Mac",
+ "description": "На Mac нет кнопки экспорта Экранного времени. Скопируйте отчет вручную, прочитайте базу через sqlite3 с полным доступом к диску или используйте приложение.",
+ "inLanguage": "ru",
+ "url": "https://screentimehistory.com/ru/export-screen-time-data-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/ru/export-screen-time-data-mac/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Как выгрузить данные Экранного времени на Mac?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ru",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Безопасно ли давать Терминалу полный доступ к диску?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Все, что вы запускаете в Терминале, сможет читать защищенные файлы. Поэтому включайте разрешение лишь на время работы, а затем выключайте в Конфиденциальность и безопасность > Полный доступ к диску. Запросы к копии базы не меняют данные Экранного времени."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Почему нельзя выгрузить более старые данные?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Их уже нет. Примерно через четыре недели Apple удаляет данные Экранного времени и из отчета, и из исходных записей."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Можно ли выгрузить время только одного приложения?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да. При работе с базой запрос можно отфильтровать по идентификатору пакета приложения. В Системных настройках выберите приложение через меню Показать и скопируйте его показатели."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Вопросы и ответы",
+   "item": "https://screentimehistory.com/ru/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Как экспортировать данные Экранного времени на Mac",
+   "item": "https://screentimehistory.com/ru/export-screen-time-data-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/ru/faq/">Вопросы и ответы</a> &rsaquo; Как экспортировать данные Экранного времени на Mac</nav>
+<hr>
+<main>
+<article>
+<h1>Как экспортировать данные Экранного времени на Mac</h1>
+<p><small>Обновлено <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Из Системных настроек нельзя экспортировать Экранное время.</b> В этом разделе на Mac нет команд экспорта, отправки или сохранения. Можно скопировать отчет вручную, прочитать его базу через Терминал или воспользоваться приложением, которое читает данные Экранного времени. Все эти способы дают доступ лишь к тому, что еще хранит Apple, — примерно к последним четырем неделям.</p>
+<h2>Способ 1: скопировать отчет из Системных настроек</h2>
+<ol>
+<li>Выберите <b>меню Apple &gt; Системные настройки</b> и нажмите <b>Экранное время</b> в боковом меню.</li>
+<li>Нажмите <b>Активность приложений и сайтов</b>.</li>
+<li>В меню <b>Устройство</b> выберите нужное устройство или <b>Все устройства</b>.</li>
+<li>В меню даты переключайтесь между днем и неделей, а стрелками переходите назад.</li>
+<li>В меню <b>Показать</b> под диаграммой выберите приложения или категории.</li>
+<li>Сделайте снимок экрана (<b>Shift-Command-4</b>, затем выделите область окна) или перепишите числа в таблицу.</li>
+</ol>
+<p>Разделы <b>Уведомления</b> и <b>Поднятия</b> в Экранном времени можно сохранить так же. На странице Apple <a href="https://support.apple.com/guide/mac-help/view-app-website-activity-settings-screen-mchle37ec855/mac" rel="nofollow noopener">просмотр активности приложений и сайтов в Экранном времени на Mac</a> описаны все элементы управления.</p>
+<p>Для нескольких недельных итогов способ подходит. Собирать время по приложениям за много дней так будет долго.</p>
+<h2>Способ 2: прочитать базу самостоятельно — для опытных пользователей</h2>
+<p>macOS записывает использование приложений в системные базы. Самая известная — <code>knowledgeC.db</code> по пути <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>. Это файл SQLite, а в macOS есть утилита <code>sqlite3</code>, поэтому можно выполнять запросы и сохранять результаты.</p>
+<p>Порядок действий:</p>
+<ul>
+<li>Предоставьте Терминалу полный доступ к диску в <b>Системные настройки &gt; Конфиденциальность и безопасность &gt; Полный доступ к диску</b>. Иначе macOS не даст прочитать файл.</li>
+<li>Скопируйте базу и соседние файлы с окончаниями <code>-wal</code> и <code>-shm</code> в свою папку. Работайте только с копией.</li>
+<li>Выполните запрос, суммирующий время по приложениям за каждый день, и преобразуйте временные метки: они отсчитывают секунды с 1 января 2001 года.</li>
+</ul>
+<p>Полные команды и пример запроса приведены в инструкции <a href="/ru/screen-time-csv-export/">экспорт Экранного времени в CSV</a>. О содержимом таблиц — <a href="/ru/knowledgec-db-screen-time/">knowledgeC.db и Экранное время</a>.</p>
+<p>Прежде чем начать, учтите ограничения. Apple не документирует эти базы. Начиная с macOS 13 многие данные также записываются в более новое хранилище Biome в <code>~/Library/Biome</code>. Поэтому в <code>knowledgeC.db</code> может быть не все, что показывает отчет, а итоговые числа могут не совпасть с Apple. Формат может измениться с любым обновлением macOS, а записи охватывают тот же короткий период, что и отчет.</p>
+<h2>Способ 3: приложение, которое читает данные Экранного времени</h2>
+<p>Приложение с полным доступом к диску может читать данные за вас, сохранять каждый день и позже выгружать их. Полный доступ к диску обязателен: только так macOS позволяет любому приложению читать данные Экранного времени.</p>
+<h2>Как включить данные iPhone</h2>
+<p>Данные iPhone доступны на Mac, только если <b>Учет на всех устройствах</b> включен и на iPhone (<b>Настройки &gt; Экранное время</b>), и на Mac (<b>Системные настройки &gt; Экранное время</b>), а на обоих используется один Аккаунт Apple. Тогда iPhone появится в меню <b>Устройство</b>, а его данные станут доступны на Mac. См. <a href="/ru/export-screen-time-data-iphone/">экспорт с iPhone</a>.</p>
+<h2>Частые вопросы</h2>
+<h3>Безопасно ли давать Терминалу полный доступ к диску?</h3>
+<p>Все, что вы запускаете в Терминале, сможет читать защищенные файлы. Поэтому включайте разрешение лишь на время работы, а затем выключайте в <b>Конфиденциальность и безопасность &gt; Полный доступ к диску</b>. Запросы к копии базы не меняют данные Экранного времени.</p>
+<h3>Почему нельзя выгрузить более старые данные?</h3>
+<p>Их уже нет. Примерно через четыре недели Apple удаляет данные Экранного времени и из отчета, и из исходных записей.</p>
+<h3>Можно ли выгрузить время только одного приложения?</h3>
+<p>Да. При работе с базой запрос можно отфильтровать по идентификатору пакета приложения. В Системных настройках выберите приложение через меню <b>Показать</b> и скопируйте его показатели.</p>
+<h2>Чем поможет Screen Time History</h2>
+<p><a href="/">Screen Time History</a> — приложение для Mac с macOS 14 или новее. С полным доступом к диску оно читает Экранное время, сохраняет каждый день начиная с установки, включая iPhone при включенном «Учете на всех устройствах», и выгружает время по приложениям за каждый день всей истории. Дни, удаленные Apple до установки, выгрузить нельзя.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Экранное время Apple хранит данные примерно за четыре недели. Screen Time History — приложение для Mac, которое сохраняет каждый день начиная с установки, в том числе данные iPhone через «Учет на всех устройствах». Можно просматривать недели, месяцы и годы и выгружать данные.</p>
+<p><a href="/"><b>О приложении</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Скачать для Mac</a> <small>(macOS 14 или новее)</small></p>
+</aside>
+<nav>
+<h2>Похожие вопросы</h2>
+<ul>
+<li><a href="/ru/screen-time-csv-export/">Как экспортировать Экранное время в CSV</a></li>
+<li><a href="/ru/knowledgec-db-screen-time/">Что такое knowledgeC.db и как прочитать Экранное время на Mac</a></li>
+<li><a href="/ru/export-screen-time-data-iphone/">Как выгрузить данные Экранного времени с iPhone</a></li>
+<li><a href="/ru/mac-screen-time-history/">Как посмотреть историю Экранного времени на Mac</a></li>
+<li><a href="/ru/keep-screen-time-history-forever/">Как сохранить историю Экранного времени навсегда</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Другие языки: <a href="/export-screen-time-data-mac/" hreflang="en" lang="en">English</a> &middot; <a href="/de/export-screen-time-data-mac/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/export-screen-time-data-mac/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/export-screen-time-data-mac/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/id/export-screen-time-data-mac/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/export-screen-time-data-mac/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/export-screen-time-data-mac/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/export-screen-time-data-mac/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/export-screen-time-data-mac/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/export-screen-time-data-mac/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/export-screen-time-data-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/sv/export-screen-time-data-mac/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/export-screen-time-data-mac/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/zh-hant/export-screen-time-data-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Конфиденциальность</a> &middot; Не связано с Apple.</small>
+</body>
+</html>
