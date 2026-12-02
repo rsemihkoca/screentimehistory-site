@@ -1,0 +1,28 @@
+{
+  "_comment": "Teks antara muka untuk bahasa ini. Kekunci dikekalkan dalam bahasa Inggeris. Kekunci yang tiada menggunakan teks bahasa Inggeris.",
+  "home": "Screen Time History",
+  "faq": "Soalan lazim",
+  "faq_title": "Soalan dan jawapan tentang Masa Skrin",
+  "faq_description": "Jawapan ringkas tentang Masa Skrin pada iPhone dan Mac: tempoh sejarah, cara melihat bulan terdahulu, mengeksport data dan mengatasi masalah laporan.",
+  "faq_intro": "Setiap halaman menjawab satu soalan tentang Masa Skrin Apple pada iPhone dan Mac, dengan langkah-langkah di bahagian awal.",
+  "updated": "Dikemas kini",
+  "related": "Soalan berkaitan",
+  "languages": "Bahasa lain",
+  "box_title": "Screen Time History",
+  "box_text": "Masa Skrin Apple menyimpan data kira-kira empat minggu. Screen Time History ialah app Mac yang menyimpan setiap hari sejak dipasang, termasuk iPhone melalui Kongsi Merentas Peranti. Anda boleh menyemak minggu, bulan dan tahun terdahulu serta mengeksport datanya.",
+  "box_more": "Tentang app ini",
+  "box_download": "Muat turun untuk Mac",
+  "box_requires": "macOS 14 atau lebih baharu",
+  "not_affiliated": "Tidak bersekutu dengan Apple.",
+  "privacy": "Privasi",
+  "themes": {
+    "history": "Sejauh mana sejarah Masa Skrin boleh dilihat",
+    "reports": "Angka mingguan, bulanan dan tahunan",
+    "export": "Mengeksport data Masa Skrin",
+    "problems": "Apabila Masa Skrin diset semula, hilang atau kelihatan salah",
+    "mac": "Masa Skrin pada Mac",
+    "other": "Soalan lain",
+    "apps": "Masa skrin dalam app tertentu",
+    "wellbeing": "Kesejahteraan digital"
+  }
+}
