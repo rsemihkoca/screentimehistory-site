@@ -1,0 +1,28 @@
+{
+  "_comment": "Các chuỗi giao diện cho ngôn ngữ này. Giữ nguyên khóa tiếng Anh và dịch các giá trị; khóa còn thiếu sẽ dùng tiếng Anh.",
+  "home": "Screen Time History",
+  "faq": "Hỏi đáp",
+  "faq_title": "Hỏi đáp về Thời gian sử dụng",
+  "faq_description": "Giải đáp về Thời gian sử dụng trên iPhone và Mac: lưu được bao lâu, cách xem dữ liệu các tháng trước, xuất dữ liệu và xử lý khi bị đặt lại hoặc ngừng cập nhật.",
+  "faq_intro": "Mỗi trang giải đáp một câu hỏi về Thời gian sử dụng của Apple trên iPhone và Mac, với các bước thực hiện ở phần đầu.",
+  "updated": "Cập nhật",
+  "related": "Câu hỏi liên quan",
+  "languages": "Ngôn ngữ khác",
+  "box_title": "Screen Time History",
+  "box_text": "Thời gian sử dụng của Apple chỉ lưu khoảng bốn tuần. Screen Time History là ứng dụng Mac lưu dữ liệu từng ngày kể từ khi cài đặt, bao gồm cả iPhone qua Chia sẻ trên các thiết bị, để bạn xem lại theo tuần, tháng, năm và xuất dữ liệu.",
+  "box_more": "Về ứng dụng",
+  "box_download": "Tải về cho Mac",
+  "box_requires": "macOS 14 trở lên",
+  "not_affiliated": "Không liên kết với Apple.",
+  "privacy": "Quyền riêng tư",
+  "themes": {
+    "history": "Thời gian sử dụng lưu dữ liệu được bao lâu",
+    "reports": "Số liệu theo tuần, tháng và năm",
+    "export": "Xuất dữ liệu Thời gian sử dụng",
+    "problems": "Khi Thời gian sử dụng bị đặt lại, biến mất hoặc sai số liệu",
+    "mac": "Thời gian sử dụng trên Mac",
+    "other": "Câu hỏi khác",
+    "apps": "Thời gian sử dụng từng ứng dụng",
+    "wellbeing": "Sức khỏe số"
+  }
+}

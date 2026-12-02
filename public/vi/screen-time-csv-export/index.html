@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Có thể xuất Thời gian sử dụng ra CSV không? · Screen Time History</title>
+<meta name="description" content="Thời gian sử dụng không có nút xuất CSV. Trên Mac, bạn có thể dùng sqlite3 đọc knowledgeC.db; trên iPhone, cần chụp màn hình rồi nhập số liệu.">
+<link rel="canonical" href="https://screentimehistory.com/vi/screen-time-csv-export/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/screen-time-csv-export/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/screen-time-csv-export/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/screen-time-csv-export/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/screen-time-csv-export/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/screen-time-csv-export/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/screen-time-csv-export/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/screen-time-csv-export/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/screen-time-csv-export/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/screen-time-csv-export/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/screen-time-csv-export/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/screen-time-csv-export/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/screen-time-csv-export/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/screen-time-csv-export/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/screen-time-csv-export/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/screen-time-csv-export/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/screen-time-csv-export/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Có thể xuất Thời gian sử dụng ra CSV không? · Screen Time History">
+<meta property="og:description" content="Thời gian sử dụng không có nút xuất CSV. Trên Mac, bạn có thể dùng sqlite3 đọc knowledgeC.db; trên iPhone, cần chụp màn hình rồi nhập số liệu.">
+<meta property="og:url" content="https://screentimehistory.com/vi/screen-time-csv-export/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="vi">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Có thể xuất Thời gian sử dụng ra CSV không?",
+ "description": "Thời gian sử dụng không có nút xuất CSV. Trên Mac, bạn có thể dùng sqlite3 đọc knowledgeC.db; trên iPhone, cần chụp màn hình rồi nhập số liệu.",
+ "inLanguage": "vi",
+ "url": "https://screentimehistory.com/vi/screen-time-csv-export/",
+ "dateModified": "2026-12-01",
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "text": "Mở menu Apple > Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Quyền truy cập đầy đủ vào ổ đĩa, bật cho Terminal (dùng nút + để thêm nếu chưa có trong danh sách), rồi thoát và mở lại Terminal."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "text": "Tạo thư mục làm việc: mkdir -p ~/Desktop/screentime-copy"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "text": "Sao chép cơ sở dữ liệu cùng các tệp đi kèm để không chạm vào bản đang được hệ thống sử dụng: cp ~/Library/Application\\ Support/Knowledge/knowledgeC.db ~/Desktop/screentime-copy/"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "text": "Kiểm tra bản sao mở được: sqlite3 ~/Desktop/screentime-copy/knowledgeC.db \".tables\" phải liệt kê các bảng, trong đó có ZOBJECT và ZSOURCE."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "text": "Chạy truy vấn bên dưới với đầu ra CSV, chuyển kết quả vào một tệp trên Màn hình nền."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "text": "Mở screen-time.csv bằng Numbers hoặc Excel."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 7,
+   "text": "Tắt lại quyền truy cập đầy đủ vào ổ đĩa của Terminal nếu không còn cần."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Hỏi đáp",
+   "item": "https://screentimehistory.com/vi/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Có thể xuất Thời gian sử dụng ra CSV không?",
+   "item": "https://screentimehistory.com/vi/screen-time-csv-export/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/vi/faq/">Hỏi đáp</a> &rsaquo; Có thể xuất Thời gian sử dụng ra CSV không?</nav>
+<hr>
+<main>
+<article>
+<h1>Có thể xuất Thời gian sử dụng ra CSV không?</h1>
+<p><small>Cập nhật <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Không xuất trực tiếp từ Thời gian sử dụng của Apple được; tính năng này không hỗ trợ CSV hay bất kỳ dạng xuất nào khác.</b> Trên Mac, bạn có thể tự tạo CSV bằng cách truy vấn cơ sở dữ liệu hệ thống <code>knowledgeC.db</code> với công cụ <code>sqlite3</code> có sẵn, sau khi cấp cho Terminal quyền truy cập đầy đủ vào ổ đĩa. Dữ liệu chỉ bao gồm khoảng bốn tuần gần nhất và số liệu có thể không khớp hoàn toàn với báo cáo của Apple. Nếu không có Mac, cách duy nhất là nhập số liệu từ ảnh chụp màn hình vào bảng tính.</p>
+<h2>Tạo CSV từ knowledgeC.db trên Mac</h2>
+<ol>
+<li>Mở <b>menu Apple &gt; Cài đặt hệ thống &gt; Quyền riêng tư &amp; Bảo mật &gt; Quyền truy cập đầy đủ vào ổ đĩa</b>, bật cho <b>Terminal</b> (dùng nút <b>+</b> để thêm nếu chưa có trong danh sách), rồi thoát và mở lại Terminal.</li>
+<li>Tạo thư mục làm việc: <code>mkdir -p ~/Desktop/screentime-copy</code></li>
+<li>Sao chép cơ sở dữ liệu cùng các tệp đi kèm để không chạm vào bản đang được hệ thống sử dụng: <code>cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/Desktop/screentime-copy/</code></li>
+<li>Kiểm tra bản sao mở được: <code>sqlite3 ~/Desktop/screentime-copy/knowledgeC.db ".tables"</code> phải liệt kê các bảng, trong đó có <code>ZOBJECT</code> và <code>ZSOURCE</code>.</li>
+<li>Chạy truy vấn bên dưới với đầu ra CSV, chuyển kết quả vào một tệp trên Màn hình nền.</li>
+<li>Mở <code>screen-time.csv</code> bằng Numbers hoặc Excel.</li>
+<li>Tắt lại quyền truy cập đầy đủ vào ổ đĩa của Terminal nếu không còn cần.</li>
+</ol>
+<p>Truy vấn cộng thời gian sử dụng theo từng ngày và từng ứng dụng. Dấu thời gian trong cơ sở dữ liệu dùng thời gian tuyệt đối của Mac, tính bằng giây kể từ ngày 1 tháng 1 năm 2001, nên cộng 978307200 sẽ chuyển sang thời gian Unix thông thường:</p>
+<pre><code>sqlite3 -header -csv ~/Desktop/screentime-copy/knowledgeC.db "
+SELECT
+  date(o.ZSTARTDATE + 978307200, 'unixepoch', 'localtime') AS day,
+  o.ZVALUESTRING AS app,
+  ROUND(SUM(o.ZENDDATE - o.ZSTARTDATE) / 60.0, 1) AS minutes,
+  s.ZDEVICEID AS device
+FROM ZOBJECT o
+LEFT JOIN ZSOURCE s ON o.ZSOURCE = s.Z_PK
+WHERE o.ZSTREAMNAME = '/app/usage'
+GROUP BY day, app, device
+ORDER BY day, minutes DESC;
+" &gt; ~/Desktop/screen-time.csv</code></pre>
+<p><code>app</code> là mã định danh gói, chẳng hạn <code>com.apple.Safari</code>. <code>device</code> phân biệt các dòng từ thiết bị khác nhau khi có dữ liệu của thiết bị khác. Thời gian dùng trang web nằm trong stream riêng <code>/app/webUsage</code>, có thể truy vấn theo cách tương tự.</p>
+<h2>Đọc kết quả một cách thận trọng</h2>
+<ul>
+<li><b>Chỉ có khoảng thời gian ngắn.</b> Cơ sở dữ liệu được dọn theo lịch gần giống báo cáo, nên bạn lấy được khoảng bốn tuần. Hãy chạy lại định kỳ và giữ từng CSV nếu muốn lịch sử dài hơn.</li>
+<li><b>Có thể không khớp Thời gian sử dụng.</b> Từ macOS 13, Apple còn ghi nhiều dữ liệu sử dụng vào kho mới tên Biome (<code>~/Library/Biome</code>), có định dạng không được công bố. Tùy phiên bản macOS, <code>knowledgeC.db</code> có thể thiếu một phần hoạt động, và các phiên chồng lấn hoặc rất ngắn được tính khác báo cáo của Apple.</li>
+<li><b>Có thể ngừng hoạt động.</b> Apple không công bố tài liệu về các bảng này; bản cập nhật có thể đổi tên hoặc làm chúng trống. Nếu truy vấn không trả về gì, kiểm tra <code>SELECT DISTINCT ZSTREAMNAME FROM ZOBJECT;</code> để xem phiên bản của bạn lưu những stream nào.</li>
+<li><b>“Operation not permitted”</b> nghĩa là Terminal chưa có quyền truy cập đầy đủ vào ổ đĩa, hoặc bạn chưa khởi động lại Terminal sau khi cấp quyền.</li>
+</ul>
+<p>Tìm hiểu thêm về tệp tại <a href="/vi/knowledgec-db-screen-time/">knowledgeC.db và Thời gian sử dụng</a>.</p>
+<h2>Không có Mac: chụp màn hình và ghi chép thủ công</h2>
+<p>Trên iPhone không có tệp để truy vấn. Thay vào đó:</p>
+<ul>
+<li>Mở <b>Cài đặt &gt; Thời gian sử dụng &gt; Trung bình hàng ngày</b> (trên iOS 26 trở về trước: <b>Xem Hoạt động ứng dụng &amp; web</b>), chụp từng chế độ <b>Tuần</b> hoặc <b>Ngày</b> cùng danh sách <b>Dùng nhiều nhất</b>.</li>
+<li>Tạo bảng tính có các cột ngày, ứng dụng và số phút, rồi nhập số liệu. Văn bản trực tiếp cho phép sao chép số ngay từ ảnh chụp màn hình.</li>
+<li>Lưu tệp dưới dạng CSV từ Numbers (<b>Tệp &gt; Xuất sang &gt; CSV</b>) hoặc Google Trang tính.</li>
+</ul>
+<p>Cách này khá mất công với dữ liệu từng ứng dụng mỗi ngày, nhưng thực tế nếu chỉ cần tổng số theo tuần. Bạn cũng có thể bật <b>Chia sẻ trên các thiết bị</b> để dữ liệu iPhone đến Mac, rồi dùng cách ở trên. Xem <a href="/vi/export-screen-time-data-iphone/">xuất dữ liệu từ iPhone</a>.</p>
+<h2>Screen Time History giúp được gì?</h2>
+<p><a href="/">Screen Time History</a> là ứng dụng Mac đọc cùng dữ liệu Thời gian sử dụng bằng quyền truy cập đầy đủ vào ổ đĩa, nên bạn không cần Terminal hay SQL. Ứng dụng lưu từng ngày kể từ khi cài đặt, bao gồm iPhone khi bật Chia sẻ trên các thiết bị, và xuất thời gian theo từng ứng dụng, từng ngày cho toàn bộ lịch sử. Không thể xuất những ngày Apple đã xóa trước khi cài đặt.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Thời gian sử dụng của Apple chỉ lưu khoảng bốn tuần. Screen Time History là ứng dụng Mac lưu dữ liệu từng ngày kể từ khi cài đặt, bao gồm cả iPhone qua Chia sẻ trên các thiết bị, để bạn xem lại theo tuần, tháng, năm và xuất dữ liệu.</p>
+<p><a href="/"><b>Về ứng dụng</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Tải về cho Mac</a> <small>(macOS 14 trở lên)</small></p>
+</aside>
+<nav>
+<h2>Câu hỏi liên quan</h2>
+<ul>
+<li><a href="/vi/export-screen-time-data-mac/">Cách xuất dữ liệu Thời gian sử dụng trên Mac</a></li>
+<li><a href="/vi/knowledgec-db-screen-time/">knowledgeC.db và dữ liệu Thời gian sử dụng trên Mac</a></li>
+<li><a href="/vi/export-screen-time-data-iphone/">Cách xuất dữ liệu Thời gian sử dụng từ iPhone</a></li>
+<li><a href="/vi/keep-screen-time-history-forever/">Cách lưu lịch sử Thời gian sử dụng lâu dài</a></li>
+<li><a href="/vi/screen-time-by-app/">Cách xem thời gian dùng từng ứng dụng trên iPhone và Mac</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Ngôn ngữ khác: <a href="/screen-time-csv-export/" hreflang="en" lang="en">English</a> &middot; <a href="/de/screen-time-csv-export/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/screen-time-csv-export/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/screen-time-csv-export/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/id/screen-time-csv-export/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/screen-time-csv-export/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/screen-time-csv-export/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/screen-time-csv-export/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/screen-time-csv-export/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/screen-time-csv-export/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/screen-time-csv-export/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ru/screen-time-csv-export/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/screen-time-csv-export/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/screen-time-csv-export/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/zh-hans/screen-time-csv-export/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/screen-time-csv-export/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Quyền riêng tư</a> &middot; Không liên kết với Apple.</small>
+</body>
+</html>
