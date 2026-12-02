@@ -1,6 +1,6 @@
 ---
 title: How to see your average Screen Time on iPhone and Mac
-description: Your daily average Screen Time is at the top of the Week view in Settings > Screen Time > See All App & Website Activity, with a percent change vs last week.
+description: Your daily average Screen Time is at the top of the Week view in Settings > Screen Time > Daily Average (iOS 26 and earlier: See All App & Website Activity), with a percent change vs last week.
 question: How do I see my average Screen Time per day?
 updated: 2026-12-01
 related: weekly-screen-time-report, compare-screen-time-months, screen-time-trends, monthly-screen-time-report, screen-time-wrong
