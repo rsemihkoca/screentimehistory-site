@@ -36,15 +36,19 @@ header { display: flex; align-items: flex-start; gap: 10px; }
 header .title { flex: 1; }
 header .title img { float: left; margin-right: 10px; }
 header .coffee { text-align: center; font-size: small; }
-.cols { display: flex; flex-wrap: wrap; gap: 8px 40px; }
-.info { flex: 0 1 auto; }
-.side { flex: 1 1 240px; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: stretch; }
+.top .story { flex: 1 1 360px; justify-content: space-between; }
+.top .story img { flex: 0 1 300px; width: 300px; max-width: 55%; height: auto; }
+.top .right { flex: 0 1 390px; }
+.top h3.first { margin-top: 0; }
+.meta { display: flex; gap: 6px 20px; margin-top: 8px; }
+.meta > div { flex: 1 1 0; white-space: nowrap; }
+.meta h3 { margin-top: 0; }
 h3 { margin: 8px 0 2px; font-size: 1.05em; }
 .story { display: flex; align-items: center; gap: 12px; }
 .story ul { margin: 0; padding-left: 20px; }
-.story li { margin: 2px 0; }
+.story li { margin: 2px 0; white-space: nowrap; }
 .story img { border-radius: 6px; }
-.side ul { margin: 0; padding-left: 20px; }
 .more { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 24px; }
 .more .shots { flex: 0 1 300px; display: flex; flex-direction: column; gap: 8px; }
 .more .shots img { width: 100%; height: auto; border-radius: 8px; }
@@ -54,7 +58,7 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 #fb input[name=message] { flex: 1; }
 #fb input { box-sizing: border-box; margin: 2px 0; font: inherit; }
 #fb .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
-@media (min-width: 640px) { .side { border-left: 1px solid #ccc; padding-left: 20px; } }
+@media (min-width: 760px) { .top .right { border-left: 1px solid #ccc; padding-left: 20px; } }
 </style>
 </head>
 <body>
@@ -70,9 +74,7 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 
 <hr>
 
-<div class="cols">
-
-<div class="info">
+<div class="top">
 <div class="story">
 <ul>
 <li>Too much screen time?</li>
@@ -81,10 +83,11 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 <li>Gotta measure it first.</li>
 <li>So here we are.</li>
 </ul>
-<img src="/assets/thinking-monkey.jpg" width="104" height="103" alt="A thinking monkey">
+<img src="/assets/thinking-monkey.jpg" width="360" height="357" alt="A thinking monkey">
 </div>
 
-<h3>Sample week <small>&middot; daily average 3h 12m</small></h3>
+<div class="right">
+<h3 class="first">Sample week <small>&middot; daily average 3h 12m</small></h3>
 <table cellspacing="0" cellpadding="1">
 <tr><td nowrap><small>Mon&nbsp;</small></td><td><table cellspacing="0" cellpadding="0"><tr><td bgcolor="#2a78d6" width="75" height="10"></td><td bgcolor="#eb6834" width="37"></td><td bgcolor="#1baf7a" width="20"></td><td bgcolor="#b9b8b2" width="13"></td></tr></table></td><td nowrap><small>&nbsp;3h 17m</small></td></tr>
 <tr><td nowrap><small>Tue&nbsp;</small></td><td><table cellspacing="0" cellpadding="0"><tr><td bgcolor="#2a78d6" width="55" height="10"></td><td bgcolor="#eb6834" width="58"></td><td bgcolor="#1baf7a" width="32"></td><td bgcolor="#b9b8b2" width="12"></td></tr></table></td><td nowrap><small>&nbsp;3h 31m</small></td></tr>
@@ -95,25 +98,16 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 <tr><td nowrap><small>Sun&nbsp;</small></td><td><table cellspacing="0" cellpadding="0"><tr><td bgcolor="#2a78d6" width="69" height="10"></td><td bgcolor="#eb6834" width="49"></td><td bgcolor="#1baf7a" width="9"></td><td bgcolor="#b9b8b2" width="13"></td></tr></table></td><td nowrap><small>&nbsp;3h 9m</small></td></tr>
 </table>
 <small><font color="#2a78d6">&#9632;</font> Social <font color="#eb6834">&#9632;</font> Entertainment <font color="#1baf7a">&#9632;</font> Productivity <font color="#b9b8b2">&#9632;</font> Other</small>
+
+<div class="meta">
+<div><h3>Download</h3>Mac: <a href="/download/ScreenTimeHistory-1.0.25.dmg"><b>Download</b></a> <small>1.0.25 &middot; macOS 14+</small><br><small>iPhone: coming soon</small></div>
+<div><h3>Tested on</h3>&#9989; <small>macOS 26.4.1 &middot; Apple M5</small><br><small><a href="#feedback" data-kind="works">Works on yours? Tell us</a></small></div>
 </div>
-
-<div class="side">
-<h3>Download</h3>
-<ul>
-<li>Mac: <a href="/download/ScreenTimeHistory-1.0.25.dmg"><b>Download</b></a> <small>1.0.25 &middot; macOS 14 or later</small></li>
-<li>iPhone: coming soon on the App Store</li>
-</ul>
-
-<h3>Tested on</h3>
-<ul>
-<li>&#9989; macOS 26.4.1 &middot; Apple M5</li>
-<li><a href="#feedback" data-kind="works">Works on yours? Tell us</a></li>
-</ul>
 
 <h3 id="feedback">Feedback</h3>
 <form id="fb" method="post" action="/api/feedback">
 <input type="hidden" name="kind" value="other">
-<input name="message" maxlength="4000" required aria-label="Feedback" placeholder="Idea, problem or your macOS version. Add your email for a reply.">
+<input name="message" maxlength="4000" required aria-label="Feedback" placeholder="Idea or problem? Add your email for a reply">
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
 <button type="submit">Send</button>
 </form>
