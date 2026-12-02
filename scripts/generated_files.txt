@@ -3,6 +3,7 @@ activitywatch-alternative-mac/index.html
 app-limits-iphone/index.html
 app-usage-iphone/index.html
 apple-watch-screen-time/index.html
+ask-to-buy/index.html
 attention-span-and-phones/index.html
 average-phone-screen-time/index.html
 average-screen-time-adults/index.html
@@ -21,6 +22,7 @@ chrome-screen-time/index.html
 clear-screen-time-ipad/index.html
 communication-limits/index.html
 compare-screen-time-months/index.html
+content-privacy-restrictions-iphone/index.html
 daily-average-screen-time-explained/index.html
 delete-screen-time-history/index.html
 delete-screen-time-one-app/index.html
@@ -76,6 +78,7 @@ grayscale-iphone/index.html
 how-far-back-does-screen-time-go/index.html
 how-much-screen-time-is-too-much/index.html
 how-much-time-on-my-phone/index.html
+how-to-check-screen-time-iphone/index.html
 how-to-check-screen-time-on-mac/index.html
 how-to-reduce-screen-time/index.html
 how-to-stop-scrolling/index.html
@@ -148,6 +151,7 @@ screen-time-and-mental-health/index.html
 screen-time-and-myopia/index.html
 screen-time-and-productivity/index.html
 screen-time-and-sleep/index.html
+screen-time-apple-tv/index.html
 screen-time-backup/index.html
 screen-time-before-bed/index.html
 screen-time-by-app/index.html
@@ -167,12 +171,14 @@ screen-time-history-app-mac/index.html
 screen-time-history-disappeared/index.html
 screen-time-history-privacy-local/index.html
 screen-time-history-vs-apple-screen-time/index.html
+screen-time-ios-27-changes/index.html
 screen-time-ipad/index.html
 screen-time-journal/index.html
 screen-time-limits-vs-tracking/index.html
 screen-time-new-iphone/index.html
 screen-time-not-adding-up/index.html
 screen-time-not-available-7-days/index.html
+screen-time-not-blocking-apps/index.html
 screen-time-not-resetting-at-midnight/index.html
 screen-time-not-showing-apps/index.html
 screen-time-not-showing/index.html
@@ -189,6 +195,7 @@ screen-time-report-meaning/index.html
 screen-time-reset-after-ios-update/index.html
 screen-time-reset/index.html
 screen-time-rules/index.html
+screen-time-schedule-ios-27/index.html
 screen-time-shortcuts-automation/index.html
 screen-time-spreadsheet/index.html
 screen-time-stats-explained/index.html
@@ -214,6 +221,7 @@ see-screen-time-last-month/index.html
 see-screen-time-last-year/index.html
 see-screen-time-specific-day/index.html
 see-screen-time-yesterday/index.html
+set-up-screen-time-iphone/index.html
 share-across-devices-not-working/index.html
 sitemap-en.xml
 sitemap-es.xml
@@ -260,9 +268,11 @@ tr/total-screen-time-all-time/index.html
 tr/weekly-screen-time-report/index.html
 tr/yearly-screen-time/index.html
 track-mac-app-usage/index.html
+turn-off-screen-time/index.html
 turn-off-weekly-screen-time-report/index.html
 weekend-vs-weekday-screen-time/index.html
 weekly-screen-time-report/index.html
+what-is-screen-time/index.html
 where-is-screen-time-on-mac/index.html
 yearly-screen-time/index.html
 youtube-screen-time/index.html

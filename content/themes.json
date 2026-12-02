@@ -79,7 +79,10 @@
         "app-limits-iphone",
         "app-usage-iphone",
         "apple-watch-screen-time",
-        "how-much-time-on-my-phone"
+        "how-much-time-on-my-phone",
+        "what-is-screen-time",
+        "how-to-check-screen-time-iphone",
+        "screen-time-ios-27-changes"
       ]
     },
     {
@@ -117,7 +120,9 @@
         "screen-time-reset-after-ios-update",
         "screen-time-time-zone-travel",
         "forgot-screen-time-passcode",
-        "battery-usage-vs-screen-time"
+        "battery-usage-vs-screen-time",
+        "turn-off-screen-time",
+        "screen-time-not-blocking-apps"
       ]
     },
     {
@@ -203,7 +208,12 @@
         "attention-span-and-phones",
         "screen-time-and-adhd",
         "screen-time-and-productivity",
-        "digital-minimalism"
+        "digital-minimalism",
+        "set-up-screen-time-iphone",
+        "screen-time-schedule-ios-27",
+        "content-privacy-restrictions-iphone",
+        "ask-to-buy",
+        "screen-time-apple-tv"
       ]
     }
   ]
