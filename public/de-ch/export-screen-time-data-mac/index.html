@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bildschirmzeit am Mac exportieren: drei Möglichkeiten · Screen Time History</title>
+<meta name="description" content="Der Mac bietet keinen Bildschirmzeit-Export. Du kannst Werte von Hand sichern, die Datenbank mit sqlite3 auslesen oder eine passende App verwenden.">
+<link rel="canonical" href="https://screentimehistory.com/de-ch/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ar" href="https://screentimehistory.com/ar/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="cs" href="https://screentimehistory.com/cs/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="de-CH" href="https://screentimehistory.com/de-ch/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="fil" href="https://screentimehistory.com/fil/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="hi" href="https://screentimehistory.com/hi/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ms" href="https://screentimehistory.com/ms/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ro" href="https://screentimehistory.com/ro/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="th" href="https://screentimehistory.com/th/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="uk" href="https://screentimehistory.com/uk/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Bildschirmzeit am Mac exportieren: drei Möglichkeiten · Screen Time History">
+<meta property="og:description" content="Der Mac bietet keinen Bildschirmzeit-Export. Du kannst Werte von Hand sichern, die Datenbank mit sqlite3 auslesen oder eine passende App verwenden.">
+<meta property="og:url" content="https://screentimehistory.com/de-ch/export-screen-time-data-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="de_CH">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Bildschirmzeit am Mac exportieren: drei Möglichkeiten",
+ "description": "Der Mac bietet keinen Bildschirmzeit-Export. Du kannst Werte von Hand sichern, die Datenbank mit sqlite3 auslesen oder eine passende App verwenden.",
+ "inLanguage": "de-CH",
+ "url": "https://screentimehistory.com/de-ch/export-screen-time-data-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/de-ch/export-screen-time-data-mac/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Wie kann ich meine Bildschirmzeit am Mac exportieren?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "de-CH",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Ist es sicher, dem Terminal Festplattenvollzugriff zu geben?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Damit kann alles, was du im Terminal ausführst, geschützte Dateien lesen. Erteil ihn also nur, solange du ihn brauchst, und schalte ihn danach unter Datenschutz & Sicherheit > Festplattenvollzugriff wieder aus. Eine Kopie der Datenbank abzufragen, verändert deine Bildschirmzeit-Daten nicht."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Warum kann ich ältere Daten nicht exportieren?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Weil es sie nicht mehr gibt. Apple entfernt Bildschirmzeit-Daten nach etwa vier Wochen, aus dem Bericht und aus den zugrunde liegenden Einträgen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kann ich die Bildschirmzeit nur für eine App exportieren?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja, beim Datenbank-Weg filterst du die Abfrage nach der Bundle-ID der App. In den Systemeinstellungen wählst du die App im Einblendmenü Anzeigen aus und übernimmst ihre Werte."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "FAQ",
+   "item": "https://screentimehistory.com/de-ch/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Bildschirmzeit am Mac exportieren: drei Möglichkeiten",
+   "item": "https://screentimehistory.com/de-ch/export-screen-time-data-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/de-ch/faq/">FAQ</a> &rsaquo; Bildschirmzeit am Mac exportieren: drei Möglichkeiten</nav>
+<hr>
+<main>
+<article>
+<h1>Bildschirmzeit am Mac exportieren: drei Möglichkeiten</h1>
+<p><small>Aktualisiert <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Die Bildschirmzeit in den Systemeinstellungen hat keine Exportfunktion.</b> Auch Teilen oder Sichern ist dort nicht vorgesehen. Du kannst die Werte aus dem Bericht von Hand übernehmen, die Systemdatenbank im Terminal auslesen oder eine App dafür verwenden. Alle drei Möglichkeiten erfassen nur die Daten, die Apple noch aufbewahrt: ungefähr die letzten vier Wochen.</p>
+<h2>Möglichkeit 1: Werte aus dem Bericht übernehmen</h2>
+<ol>
+<li>Wähle <b>Apple-Menü &gt; Systemeinstellungen</b> und klicke in der Seitenleiste auf <b>Bildschirmzeit</b>.</li>
+<li>Klicke auf <b>App- &amp; Websiteaktivität</b>.</li>
+<li>Wähle im Einblendmenü <b>Gerät</b> ein Gerät oder <b>Alle Geräte</b>.</li>
+<li>Wechsle mit dem Einblendmenü <b>Datum</b> zwischen Tag und Woche und geh mit den Pfeiltasten zurück.</li>
+<li>Lass dir mit dem Einblendmenü <b>Anzeigen</b> unter dem Diagramm Apps oder Kategorien auflisten.</li>
+<li>Mach ein Bildschirmfoto (<b>Umschalt-Befehl-4</b>, dann über das Fenster ziehen) oder tippe die Zahlen in eine Tabelle.</li>
+</ol>
+<p>Die Bereiche <b>Mitteilungen</b> und <b>Aktivierungen</b> in der Bildschirmzeit kannst du genauso übernehmen. Apples Seite <a href="https://support.apple.com/guide/mac-help/view-app-website-activity-settings-screen-mchle37ec855/mac" rel="nofollow noopener">App- und Website-Aktivität in der Bildschirmzeit auf dem Mac anzeigen</a> erklärt jedes Bedienelement.</p>
+<p>Für ein paar Wochensummen reicht das. Für Werte pro App über viele Tage wird es mühsam.</p>
+<h2>Möglichkeit 2: Datenbank im Terminal auslesen (für Fortgeschrittene)</h2>
+<p>macOS protokolliert die App-Nutzung in Systemdatenbanken, am bekanntesten <code>knowledgeC.db</code> unter <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>. Das ist eine SQLite-Datei, und macOS bringt das Kommandozeilenwerkzeug <code>sqlite3</code> mit, du kannst sie also abfragen und das Ergebnis speichern.</p>
+<p>Der Ablauf im Überblick:</p>
+<ul>
+<li>Gib dem Terminal Festplattenvollzugriff unter <b>Systemeinstellungen &gt; Datenschutz &amp; Sicherheit &gt; Festplattenvollzugriff</b>. Ohne ihn verweigert macOS dem Terminal das Lesen der Datei.</li>
+<li>Kopiere die Datenbank (und die Dateien daneben, deren Namen auf <code>-wal</code> und <code>-shm</code> enden) in einen eigenen Ordner. Arbeite nur mit der Kopie.</li>
+<li>Führe eine Abfrage aus, die die Nutzung pro App und Tag summiert, und rechne die Zeitstempel um. Sie zählen Sekunden ab dem 1. Januar 2001.</li>
+</ul>
+<p>Die vollständigen Befehle mit Beispielabfrage findest du unter <a href="/de-ch/screen-time-csv-export/">Bildschirmzeit als CSV exportieren</a>. Was die Tabellen bedeuten, steht unter <a href="/de-ch/knowledgec-db-screen-time/">knowledgeC.db und Bildschirmzeit</a>.</p>
+<p>Beachte vor dem Start die Grenzen dieser Methode. Apple dokumentiert diese Datenbanken nicht. Seit macOS 13 landen ausserdem viele Nutzungsdaten in einem neueren Speicher namens Biome (unter <code>~/Library/Biome</code>), daher enthält <code>knowledgeC.db</code> vielleicht nicht alles, was der Bildschirmzeit-Bericht zeigt, und deine Summen stimmen womöglich nicht genau mit denen von Apple überein. Das Format kann sich mit jedem macOS-Update ändern, und die Einträge decken dasselbe kurze Zeitfenster ab wie der Bericht.</p>
+<h2>Möglichkeit 3: eine App zum Auslesen verwenden</h2>
+<p>Eine App mit Festplattenvollzugriff kann das Auslesen für dich übernehmen, jeden Tag speichern und später exportieren. Festplattenvollzugriff ist nötig, weil macOS nur so überhaupt einer App erlaubt, Bildschirmzeit-Daten zu lesen.</p>
+<h2>Auch die iPhone-Nutzung exportieren</h2>
+<p>Der Mac hat die Nutzung deines iPhone nur, wenn <b>Geräteübergreifend teilen</b> auf dem iPhone (<b>Einstellungen &gt; Bildschirmzeit</b>) und auf dem Mac (<b>Systemeinstellungen &gt; Bildschirmzeit</b>) aktiviert ist, mit demselben Apple Account. Dann erscheint das iPhone im Einblendmenü <b>Gerät</b>, und seine Nutzung ist auf dem Mac verfügbar. Siehe <a href="/de-ch/export-screen-time-data-iphone/">Export vom iPhone</a>.</p>
+<h2>Häufige Fragen</h2>
+<h3>Ist es sicher, dem Terminal Festplattenvollzugriff zu geben?</h3>
+<p>Damit kann alles, was du im Terminal ausführst, geschützte Dateien lesen. Erteil ihn also nur, solange du ihn brauchst, und schalte ihn danach unter <b>Datenschutz &amp; Sicherheit &gt; Festplattenvollzugriff</b> wieder aus. Eine Kopie der Datenbank abzufragen, verändert deine Bildschirmzeit-Daten nicht.</p>
+<h3>Warum kann ich ältere Daten nicht exportieren?</h3>
+<p>Weil es sie nicht mehr gibt. Apple entfernt Bildschirmzeit-Daten nach etwa vier Wochen, aus dem Bericht und aus den zugrunde liegenden Einträgen.</p>
+<h3>Kann ich die Bildschirmzeit nur für eine App exportieren?</h3>
+<p>Ja, beim Datenbank-Weg filterst du die Abfrage nach der Bundle-ID der App. In den Systemeinstellungen wählst du die App im Einblendmenü <b>Anzeigen</b> aus und übernimmst ihre Werte.</p>
+<h2>Was Screen Time History dabei übernimmt</h2>
+<p><a href="/">Screen Time History</a> ist eine Mac-App für macOS 14 oder neuer, die Bildschirmzeit-Daten mit Festplattenvollzugriff liest, jeden Tag ab der Installation aufbewahrt (das iPhone inklusive, wenn «Geräteübergreifend teilen» aktiviert ist) und die tägliche Zeit pro App für den gesamten Verlauf exportiert. Tage, die Apple vor der Installation gelöscht hat, kann sie nicht exportieren.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Apples Bildschirmzeit bewahrt nur etwa vier Wochen auf. Die Mac-App Screen Time History sichert jeden Tag ab der Installation – über «Geräteübergreifend teilen» auch die Nutzung deines iPhone. So kannst du Wochen, Monate und Jahre anschauen und die Daten exportieren.</p>
+<p><a href="/"><b>Mehr zur App</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Für den Mac laden</a> <small>(macOS 14 oder neuer)</small></p>
+</aside>
+<nav>
+<h2>Verwandte Fragen</h2>
+<ul>
+<li><a href="/de-ch/screen-time-csv-export/">Bildschirmzeit als CSV-Datei sichern: Anleitung für den Mac</a></li>
+<li><a href="/de-ch/knowledgec-db-screen-time/">knowledgeC.db am Mac: Bildschirmzeit-Daten sicher auslesen</a></li>
+<li><a href="/de-ch/export-screen-time-data-iphone/">Bildschirmzeit vom iPhone exportieren – welche Wege gibt es?</a></li>
+<li><a href="/de-ch/mac-screen-time-history/">Frühere Bildschirmzeit auf dem Mac anschauen</a></li>
+<li><a href="/de-ch/keep-screen-time-history-forever/">Bildschirmzeit-Verlauf langfristig sichern statt verlieren</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Weitere Sprachen: <a href="/export-screen-time-data-mac/" hreflang="en" lang="en">English</a> &middot; <a href="/ar/export-screen-time-data-mac/" hreflang="ar" lang="ar">العربية</a> &middot; <a href="/cs/export-screen-time-data-mac/" hreflang="cs" lang="cs">Čeština</a> &middot; <a href="/de/export-screen-time-data-mac/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/export-screen-time-data-mac/" hreflang="es" lang="es">Español</a> &middot; <a href="/fil/export-screen-time-data-mac/" hreflang="fil" lang="fil">Filipino</a> &middot; <a href="/fr/export-screen-time-data-mac/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/hi/export-screen-time-data-mac/" hreflang="hi" lang="hi">हिन्दी</a> &middot; <a href="/id/export-screen-time-data-mac/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/export-screen-time-data-mac/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/export-screen-time-data-mac/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/export-screen-time-data-mac/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/ms/export-screen-time-data-mac/" hreflang="ms" lang="ms">Bahasa Melayu</a> &middot; <a href="/nl/export-screen-time-data-mac/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/export-screen-time-data-mac/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/export-screen-time-data-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ro/export-screen-time-data-mac/" hreflang="ro" lang="ro">Română</a> &middot; <a href="/ru/export-screen-time-data-mac/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/export-screen-time-data-mac/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/th/export-screen-time-data-mac/" hreflang="th" lang="th">ไทย</a> &middot; <a href="/tr/export-screen-time-data-mac/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/uk/export-screen-time-data-mac/" hreflang="uk" lang="uk">Українська</a> &middot; <a href="/vi/export-screen-time-data-mac/" hreflang="vi" lang="vi">Tiếng Việt</a> &middot; <a href="/zh-hans/export-screen-time-data-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/export-screen-time-data-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Datenschutz</a> &middot; Nicht mit Apple verbunden.</small>
+</body>
+</html>

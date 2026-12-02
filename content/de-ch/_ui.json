@@ -1,0 +1,28 @@
+{
+  "_comment": "Oberflächentexte für diese Sprache. Die Schlüssel bleiben auf Englisch; fehlende Einträge werden auf Englisch angezeigt.",
+  "home": "Screen Time History",
+  "faq": "FAQ",
+  "faq_title": "Fragen und Antworten zur Bildschirmzeit",
+  "faq_description": "Antworten zur Bildschirmzeit auf iPhone und Mac: wie lange der Verlauf bleibt, was du von früheren Monaten noch siehst, wie du Daten exportierst und Probleme behebst.",
+  "faq_intro": "Hier findest du Antworten auf einzelne Fragen zu Apples Bildschirmzeit auf iPhone und Mac. Die Anleitung steht jeweils am Anfang.",
+  "updated": "Aktualisiert",
+  "related": "Verwandte Fragen",
+  "languages": "Weitere Sprachen",
+  "box_title": "Screen Time History",
+  "box_text": "Apples Bildschirmzeit bewahrt nur etwa vier Wochen auf. Die Mac-App Screen Time History sichert jeden Tag ab der Installation – über «Geräteübergreifend teilen» auch die Nutzung deines iPhone. So kannst du Wochen, Monate und Jahre anschauen und die Daten exportieren.",
+  "box_more": "Mehr zur App",
+  "box_download": "Für den Mac laden",
+  "box_requires": "macOS 14 oder neuer",
+  "not_affiliated": "Nicht mit Apple verbunden.",
+  "privacy": "Datenschutz",
+  "themes": {
+    "history": "Wie weit der Bildschirmzeit-Verlauf zurückreicht",
+    "reports": "Bildschirmzeit pro Woche, Monat und Jahr",
+    "export": "Bildschirmzeit-Daten exportieren",
+    "problems": "Wenn die Bildschirmzeit verschwindet, zurückgesetzt wird oder falsche Werte zeigt",
+    "mac": "Bildschirmzeit auf dem Mac",
+    "other": "Weitere Fragen",
+    "apps": "Bildschirmzeit einzelner Apps",
+    "wellbeing": "Digitales Wohlbefinden"
+  }
+}
