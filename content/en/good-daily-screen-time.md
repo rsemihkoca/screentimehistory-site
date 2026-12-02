@@ -26,7 +26,7 @@ The evidence is mostly associations from surveys, so it shows what tends to go t
 
 - **Teens and mental health.** CDC data on US teens (2021–2023) found those reporting 4+ hours of daily screen time were more likely to report anxiety symptoms (27.1% vs 12.3%) and depression symptoms (25.9% vs 9.5%) than those with less ([NCHS Data Brief 513](https://www.cdc.gov/nchs/products/databriefs/db513.htm)).
 - **Teens and social media.** The US Surgeon General's [2023 advisory](https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html) cites a study finding adolescents using social media more than 3 hours a day had double the risk of depression and anxiety symptoms.
-- **Adults cutting back.** A small University of Pennsylvania experiment ([Hunt et al., 2018](https://penntoday.upenn.edu/news/social-media-use-increases-depression-and-loneliness)) found students who limited social media to about 30 minutes a day for three weeks reported less loneliness and depression than a control group. The authors stressed it didn't establish an ideal amount.
+- **Adults cutting back.** A small University of Pennsylvania experiment ([Hunt et al., 2018](https://penntoday.upenn.edu/news/social-media-use-increases-depression-and-loneliness)) found students who limited Facebook, Instagram and Snapchat to 10 minutes each per day (about 30 minutes in total) for three weeks reported less loneliness and depression than a control group. The authors stressed it didn't establish an ideal amount.
 
 What the time *replaces* matters more than the hour count. Screens that push bedtime later, replace exercise, or crowd out time with people are the common thread.
 
