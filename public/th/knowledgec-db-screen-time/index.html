@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>knowledgeC.db คืออะไร และเกี่ยวกับเวลาหน้าจอบน Mac อย่างไร · Screen Time History</title>
+<meta name="description" content="knowledgeC.db เป็นฐานข้อมูล SQLite ของ macOS ที่บันทึกการใช้แอปเบื้องหลังเวลาหน้าจอ ดูตำแหน่ง วิธีอ่านจากสำเนาอย่างปลอดภัย และข้อจำกัดที่เก็บเพียงไม่กี่สัปดาห์">
+<link rel="canonical" href="https://screentimehistory.com/th/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ar" href="https://screentimehistory.com/ar/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="cs" href="https://screentimehistory.com/cs/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="hi" href="https://screentimehistory.com/hi/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="th" href="https://screentimehistory.com/th/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="uk" href="https://screentimehistory.com/uk/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="knowledgeC.db คืออะไร และเกี่ยวกับเวลาหน้าจอบน Mac อย่างไร · Screen Time History">
+<meta property="og:description" content="knowledgeC.db เป็นฐานข้อมูล SQLite ของ macOS ที่บันทึกการใช้แอปเบื้องหลังเวลาหน้าจอ ดูตำแหน่ง วิธีอ่านจากสำเนาอย่างปลอดภัย และข้อจำกัดที่เก็บเพียงไม่กี่สัปดาห์">
+<meta property="og:url" content="https://screentimehistory.com/th/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="th">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "knowledgeC.db คืออะไร และเกี่ยวกับเวลาหน้าจอบน Mac อย่างไร",
+ "description": "knowledgeC.db เป็นฐานข้อมูล SQLite ของ macOS ที่บันทึกการใช้แอปเบื้องหลังเวลาหน้าจอ ดูตำแหน่ง วิธีอ่านจากสำเนาอย่างปลอดภัย และข้อจำกัดที่เก็บเพียงไม่กี่สัปดาห์",
+ "inLanguage": "th",
+ "url": "https://screentimehistory.com/th/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/th/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "knowledgeC.db คืออะไร และอ่านข้อมูลเวลาหน้าจอจากไฟล์นี้ได้อย่างไร",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "th",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "เปิด knowledgeC.db โดยไม่ให้การเข้าถึงดิสก์แบบเต็มได้ไหม?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ไม่ได้ macOS ปกป้องโฟลเดอร์ Knowledge เทอร์มินัลหรือแอปอื่นจึงขึ้น “Operation not permitted” จนกว่าจะได้รับการเข้าถึงดิสก์แบบเต็ม นี่เป็นทางเดียวที่ macOS อนุญาตให้อ่านข้อมูลเวลาหน้าจอ"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "knowledgeC.db มีข้อมูลเก่ากว่าที่แสดงในการตั้งค่าระบบไหม?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ในทางปฏิบัติไม่มี ข้อมูลถูกล้างในช่วงเวลาใกล้เคียงกัน จึงมักเห็นเพียงไม่กี่สัปดาห์ ไม่ใช่หลายเดือน"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "iPhone มี knowledgeC.db ไหม?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOS มีฐานข้อมูลคล้ายกัน แต่เข้าถึงไม่ได้บน iPhone ทั่วไป แอปและผู้ใช้เปิดไม่ได้ การอ่านข้อมูลนี้บน Mac จึงเป็นทางที่ทำได้จริง"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ลบหรือแก้ไขไฟล์ได้ไหม?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ไม่ควรทำ การแก้ฐานข้อมูลระบบอาจทำให้เวลาหน้าจอหรือฟีเจอร์อื่นเสีย และไม่ได้ประโยชน์อะไร ให้ทำงานกับสำเนาเท่านั้น"
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "คำถามที่พบบ่อย",
+   "item": "https://screentimehistory.com/th/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "knowledgeC.db คืออะไร และเกี่ยวกับเวลาหน้าจอบน Mac อย่างไร",
+   "item": "https://screentimehistory.com/th/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/th/faq/">คำถามที่พบบ่อย</a> &rsaquo; knowledgeC.db คืออะไร และเกี่ยวกับเวลาหน้าจอบน Mac อย่างไร</nav>
+<hr>
+<main>
+<article>
+<h1>knowledgeC.db คืออะไร และเกี่ยวกับเวลาหน้าจอบน Mac อย่างไร</h1>
+<p><small>อัปเดต <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.db เป็นฐานข้อมูล SQLite ที่ macOS ใช้บันทึกกิจกรรม เช่น ใช้แอปอะไรอยู่และเมื่อไร</b> สำเนาประจำผู้ใช้อยู่ที่ <code>~/Library/Application Support/Knowledge/knowledgeC.db</code> และเป็นหนึ่งในแหล่งข้อมูลเบื้องหลังเวลาหน้าจอ คุณอ่านได้ด้วยเครื่องมือ <code>sqlite3</code> ที่มีในเครื่อง เมื่อให้เทอร์มินัลเข้าถึงดิสก์แบบเต็มแล้ว โดยควรอ่านจากสำเนา ฐานข้อมูลนี้ไม่มีเอกสารอธิบายอย่างเป็นทางการ เก็บข้อมูลประมาณสี่สัปดาห์เหมือนรายงานเวลาหน้าจอ และใน macOS รุ่นใหม่ ข้อมูลการใช้งานจำนวนมากย้ายไปยังแหล่งเก็บใหม่ชื่อ Biome แล้ว</p>
+<h2>ไฟล์อยู่ที่ไหน และมีอะไรข้างใน</h2>
+<p>ไฟล์อยู่ใน Library ของผู้ใช้ ข้างไฟล์ประกอบที่ลงท้ายด้วย <code>-wal</code> และ <code>-shm</code> ซึ่งเก็บการเขียนข้อมูลล่าสุด ตารางหลักคือ <code>ZOBJECT</code> แต่ละแถวเป็นเหตุการณ์หนึ่ง มีเวลาเริ่ม เวลาสิ้นสุด และชื่อ “stream” ที่บอกชนิดเหตุการณ์ ส่วนที่เกี่ยวข้องกับเวลาหน้าจอคือ:</p>
+<ul>
+<li><code>/app/usage</code>: แอปที่อยู่เบื้องหน้า โดย <code>ZVALUESTRING</code> เก็บ bundle identifier เช่น <code>com.apple.Safari</code></li>
+<li><code>/app/webUsage</code>: เวลาใช้เว็บไซต์ที่บันทึกสำหรับเบราว์เซอร์</li>
+</ul>
+<p><code>ZSTARTDATE</code> และ <code>ZENDDATE</code> ใช้เวลาแบบ Mac absolute time คือวินาทีนับตั้งแต่วันที่ 1 มกราคม 2001 บวก 978307200 เพื่อแปลงเป็นเวลา Unix คอลัมน์ <code>ZSOURCE</code> อ้างไปยังตาราง <code>ZSOURCE</code> ซึ่งมีรหัสอุปกรณ์ จึงแยกแถวที่ซิงค์มาจากอุปกรณ์อื่นได้</p>
+<p>ยังมีสำเนาระดับระบบอยู่ใต้ <code>/private/var/db/CoreDuet/Knowledge/</code> ซึ่งได้รับการปกป้องเข้มงวดกว่า หากดูการใช้งานของตัวเอง ให้ใช้ไฟล์ใน Library ของคุณ</p>
+<h2>วิธีอ่านอย่างปลอดภัย</h2>
+<ol>
+<li>เปิด <b>เมนู Apple &gt; การตั้งค่าระบบ &gt; ความเป็นส่วนตัวและความปลอดภัย &gt; การเข้าถึงดิสก์แบบเต็ม</b> แล้วเปิดให้ <b>เทอร์มินัล</b> จากนั้นปิดและเปิดเทอร์มินัลใหม่</li>
+<li>คัดลอกฐานข้อมูลและไฟล์ประกอบไปยังโฟลเดอร์ของคุณ: <code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>เปิดสำเนา: <code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>แสดง stream ที่ Mac บันทึกไว้: <code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>ตรวจช่วงวันที่: <code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>พิมพ์ <code>.quit</code> เมื่อเสร็จ และปิดการเข้าถึงดิสก์แบบเต็มของเทอร์มินัลหากไม่จำเป็นต้องใช้แล้ว</li>
+</ol>
+<p>เหตุผลที่ควรคัดลอกก่อน: ระบบกำลังใช้ไฟล์จริงอยู่ การอ่านสำเนาไม่รบกวนไฟล์นั้น และไม่เสี่ยงแก้ไขโดยไม่ตั้งใจ คัดลอกไฟล์ <code>-wal</code> ด้วย ไม่เช่นนั้นอาจขาดบันทึกล่าสุด</p>
+<p>หากต้องการคำสั่งสำเร็จรูปที่แยกข้อมูลรายแอปต่อวันและเขียนเป็นไฟล์สำหรับตาราง ดู <a href="/th/screen-time-csv-export/">ส่งออกเวลาหน้าจอเป็น CSV</a></p>
+<h2>ข้อจำกัดที่ควรรู้</h2>
+<ul>
+<li><b>ช่วงข้อมูลสั้นเท่ากัน</b> บันทึกจะถูกล้างตามช่วงใกล้เคียงกับเวลาหน้าจอ คือประมาณสี่สัปดาห์ ฐานข้อมูลไม่ใช่คลังระยะยาวที่ซ่อนอยู่ และกู้วันที่ถูกลบจากที่นี่ไม่ได้</li>
+<li><b>Biome</b> ตั้งแต่ macOS 13 และ iOS 16 Apple บันทึกข้อมูลการใช้งานจำนวนมากใน Biome ใต้ <code>~/Library/Biome</code> ในรูปแบบที่ไม่มีเอกสารอธิบาย ทั้งนี้ขึ้นกับเวอร์ชัน <code>knowledgeC.db</code> อาจมีข้อมูลน้อยกว่ารายงานเวลาหน้าจอ หรือบาง stream อาจว่าง</li>
+<li><b>ไม่มีเอกสารและเปลี่ยนได้</b> Apple อาจเปลี่ยนชื่อตารางและ stream ในการอัปเดตใดก็ได้ คำสั่งที่ใช้ได้วันนี้อาจไม่คืนข้อมูลหลังอัปเดต</li>
+<li><b>ผลรวมอาจไม่ตรงเสมอไป</b> เวลาหน้าจอใช้กฎของตัวเองกับช่วงใช้งานที่ทับซ้อนหรือสั้นมาก ผลรวมของคุณจึงอาจต่างจากรายงาน Apple</li>
+<li><b>ข้อมูล iPhone</b> ข้อมูล iPhone มาถึง Mac เมื่อเปิดแชร์ทุกอุปกรณ์เท่านั้น และตำแหน่งที่เก็บขึ้นกับเวอร์ชัน macOS</li>
+</ul>
+<h2>คำถามที่พบบ่อย</h2>
+<h3>เปิด knowledgeC.db โดยไม่ให้การเข้าถึงดิสก์แบบเต็มได้ไหม?</h3>
+<p>ไม่ได้ macOS ปกป้องโฟลเดอร์ Knowledge เทอร์มินัลหรือแอปอื่นจึงขึ้น “Operation not permitted” จนกว่าจะได้รับการเข้าถึงดิสก์แบบเต็ม นี่เป็นทางเดียวที่ macOS อนุญาตให้อ่านข้อมูลเวลาหน้าจอ</p>
+<h3>knowledgeC.db มีข้อมูลเก่ากว่าที่แสดงในการตั้งค่าระบบไหม?</h3>
+<p>ในทางปฏิบัติไม่มี ข้อมูลถูกล้างในช่วงเวลาใกล้เคียงกัน จึงมักเห็นเพียงไม่กี่สัปดาห์ ไม่ใช่หลายเดือน</p>
+<h3>iPhone มี knowledgeC.db ไหม?</h3>
+<p>iOS มีฐานข้อมูลคล้ายกัน แต่เข้าถึงไม่ได้บน iPhone ทั่วไป แอปและผู้ใช้เปิดไม่ได้ การอ่านข้อมูลนี้บน Mac จึงเป็นทางที่ทำได้จริง</p>
+<h3>ลบหรือแก้ไขไฟล์ได้ไหม?</h3>
+<p>ไม่ควรทำ การแก้ฐานข้อมูลระบบอาจทำให้เวลาหน้าจอหรือฟีเจอร์อื่นเสีย และไม่ได้ประโยชน์อะไร ให้ทำงานกับสำเนาเท่านั้น</p>
+<h2>Screen Time History ช่วยตรงไหน</h2>
+<p><a href="/">Screen Time History</a> เป็นแอป Mac ที่อ่านข้อมูลเวลาหน้าจอด้วยสิทธิ์การเข้าถึงดิสก์แบบเต็ม คุณจึงไม่ต้องเขียนคำสั่งสืบค้นหรือตามการเปลี่ยนรูปแบบข้อมูลเอง แอปเก็บทุกวันตั้งแต่ติดตั้ง รวม iPhone เมื่อเปิดแชร์ทุกอุปกรณ์ แต่กู้วันที่ระบบลบไปแล้วไม่ได้</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">เวลาหน้าจอของ Apple เก็บข้อมูลไว้ประมาณสี่สัปดาห์ Screen Time History เป็นแอป Mac ที่เก็บข้อมูลทุกวันตั้งแต่วันที่ติดตั้ง รวมถึง iPhone ผ่านแชร์ทุกอุปกรณ์ จึงดูย้อนหลังเป็นสัปดาห์ เดือน และปี รวมทั้งส่งออกข้อมูลได้</p>
+<p><a href="/"><b>เกี่ยวกับแอป</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">ดาวน์โหลดสำหรับ Mac</a> <small>(macOS 14 หรือใหม่กว่า)</small></p>
+</aside>
+<nav>
+<h2>คำถามที่เกี่ยวข้อง</h2>
+<ul>
+<li><a href="/th/screen-time-csv-export/">ส่งออกเวลาหน้าจอเป็น CSV ได้ไหม</a></li>
+<li><a href="/th/export-screen-time-data-mac/">วิธีส่งออกข้อมูลเวลาหน้าจอบน Mac</a></li>
+<li><a href="/th/mac-screen-time-history/">วิธีดูประวัติเวลาหน้าจอย้อนหลังบน Mac</a></li>
+<li><a href="/th/how-far-back-does-screen-time-go/">เวลาหน้าจอบน iPhone และ Mac ดูย้อนหลังได้กี่วัน</a></li>
+<li><a href="/th/keep-screen-time-history-forever/">วิธีเก็บประวัติเวลาหน้าจอไว้ตลอด ไม่ให้ข้อมูลเก่าหาย</a></li>
+</ul>
+</nav>
+</main>
+<p><small>ภาษาอื่น: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/ar/knowledgec-db-screen-time/" hreflang="ar" lang="ar">العربية</a> &middot; <a href="/cs/knowledgec-db-screen-time/" hreflang="cs" lang="cs">Čeština</a> &middot; <a href="/de/knowledgec-db-screen-time/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/knowledgec-db-screen-time/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/knowledgec-db-screen-time/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/hi/knowledgec-db-screen-time/" hreflang="hi" lang="hi">हिन्दी</a> &middot; <a href="/id/knowledgec-db-screen-time/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/knowledgec-db-screen-time/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/knowledgec-db-screen-time/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/knowledgec-db-screen-time/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/knowledgec-db-screen-time/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/knowledgec-db-screen-time/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ru/knowledgec-db-screen-time/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/knowledgec-db-screen-time/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/knowledgec-db-screen-time/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/uk/knowledgec-db-screen-time/" hreflang="uk" lang="uk">Українська</a> &middot; <a href="/vi/knowledgec-db-screen-time/" hreflang="vi" lang="vi">Tiếng Việt</a> &middot; <a href="/zh-hans/knowledgec-db-screen-time/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/knowledgec-db-screen-time/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">ความเป็นส่วนตัว</a> &middot; ไม่มีส่วนเกี่ยวข้องกับ Apple</small>
+</body>
+</html>
