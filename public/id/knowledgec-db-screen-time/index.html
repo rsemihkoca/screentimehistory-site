@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mengenal knowledgeC.db dan Durasi Layar di Mac · Screen Time History</title>
+<meta name="description" content="knowledgeC.db adalah database SQLite macOS yang mencatat penggunaan app. Pelajari lokasi, cara aman membacanya, dan batas riwayat beberapa minggu.">
+<link rel="canonical" href="https://screentimehistory.com/id/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Mengenal knowledgeC.db dan Durasi Layar di Mac · Screen Time History">
+<meta property="og:description" content="knowledgeC.db adalah database SQLite macOS yang mencatat penggunaan app. Pelajari lokasi, cara aman membacanya, dan batas riwayat beberapa minggu.">
+<meta property="og:url" content="https://screentimehistory.com/id/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="id">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Mengenal knowledgeC.db dan Durasi Layar di Mac",
+ "description": "knowledgeC.db adalah database SQLite macOS yang mencatat penggunaan app. Pelajari lokasi, cara aman membacanya, dan batas riwayat beberapa minggu.",
+ "inLanguage": "id",
+ "url": "https://screentimehistory.com/id/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/id/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Apa itu knowledgeC.db dan bagaimana cara membaca data Durasi Layar darinya?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "id",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Bisakah knowledgeC.db dibuka tanpa Akses Disk Penuh?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. macOS melindungi folder Knowledge, sehingga Terminal atau app lain menerima pesan “Operation not permitted” sampai mendapat Akses Disk Penuh. Itulah satu-satunya cara yang diizinkan macOS untuk membaca data Durasi Layar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah knowledgeC.db menyimpan data lebih lama daripada Pengaturan Sistem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dalam praktiknya, tidak. Pembersihannya mengikuti jadwal yang kurang lebih sama, sehingga biasanya Anda hanya melihat beberapa minggu, bukan berbulan-bulan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah knowledgeC.db ada di iPhone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOS memiliki database serupa, tetapi tidak bisa diakses pada iPhone biasa. App maupun pengguna tidak bisa membukanya, jadi Mac adalah tempat yang praktis untuk membaca data ini."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bolehkah saya menghapus atau mengeditnya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jangan. Mengedit database sistem bisa merusak Durasi Layar atau fitur lain, dan tidak ada manfaatnya. Gunakan salinan saja."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Tanya jawab",
+   "item": "https://screentimehistory.com/id/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Mengenal knowledgeC.db dan Durasi Layar di Mac",
+   "item": "https://screentimehistory.com/id/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/id/faq/">Tanya jawab</a> &rsaquo; Mengenal knowledgeC.db dan Durasi Layar di Mac</nav>
+<hr>
+<main>
+<article>
+<h1>Mengenal knowledgeC.db dan Durasi Layar di Mac</h1>
+<p><small>Diperbarui <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.db adalah database SQLite tempat macOS mencatat aktivitas, seperti app yang digunakan dan waktunya.</b> Salinan per pengguna berada di <code>~/Library/Application Support/Knowledge/knowledgeC.db</code> dan merupakan salah satu sumber data Durasi Layar. Anda bisa membacanya dengan alat bawaan <code>sqlite3</code> setelah Terminal mendapat Akses Disk Penuh; sebaiknya gunakan salinan. Database ini tidak didokumentasikan, hanya mencakup sekitar empat minggu seperti laporan Durasi Layar, dan pada macOS versi terbaru banyak data penggunaan sudah dipindahkan ke penyimpanan baru bernama Biome.</p>
+<h2>Lokasi dan isinya</h2>
+<p>Berkas ini ada di Library pengguna Anda, bersama berkas pendamping berakhiran <code>-wal</code> dan <code>-shm</code> yang menyimpan penulisan terbaru. Tabel utamanya adalah <code>ZOBJECT</code>. Setiap baris berisi peristiwa dengan waktu mulai dan selesai, serta nama “stream” yang menunjukkan jenis peristiwa. Yang berkaitan dengan Durasi Layar:</p>
+<ul>
+<li><code>/app/usage</code>: app yang aktif di latar depan, dengan <code>ZVALUESTRING</code> berisi pengenal bundel (misalnya <code>com.apple.Safari</code>).</li>
+<li><code>/app/webUsage</code>: durasi situs web yang dicatat untuk browser.</li>
+</ul>
+<p><code>ZSTARTDATE</code> dan <code>ZENDDATE</code> menggunakan waktu absolut Mac: detik sejak 1 Januari 2001. Tambahkan 978307200 untuk mendapatkan waktu Unix. Kolom <code>ZSOURCE</code> mengarah ke tabel <code>ZSOURCE</code> yang memuat pengenal perangkat, sehingga baris yang tersinkron dari perangkat lain dapat dibedakan.</p>
+<p>Ada juga salinan tingkat sistem di <code>/private/var/db/CoreDuet/Knowledge/</code>, yang dilindungi lebih ketat. Untuk penggunaan Anda sendiri, periksa salinan dalam Library pengguna.</p>
+<h2>Cara membacanya dengan aman</h2>
+<ol>
+<li>Buka <b>menu Apple &gt; Pengaturan Sistem &gt; Privasi &amp; Keamanan &gt; Akses Disk Penuh</b>, lalu aktifkan untuk <b>Terminal</b>. Tutup dan buka kembali Terminal.</li>
+<li>Salin database dan berkas pendampingnya ke folder sendiri: <code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>Buka salinannya: <code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>Tampilkan stream yang dicatat Mac: <code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>Periksa rentang tanggal: <code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>Ketik <code>.quit</code> setelah selesai, lalu matikan Akses Disk Penuh untuk Terminal jika tidak diperlukan lagi.</li>
+</ol>
+<p>Mengapa harus disalin dahulu? Berkas asli sedang dipakai sistem. Membaca salinan tidak mengganggunya, dan Anda tidak akan mengubahnya tanpa sengaja. Salin juga berkas <code>-wal</code>, agar catatan terbaru tidak terlewat.</p>
+<p>Untuk kueri siap pakai yang menghasilkan data per app per hari ke berkas lembar kerja, lihat <a href="/id/screen-time-csv-export/">ekspor Durasi Layar ke CSV</a>.</p>
+<h2>Batasan yang perlu diingat</h2>
+<ul>
+<li><b>Rentang singkat yang sama.</b> Catatan dibersihkan dengan jadwal yang kira-kira sama seperti Durasi Layar, sekitar empat minggu. Database bukan arsip jangka panjang tersembunyi, dan hari yang dihapus tidak dapat dipulihkan darinya.</li>
+<li><b>Biome.</b> Sejak macOS 13 dan iOS 16, Apple mencatat banyak data penggunaan di Biome, dalam <code>~/Library/Biome</code>, dengan format yang tidak didokumentasikan. Tergantung versi, isi <code>knowledgeC.db</code> mungkin lebih sedikit daripada laporan Durasi Layar, atau beberapa stream kosong.</li>
+<li><b>Tidak didokumentasikan dan terus berubah.</b> Apple bisa mengganti nama tabel dan stream dalam pembaruan apa pun. Kueri yang berhasil hari ini mungkin tidak menghasilkan apa-apa setelah pembaruan.</li>
+<li><b>Total tidak selalu sama.</b> Durasi Layar menerapkan aturan sendiri untuk sesi yang tumpang tindih dan sangat singkat, sehingga penjumlahan Anda bisa berbeda dari laporan Apple.</li>
+<li><b>Data iPhone.</b> Penggunaan iPhone hanya sampai ke Mac jika Bagikan di Semua Perangkat aktif, dan lokasi penyimpanannya tergantung versi macOS.</li>
+</ul>
+<h2>Pertanyaan umum</h2>
+<h3>Bisakah knowledgeC.db dibuka tanpa Akses Disk Penuh?</h3>
+<p>Tidak. macOS melindungi folder Knowledge, sehingga Terminal atau app lain menerima pesan “Operation not permitted” sampai mendapat Akses Disk Penuh. Itulah satu-satunya cara yang diizinkan macOS untuk membaca data Durasi Layar.</p>
+<h3>Apakah knowledgeC.db menyimpan data lebih lama daripada Pengaturan Sistem?</h3>
+<p>Dalam praktiknya, tidak. Pembersihannya mengikuti jadwal yang kurang lebih sama, sehingga biasanya Anda hanya melihat beberapa minggu, bukan berbulan-bulan.</p>
+<h3>Apakah knowledgeC.db ada di iPhone?</h3>
+<p>iOS memiliki database serupa, tetapi tidak bisa diakses pada iPhone biasa. App maupun pengguna tidak bisa membukanya, jadi Mac adalah tempat yang praktis untuk membaca data ini.</p>
+<h3>Bolehkah saya menghapus atau mengeditnya?</h3>
+<p>Jangan. Mengedit database sistem bisa merusak Durasi Layar atau fitur lain, dan tidak ada manfaatnya. Gunakan salinan saja.</p>
+<h2>Kapan Screen Time History membantu?</h2>
+<p><a href="/">Screen Time History</a> adalah app Mac yang membaca data Durasi Layar dengan Akses Disk Penuh, sehingga Anda tidak perlu menulis kueri atau mengikuti perubahan format sendiri. App menyimpan setiap hari sejak dipasang, termasuk iPhone jika Bagikan di Semua Perangkat aktif, dan tidak bisa mengembalikan hari yang sudah dihapus sistem.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Durasi Layar Apple menyimpan sekitar empat minggu. Screen Time History adalah app Mac yang menyimpan setiap hari sejak dipasang, termasuk data iPhone melalui Bagikan di Semua Perangkat. Anda bisa melihat kembali data per minggu, bulan, dan tahun, serta mengekspornya.</p>
+<p><a href="/"><b>Tentang app</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Unduh untuk Mac</a> <small>(macOS 14 atau lebih baru)</small></p>
+</aside>
+<nav>
+<h2>Pertanyaan terkait</h2>
+<ul>
+<li><a href="/id/screen-time-csv-export/">Bisakah data Screen Time diekspor ke CSV?</a></li>
+<li><a href="/id/export-screen-time-data-mac/">Cara ekspor data Screen Time di Mac</a></li>
+<li><a href="/id/mac-screen-time-history/">Cara melihat riwayat Screen Time di Mac</a></li>
+<li><a href="/id/how-far-back-does-screen-time-go/">Berapa lama riwayat Screen Time di iPhone dan Mac tersimpan?</a></li>
+<li><a href="/id/keep-screen-time-history-forever/">Cara menyimpan riwayat Screen Time selamanya</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Bahasa lain: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/de/knowledgec-db-screen-time/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/knowledgec-db-screen-time/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/knowledgec-db-screen-time/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/ja/knowledgec-db-screen-time/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/knowledgec-db-screen-time/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/knowledgec-db-screen-time/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/tr/knowledgec-db-screen-time/" hreflang="tr" lang="tr">Türkçe</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Privasi</a> &middot; Tidak berafiliasi dengan Apple.</small>
+</body>
+</html>

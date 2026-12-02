@@ -1,0 +1,28 @@
+{
+  "_comment": "Teks antarmuka untuk bahasa ini. Salin ke content/<lang>/_ui.json dan terjemahkan nilainya; kunci tetap dalam bahasa Inggris. Kunci yang tidak ada menggunakan teks bahasa Inggris.",
+  "home": "Screen Time History",
+  "faq": "Tanya jawab",
+  "faq_title": "Tanya jawab seputar Durasi Layar (Screen Time)",
+  "faq_description": "Jawaban langsung tentang Durasi Layar di iPhone dan Mac: batas riwayat, melihat bulan sebelumnya, ekspor, serta mengatasi data yang direset atau tidak diperbarui.",
+  "faq_intro": "Setiap halaman menjawab satu pertanyaan tentang Durasi Layar Apple di iPhone dan Mac, dengan langkah-langkah di awal.",
+  "updated": "Diperbarui",
+  "related": "Pertanyaan terkait",
+  "languages": "Bahasa lain",
+  "box_title": "Screen Time History",
+  "box_text": "Durasi Layar Apple menyimpan sekitar empat minggu. Screen Time History adalah app Mac yang menyimpan setiap hari sejak dipasang, termasuk data iPhone melalui Bagikan di Semua Perangkat. Anda bisa melihat kembali data per minggu, bulan, dan tahun, serta mengekspornya.",
+  "box_more": "Tentang app",
+  "box_download": "Unduh untuk Mac",
+  "box_requires": "macOS 14 atau lebih baru",
+  "not_affiliated": "Tidak berafiliasi dengan Apple.",
+  "privacy": "Privasi",
+  "themes": {
+    "history": "Seberapa jauh riwayat Durasi Layar tersimpan",
+    "reports": "Angka mingguan, bulanan, dan tahunan",
+    "export": "Mengekspor data Durasi Layar",
+    "problems": "Saat Durasi Layar direset, hilang, atau tidak akurat",
+    "mac": "Durasi Layar di Mac",
+    "other": "Pertanyaan lainnya",
+    "apps": "Durasi penggunaan app tertentu",
+    "wellbeing": "Kesehatan digital"
+  }
+}
