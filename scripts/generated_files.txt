@@ -223,7 +223,14 @@ see-screen-time-specific-day/index.html
 see-screen-time-yesterday/index.html
 set-up-screen-time-iphone/index.html
 share-across-devices-not-working/index.html
-sitemap-en.xml
+sitemap-en-apps.xml
+sitemap-en-core.xml
+sitemap-en-export.xml
+sitemap-en-history.xml
+sitemap-en-mac.xml
+sitemap-en-problems.xml
+sitemap-en-reports.xml
+sitemap-en-wellbeing.xml
 sitemap-es.xml
 sitemap-pt-br.xml
 sitemap-tr.xml
