@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak exportovat Čas u obrazovky do CSV · Screen Time History</title>
+<meta name="description" content="Čas u obrazovky export do CSV nemá. Na Macu ho vytvoříte dotazem sqlite3 nad knowledgeC.db; na iPhonu zbývají snímky a ruční přepis.">
+<link rel="canonical" href="https://screentimehistory.com/cs/screen-time-csv-export/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="alternate" hreflang="ar" href="https://screentimehistory.com/ar/screen-time-csv-export/">
+<link rel="alternate" hreflang="cs" href="https://screentimehistory.com/cs/screen-time-csv-export/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/screen-time-csv-export/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/screen-time-csv-export/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/screen-time-csv-export/">
+<link rel="alternate" hreflang="hi" href="https://screentimehistory.com/hi/screen-time-csv-export/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/screen-time-csv-export/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/screen-time-csv-export/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/screen-time-csv-export/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/screen-time-csv-export/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/screen-time-csv-export/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/screen-time-csv-export/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/screen-time-csv-export/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/screen-time-csv-export/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/screen-time-csv-export/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/screen-time-csv-export/">
+<link rel="alternate" hreflang="uk" href="https://screentimehistory.com/uk/screen-time-csv-export/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/screen-time-csv-export/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/screen-time-csv-export/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/screen-time-csv-export/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/screen-time-csv-export/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Jak exportovat Čas u obrazovky do CSV · Screen Time History">
+<meta property="og:description" content="Čas u obrazovky export do CSV nemá. Na Macu ho vytvoříte dotazem sqlite3 nad knowledgeC.db; na iPhonu zbývají snímky a ruční přepis.">
+<meta property="og:url" content="https://screentimehistory.com/cs/screen-time-csv-export/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="cs">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Jak exportovat Čas u obrazovky do CSV",
+ "description": "Čas u obrazovky export do CSV nemá. Na Macu ho vytvoříte dotazem sqlite3 nad knowledgeC.db; na iPhonu zbývají snímky a ruční přepis.",
+ "inLanguage": "cs",
+ "url": "https://screentimehistory.com/cs/screen-time-csv-export/",
+ "dateModified": "2026-12-01",
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "text": "Otevřete nabídku Apple > Nastavení systému > Soukromí a zabezpečení > Úplný přístup k disku, povolte ho pro Terminál (pokud chybí, přidejte ho tlačítkem +) a Terminál ukončete a znovu otevřete."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "text": "Vytvořte pracovní složku: mkdir -p ~/Desktop/screentime-copy"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "text": "Zkopírujte databázi i doprovodné soubory, abyste se původních dat nedotkli: cp ~/Library/Application\\ Support/Knowledge/knowledgeC.db ~/Desktop/screentime-copy/"
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "text": "Ověřte otevření kopie: sqlite3 ~/Desktop/screentime-copy/knowledgeC.db \".tables\" má vypsat tabulky včetně ZOBJECT a ZSOURCE."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "text": "Spusťte níže uvedený dotaz s výstupem CSV do souboru na ploše."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "text": "Otevřete screen-time.csv v Numbers nebo Excelu."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 7,
+   "text": "Pokud už úplný přístup k disku pro Terminál nepotřebujete, opět ho vypněte."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Otázky a odpovědi",
+   "item": "https://screentimehistory.com/cs/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Jak exportovat Čas u obrazovky do CSV",
+   "item": "https://screentimehistory.com/cs/screen-time-csv-export/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/cs/faq/">Otázky a odpovědi</a> &rsaquo; Jak exportovat Čas u obrazovky do CSV</nav>
+<hr>
+<main>
+<article>
+<h1>Jak exportovat Čas u obrazovky do CSV</h1>
+<p><small>Aktualizováno <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Přímo z Času u obrazovky od Applu ne; nemá export do CSV ani jiný export.</b> Na Macu si můžete CSV vytvořit sami dotazem nad systémovou databází <code>knowledgeC.db</code> vestavěným nástrojem <code>sqlite3</code>, pokud Terminálu povolíte úplný přístup k disku. Pokryje jen asi poslední čtyři týdny a čísla se nemusí přesně shodovat s přehledem Applu. Bez Macu zbývá přepisovat údaje ze snímků do tabulky.</p>
+<h2>Vytvoření CSV z knowledgeC.db na Macu</h2>
+<ol>
+<li>Otevřete <b>nabídku Apple &gt; Nastavení systému &gt; Soukromí a zabezpečení &gt; Úplný přístup k disku</b>, povolte ho pro <b>Terminál</b> (pokud chybí, přidejte ho tlačítkem <b>+</b>) a Terminál ukončete a znovu otevřete.</li>
+<li>Vytvořte pracovní složku: <code>mkdir -p ~/Desktop/screentime-copy</code></li>
+<li>Zkopírujte databázi i doprovodné soubory, abyste se původních dat nedotkli: <code>cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/Desktop/screentime-copy/</code></li>
+<li>Ověřte otevření kopie: <code>sqlite3 ~/Desktop/screentime-copy/knowledgeC.db ".tables"</code> má vypsat tabulky včetně <code>ZOBJECT</code> a <code>ZSOURCE</code>.</li>
+<li>Spusťte níže uvedený dotaz s výstupem CSV do souboru na ploše.</li>
+<li>Otevřete <code>screen-time.csv</code> v Numbers nebo Excelu.</li>
+<li>Pokud už úplný přístup k disku pro Terminál nepotřebujete, opět ho vypněte.</li>
+</ol>
+<p>Dotaz sčítá využívání podle dnů a aplikací. Časové údaje v databázi jsou v absolutním čase Macu, tedy v sekundách od 1. ledna 2001. Přičtení 978307200 je převede na běžný unixový čas:</p>
+<pre><code>sqlite3 -header -csv ~/Desktop/screentime-copy/knowledgeC.db "
+SELECT
+  date(o.ZSTARTDATE + 978307200, 'unixepoch', 'localtime') AS day,
+  o.ZVALUESTRING AS app,
+  ROUND(SUM(o.ZENDDATE - o.ZSTARTDATE) / 60.0, 1) AS minutes,
+  s.ZDEVICEID AS device
+FROM ZOBJECT o
+LEFT JOIN ZSOURCE s ON o.ZSOURCE = s.Z_PK
+WHERE o.ZSTREAMNAME = '/app/usage'
+GROUP BY day, app, device
+ORDER BY day, minutes DESC;
+" &gt; ~/Desktop/screen-time.csv</code></pre>
+<p><code>app</code> je identifikátor balíčku, například <code>com.apple.Safari</code>. <code>device</code> rozlišuje řádky z různých zařízení, pokud jsou jejich data přítomná. Čas na webech je v samostatném proudu <code>/app/webUsage</code>, na který se můžete dotazovat stejně.</p>
+<h2>Na co si dát při čtení výsledku pozor</h2>
+<ul>
+<li><b>Krátké období.</b> Databáze se promazává přibližně stejně jako přehled, takže získáte asi čtyři týdny. Pro delší historii dotaz pravidelně opakujte a každý soubor CSV uchovejte.</li>
+<li><b>Neshoda s Časem u obrazovky.</b> Od macOS 13 ukládá Apple velkou část dat také do novějšího úložiště Biome (<code>~/Library/Biome</code>) s nezdokumentovaným formátem. Podle verze macOS mohou v <code>knowledgeC.db</code> některá data chybět a překrývající se či velmi krátké relace se počítají jinak než v přehledu Applu.</li>
+<li><b>Postup může přestat fungovat.</b> Apple tabulky nedokumentuje a aktualizace je může přejmenovat nebo vyprázdnit. Pokud dotaz nic nevrátí, pomocí <code>SELECT DISTINCT ZSTREAMNAME FROM ZOBJECT;</code> zjistěte, které proudy vaše verze ukládá.</li>
+<li><b>„Operation not permitted“</b> znamená, že Terminál ještě nemá úplný přístup k disku nebo jste ho po povolení nerestartovali.</li>
+</ul>
+<p>Více o souboru najdete v článku <a href="/cs/knowledgec-db-screen-time/">knowledgeC.db a Čas u obrazovky</a>.</p>
+<h2>Bez Macu: snímky a ruční záznamy</h2>
+<p>Na iPhonu není přístupný soubor, nad kterým byste spustili dotaz. Místo toho:</p>
+<ul>
+<li>Otevřete <b>Nastavení &gt; Čas u obrazovky &gt; Denní průměr</b> (v iOS 26 a starších: <b>Aktivita v aplikacích a na webu</b>) a vyfoťte každý přehled <b>Týden</b> nebo <b>Den</b> i seznam <b>Nejpoužívanější</b>.</li>
+<li>Vytvořte tabulku se sloupci pro datum, aplikaci a minuty a hodnoty přepište. Živý text umožňuje kopírovat čísla přímo ze snímku.</li>
+<li>Soubor uložte jako CSV z Numbers (<b>Soubor &gt; Exportovat do &gt; CSV</b>) nebo Tabulek Google.</li>
+</ul>
+<p>Pro denní údaje jednotlivých aplikací je to pracné, ale pro týdenní součty reálné. Můžete také zapnout <b>Sdílet mezi zařízeními</b>, aby data iPhonu dorazila do Macu, a pak použít výše uvedený postup. Viz <a href="/cs/export-screen-time-data-iphone/">export z iPhonu</a>.</p>
+<h2>S čím pomůže Screen Time History</h2>
+<p><a href="/">Screen Time History</a> je aplikace pro Mac, která s úplným přístupem k disku čte stejná data Času u obrazovky, takže nepotřebujete Terminál ani SQL. Uchovává každý den od instalace, včetně iPhonu při zapnuté volbě Sdílet mezi zařízeními, a exportuje denní časy jednotlivých aplikací za celou historii. Dny odstraněné Applem před instalací exportovat nedokáže.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Čas u obrazovky od Applu uchovává přibližně čtyři týdny. Screen Time History je aplikace pro Mac, která ukládá každý den od instalace, včetně iPhonu přes Sdílet mezi zařízeními. Můžete se vracet k týdnům, měsícům i rokům a data exportovat.</p>
+<p><a href="/"><b>O aplikaci</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Stáhnout pro Mac</a> <small>(macOS 14 nebo novější)</small></p>
+</aside>
+<nav>
+<h2>Související otázky</h2>
+<ul>
+<li><a href="/cs/export-screen-time-data-mac/">Jak exportovat data Času u obrazovky na Macu</a></li>
+<li><a href="/cs/knowledgec-db-screen-time/">knowledgeC.db a Čas u obrazovky na Macu: co obsahuje a jak ji číst</a></li>
+<li><a href="/cs/export-screen-time-data-iphone/">Jak exportovat data Času u obrazovky z iPhonu</a></li>
+<li><a href="/cs/keep-screen-time-history-forever/">Jak uchovat historii Času u obrazovky napořád</a></li>
+<li><a href="/cs/screen-time-by-app/">Jak zjistit čas strávený v jednotlivých aplikacích na iPhonu a Macu</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Další jazyky: <a href="/screen-time-csv-export/" hreflang="en" lang="en">English</a> &middot; <a href="/ar/screen-time-csv-export/" hreflang="ar" lang="ar">العربية</a> &middot; <a href="/de/screen-time-csv-export/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/screen-time-csv-export/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/screen-time-csv-export/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/hi/screen-time-csv-export/" hreflang="hi" lang="hi">हिन्दी</a> &middot; <a href="/id/screen-time-csv-export/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/screen-time-csv-export/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/screen-time-csv-export/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/screen-time-csv-export/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/screen-time-csv-export/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/screen-time-csv-export/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/screen-time-csv-export/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ru/screen-time-csv-export/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/screen-time-csv-export/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/screen-time-csv-export/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/uk/screen-time-csv-export/" hreflang="uk" lang="uk">Українська</a> &middot; <a href="/vi/screen-time-csv-export/" hreflang="vi" lang="vi">Tiếng Việt</a> &middot; <a href="/zh-hans/screen-time-csv-export/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/screen-time-csv-export/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Soukromí</a> &middot; Není spojeno se společností Apple.</small>
+</body>
+</html>

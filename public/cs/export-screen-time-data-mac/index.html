@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak exportovat data Času u obrazovky na Macu · Screen Time History</title>
+<meta name="description" content="Čas u obrazovky na Macu nemá export. Údaje můžete opsat, načíst přes sqlite3 s úplným přístupem k disku nebo použít specializovanou aplikaci.">
+<link rel="canonical" href="https://screentimehistory.com/cs/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ar" href="https://screentimehistory.com/ar/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="cs" href="https://screentimehistory.com/cs/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="hi" href="https://screentimehistory.com/hi/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="uk" href="https://screentimehistory.com/uk/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/export-screen-time-data-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/export-screen-time-data-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Jak exportovat data Času u obrazovky na Macu · Screen Time History">
+<meta property="og:description" content="Čas u obrazovky na Macu nemá export. Údaje můžete opsat, načíst přes sqlite3 s úplným přístupem k disku nebo použít specializovanou aplikaci.">
+<meta property="og:url" content="https://screentimehistory.com/cs/export-screen-time-data-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="cs">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Jak exportovat data Času u obrazovky na Macu",
+ "description": "Čas u obrazovky na Macu nemá export. Údaje můžete opsat, načíst přes sqlite3 s úplným přístupem k disku nebo použít specializovanou aplikaci.",
+ "inLanguage": "cs",
+ "url": "https://screentimehistory.com/cs/export-screen-time-data-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/cs/export-screen-time-data-mac/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Jak exportuji data Času u obrazovky na Macu?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "cs",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Je bezpečné povolit Terminálu úplný přístup k disku?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cokoli v Terminálu spustíte, pak může číst chráněné soubory. Povolte ho proto jen po potřebnou dobu a potom ho vypněte v Soukromí a zabezpečení > Úplný přístup k disku. Dotazování nad kopií databáze vaše data Času u obrazovky nemění."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Proč nemohu exportovat starší data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Protože už neexistují. Apple přibližně po čtyřech týdnech odstraňuje data Času u obrazovky z přehledu i podkladových záznamů."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mohu exportovat Čas u obrazovky jen pro jednu aplikaci?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ano, v databázovém dotazu můžete filtrovat podle identifikátoru balíčku aplikace. V Nastavení systému vyberte aplikaci v místní nabídce Zobrazit a opište její údaje."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Otázky a odpovědi",
+   "item": "https://screentimehistory.com/cs/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Jak exportovat data Času u obrazovky na Macu",
+   "item": "https://screentimehistory.com/cs/export-screen-time-data-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/cs/faq/">Otázky a odpovědi</a> &rsaquo; Jak exportovat data Času u obrazovky na Macu</nav>
+<hr>
+<main>
+<article>
+<h1>Jak exportovat data Času u obrazovky na Macu</h1>
+<p><small>Aktualizováno <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>Z Nastavení systému Čas u obrazovky nevyexportujete.</b> Panel Času u obrazovky na Macu nemá volbu pro export, sdílení ani uložení. Data můžete získat ručním opsáním přehledu, načtením podkladové databáze v Terminálu nebo aplikací, která data Času u obrazovky čte. Všechny možnosti dosáhnou jen na to, co Apple ještě uchovává, tedy zhruba na poslední čtyři týdny.</p>
+<h2>Možnost 1: zkopírování přehledu z Nastavení systému</h2>
+<ol>
+<li>Vyberte <b>nabídku Apple &gt; Nastavení systému</b> a na bočním panelu klikněte na <b>Čas u obrazovky</b>.</li>
+<li>Klikněte na <b>Aktivita v aplikacích a na webových stránkách</b>.</li>
+<li>V místní nabídce <b>Zařízení</b> vyberte konkrétní zařízení nebo <b>Všechna zařízení</b>.</li>
+<li>V místní nabídce data přepínejte mezi dnem a týdnem, šipkami se vracejte do minulosti.</li>
+<li>V místní nabídce <b>Zobrazit</b> pod grafem vyberte aplikace nebo kategorie.</li>
+<li>Pořiďte snímek obrazovky (<b>Shift-Command-4</b>, pak tažením označte okno) nebo čísla přepište do tabulky.</li>
+</ol>
+<p>Stejně můžete zkopírovat panely <b>Oznámení</b> a <b>Zvednutí</b>. Jednotlivé ovládací prvky vysvětluje Apple na stránce <a href="https://support.apple.com/guide/mac-help/view-app-website-activity-settings-screen-mchle37ec855/mac" rel="nofollow noopener">Zobrazení aktivity v aplikacích a na webových stránkách v Času u obrazovky na Macu</a>.</p>
+<p>Na pár týdenních součtů to stačí. Pro údaje o jednotlivých aplikacích za mnoho dní je to zdlouhavé.</p>
+<h2>Možnost 2: vlastní načtení databáze (pro pokročilé)</h2>
+<p>macOS zaznamenává využívání aplikací v systémových databázích, z nichž nejznámější je <code>knowledgeC.db</code> v <code>~/Library/Application Support/Knowledge/knowledgeC.db</code>. Jde o soubor SQLite a macOS obsahuje nástroj příkazového řádku <code>sqlite3</code>, takže můžete spustit dotaz a uložit jeho výstup.</p>
+<p>Základní postup:</p>
+<ul>
+<li>Povolte Terminálu úplný přístup k disku v <b>Nastavení systému &gt; Soukromí a zabezpečení &gt; Úplný přístup k disku</b>. Bez něj macOS čtení souboru zablokuje.</li>
+<li>Databázi i sousední soubory s příponami <code>-wal</code> a <code>-shm</code> zkopírujte do vlastní složky. Pracujte jen s kopií.</li>
+<li>Spusťte dotaz, který sečte čas podle aplikací a dnů, a převeďte časové údaje počítané v sekundách od 1. ledna 2001.</li>
+</ul>
+<p>Úplné příkazy včetně ukázkového dotazu najdete v článku <a href="/cs/screen-time-csv-export/">export Času u obrazovky do CSV</a>. Význam tabulek vysvětluje <a href="/cs/knowledgec-db-screen-time/">knowledgeC.db a Čas u obrazovky</a>.</p>
+<p>Než začnete, počítejte s omezeními. Apple tyto databáze nedokumentuje. Od macOS 13 se velká část dat ukládá také do novějšího úložiště Biome (v <code>~/Library/Biome</code>). <code>knowledgeC.db</code> tak nemusí obsahovat vše, co vidíte v přehledu Času u obrazovky, a součty se mohou lišit. Formát se může změnit s každou aktualizací macOS a záznamy pokrývají stejně krátké období jako přehled.</p>
+<h2>Možnost 3: aplikace, která čte data Času u obrazovky</h2>
+<p>Aplikace s úplným přístupem k disku může data načíst za vás, ukládat každý den a později je exportovat. Úplný přístup k disku je nutný, protože je to jediný způsob, jak macOS aplikacím dovolí číst data Času u obrazovky.</p>
+<h2>Jak zahrnout iPhone</h2>
+<p>Mac má údaje o používání iPhonu jen při zapnuté volbě <b>Sdílet mezi zařízeními</b> na iPhonu (<b>Nastavení &gt; Čas u obrazovky</b>) i Macu (<b>Nastavení systému &gt; Čas u obrazovky</b>) a se stejným účtem Apple. Pak se iPhone objeví v místní nabídce <b>Zařízení</b> a jeho údaje jsou na Macu dostupné. Viz <a href="/cs/export-screen-time-data-iphone/">export z iPhonu</a>.</p>
+<h2>Časté otázky</h2>
+<h3>Je bezpečné povolit Terminálu úplný přístup k disku?</h3>
+<p>Cokoli v Terminálu spustíte, pak může číst chráněné soubory. Povolte ho proto jen po potřebnou dobu a potom ho vypněte v <b>Soukromí a zabezpečení &gt; Úplný přístup k disku</b>. Dotazování nad kopií databáze vaše data Času u obrazovky nemění.</p>
+<h3>Proč nemohu exportovat starší data?</h3>
+<p>Protože už neexistují. Apple přibližně po čtyřech týdnech odstraňuje data Času u obrazovky z přehledu i podkladových záznamů.</p>
+<h3>Mohu exportovat Čas u obrazovky jen pro jednu aplikaci?</h3>
+<p>Ano, v databázovém dotazu můžete filtrovat podle identifikátoru balíčku aplikace. V Nastavení systému vyberte aplikaci v místní nabídce <b>Zobrazit</b> a opište její údaje.</p>
+<h2>S čím pomůže Screen Time History</h2>
+<p><a href="/">Screen Time History</a> je aplikace pro macOS 14 a novější, která s úplným přístupem k disku čte data Času u obrazovky, uchovává každý den od instalace (včetně iPhonu při zapnuté volbě Sdílet mezi zařízeními) a exportuje denní časy jednotlivých aplikací za celou historii. Dny smazané Applem před instalací exportovat nedokáže.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Čas u obrazovky od Applu uchovává přibližně čtyři týdny. Screen Time History je aplikace pro Mac, která ukládá každý den od instalace, včetně iPhonu přes Sdílet mezi zařízeními. Můžete se vracet k týdnům, měsícům i rokům a data exportovat.</p>
+<p><a href="/"><b>O aplikaci</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Stáhnout pro Mac</a> <small>(macOS 14 nebo novější)</small></p>
+</aside>
+<nav>
+<h2>Související otázky</h2>
+<ul>
+<li><a href="/cs/screen-time-csv-export/">Jak exportovat Čas u obrazovky do CSV</a></li>
+<li><a href="/cs/knowledgec-db-screen-time/">knowledgeC.db a Čas u obrazovky na Macu: co obsahuje a jak ji číst</a></li>
+<li><a href="/cs/export-screen-time-data-iphone/">Jak exportovat data Času u obrazovky z iPhonu</a></li>
+<li><a href="/cs/mac-screen-time-history/">Jak zobrazit historii Času u obrazovky na Macu</a></li>
+<li><a href="/cs/keep-screen-time-history-forever/">Jak uchovat historii Času u obrazovky napořád</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Další jazyky: <a href="/export-screen-time-data-mac/" hreflang="en" lang="en">English</a> &middot; <a href="/ar/export-screen-time-data-mac/" hreflang="ar" lang="ar">العربية</a> &middot; <a href="/de/export-screen-time-data-mac/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/export-screen-time-data-mac/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/export-screen-time-data-mac/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/hi/export-screen-time-data-mac/" hreflang="hi" lang="hi">हिन्दी</a> &middot; <a href="/id/export-screen-time-data-mac/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/export-screen-time-data-mac/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/export-screen-time-data-mac/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/export-screen-time-data-mac/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/export-screen-time-data-mac/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/export-screen-time-data-mac/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/export-screen-time-data-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ru/export-screen-time-data-mac/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/export-screen-time-data-mac/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/export-screen-time-data-mac/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/uk/export-screen-time-data-mac/" hreflang="uk" lang="uk">Українська</a> &middot; <a href="/vi/export-screen-time-data-mac/" hreflang="vi" lang="vi">Tiếng Việt</a> &middot; <a href="/zh-hans/export-screen-time-data-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/export-screen-time-data-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Soukromí</a> &middot; Není spojeno se společností Apple.</small>
+</body>
+</html>

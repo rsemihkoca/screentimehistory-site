@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>knowledgeC.db a Čas u obrazovky na Macu: co obsahuje a jak ji číst · Screen Time History</title>
+<meta name="description" content="knowledgeC.db je databáze SQLite v macOS s údaji o využívání aplikací. Zjistěte, kde je, jak ji bezpečně číst a proč uchovává jen pár týdnů.">
+<link rel="canonical" href="https://screentimehistory.com/cs/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ar" href="https://screentimehistory.com/ar/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="cs" href="https://screentimehistory.com/cs/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="hi" href="https://screentimehistory.com/hi/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="id" href="https://screentimehistory.com/id/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="it" href="https://screentimehistory.com/it/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ko" href="https://screentimehistory.com/ko/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="nl" href="https://screentimehistory.com/nl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pl" href="https://screentimehistory.com/pl/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="ru" href="https://screentimehistory.com/ru/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="sv" href="https://screentimehistory.com/sv/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="uk" href="https://screentimehistory.com/uk/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="vi" href="https://screentimehistory.com/vi/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hans" href="https://screentimehistory.com/zh-hans/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="zh-Hant" href="https://screentimehistory.com/zh-hant/knowledgec-db-screen-time/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/knowledgec-db-screen-time/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="knowledgeC.db a Čas u obrazovky na Macu: co obsahuje a jak ji číst · Screen Time History">
+<meta property="og:description" content="knowledgeC.db je databáze SQLite v macOS s údaji o využívání aplikací. Zjistěte, kde je, jak ji bezpečně číst a proč uchovává jen pár týdnů.">
+<meta property="og:url" content="https://screentimehistory.com/cs/knowledgec-db-screen-time/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="cs">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "knowledgeC.db a Čas u obrazovky na Macu: co obsahuje a jak ji číst",
+ "description": "knowledgeC.db je databáze SQLite v macOS s údaji o využívání aplikací. Zjistěte, kde je, jak ji bezpečně číst a proč uchovává jen pár týdnů.",
+ "inLanguage": "cs",
+ "url": "https://screentimehistory.com/cs/knowledgec-db-screen-time/",
+ "mainEntityOfPage": "https://screentimehistory.com/cs/knowledgec-db-screen-time/",
+ "dateModified": "2026-12-01",
+ "datePublished": "2026-12-01",
+ "about": "Co je knowledgeC.db a jak z ní přečtu data Času u obrazovky?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "cs",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Mohu otevřít knowledgeC.db bez úplného přístupu k disku?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne. macOS chrání složku Knowledge, takže Terminál (nebo jiná aplikace) dostane chybu „Operation not permitted“, dokud nemá úplný přístup k disku. Je to jediný způsob, jak macOS dovoluje číst data Času u obrazovky."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Obsahuje knowledgeC.db starší data než Nastavení systému?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "V praxi ne. Promazává se přibližně stejně, takže obvykle uvidíte několik týdnů, ne měsíců."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je knowledgeC.db i na iPhonu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOS má podobné databáze, ale na běžném iPhonu nejsou přístupné. Aplikace ani uživatelé je nemohou otevřít, takže praktickým místem pro čtení těchto dat je Mac."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mohu databázi smazat nebo upravit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nedělejte to. Úpravy systémových databází mohou rozbít Čas u obrazovky nebo další funkce a nic tím nezískáte. Pracujte jen s kopiemi."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Otázky a odpovědi",
+   "item": "https://screentimehistory.com/cs/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "knowledgeC.db a Čas u obrazovky na Macu: co obsahuje a jak ji číst",
+   "item": "https://screentimehistory.com/cs/knowledgec-db-screen-time/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/cs/faq/">Otázky a odpovědi</a> &rsaquo; knowledgeC.db a Čas u obrazovky na Macu: co obsahuje a jak ji číst</nav>
+<hr>
+<main>
+<article>
+<h1>knowledgeC.db a Čas u obrazovky na Macu: co obsahuje a jak ji číst</h1>
+<p><small>Aktualizováno <time datetime="2026-12-01">2026-12-01</time></small></p>
+<p><b>knowledgeC.db je databáze SQLite, do které macOS zaznamenává aktivitu, například kterou aplikaci jste používali a kdy.</b> Uživatelská kopie je v <code>~/Library/Application Support/Knowledge/knowledgeC.db</code> a patří ke zdrojům Času u obrazovky. Jakmile má Terminál úplný přístup k disku, můžete ji číst vestavěným nástrojem <code>sqlite3</code>, ideálně z kopie. Databáze není zdokumentovaná, pokrývá přibližně stejné čtyři týdny jako přehled a v novějších verzích macOS se velká část dat přesunula do úložiště Biome.</p>
+<h2>Kde ji najdete a co obsahuje</h2>
+<p>Soubor leží v uživatelské složce Library vedle doprovodných souborů končících na <code>-wal</code> a <code>-shm</code>, které obsahují nedávné zápisy. Hlavní tabulka je <code>ZOBJECT</code>. Každý řádek představuje událost se začátkem, koncem a názvem datového proudu („stream“), který určuje její druh. Pro Čas u obrazovky jsou důležité:</p>
+<ul>
+<li><code>/app/usage</code>: aplikace v popředí; <code>ZVALUESTRING</code> obsahuje identifikátor balíčku (například <code>com.apple.Safari</code>).</li>
+<li><code>/app/webUsage</code>: čas na webových stránkách zaznamenaný pro prohlížeče.</li>
+</ul>
+<p><code>ZSTARTDATE</code> a <code>ZENDDATE</code> jsou v absolutním čase Macu: sekundy od 1. ledna 2001. Přičtením 978307200 získáte unixový čas. Sloupec <code>ZSOURCE</code> odkazuje na tabulku <code>ZSOURCE</code>, která obsahuje identifikátor zařízení, takže lze rozlišit řádky synchronizované z jiných zařízení.</p>
+<p>Existuje také systémová kopie v <code>/private/var/db/CoreDuet/Knowledge/</code>, která je přísněji chráněná. Pro vlastní využívání se dívejte na kopii ve své složce Library.</p>
+<h2>Jak databázi bezpečně číst</h2>
+<ol>
+<li>Otevřete <b>nabídku Apple &gt; Nastavení systému &gt; Soukromí a zabezpečení &gt; Úplný přístup k disku</b> a povolte ho pro <b>Terminál</b>. Terminál ukončete a znovu otevřete.</li>
+<li>Zkopírujte databázi i doprovodné soubory do vlastní složky: <code>mkdir -p ~/kc &amp;&amp; cp ~/Library/Application\ Support/Knowledge/knowledgeC.db* ~/kc/</code></li>
+<li>Otevřete kopii: <code>sqlite3 ~/kc/knowledgeC.db</code></li>
+<li>Vypište proudy, které Mac zaznamenává: <code>SELECT ZSTREAMNAME, COUNT(*) FROM ZOBJECT GROUP BY ZSTREAMNAME;</code></li>
+<li>Ověřte časový rozsah: <code>SELECT datetime(MIN(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime'), datetime(MAX(ZSTARTDATE) + 978307200, 'unixepoch', 'localtime') FROM ZOBJECT WHERE ZSTREAMNAME = '/app/usage';</code></li>
+<li>Nakonec zadejte <code>.quit</code> a pokud už úplný přístup k disku pro Terminál nepotřebujete, vypněte ho.</li>
+</ol>
+<p>Proč nejdřív kopírovat: původní soubor používá systém. Čtením kopie ho nenarušíte ani nic omylem nezměníte. Zkopírujte i soubor <code>-wal</code>, jinak mohou chybět nejnovější záznamy.</p>
+<p>Hotový dotaz podle aplikací a dnů, který zapisuje soubor pro tabulkový procesor, najdete v článku <a href="/cs/screen-time-csv-export/">export Času u obrazovky do CSV</a>.</p>
+<h2>S jakými omezeními počítat</h2>
+<ul>
+<li><b>Stejně krátké období.</b> Záznamy se promazávají zhruba stejně jako Čas u obrazovky, přibližně po čtyřech týdnech. Databáze není skrytý dlouhodobý archiv a smazané dny z ní neobnovíte.</li>
+<li><b>Biome.</b> Od macOS 13 a iOS 16 ukládá Apple velkou část dat do Biome v <code>~/Library/Biome</code>, v nezdokumentovaném formátu. Podle verze může <code>knowledgeC.db</code> obsahovat méně než přehled Času u obrazovky nebo mohou být některé proudy prázdné.</li>
+<li><b>Bez dokumentace a se změnami.</b> Apple může v libovolné aktualizaci změnit názvy tabulek a proudů. Dnešní funkční dotaz nemusí po aktualizaci vrátit nic.</li>
+<li><b>Součty se nemusí shodovat.</b> Čas u obrazovky má vlastní pravidla pro překrývající se a velmi krátké relace, takže vaše součty se mohou od přehledu Applu lišit.</li>
+<li><b>Data z iPhonu.</b> Do Macu dorazí jen se zapnutou volbou Sdílet mezi zařízeními. Místo jejich uložení závisí na verzi macOS.</li>
+</ul>
+<h2>Časté otázky</h2>
+<h3>Mohu otevřít knowledgeC.db bez úplného přístupu k disku?</h3>
+<p>Ne. macOS chrání složku Knowledge, takže Terminál (nebo jiná aplikace) dostane chybu „Operation not permitted“, dokud nemá úplný přístup k disku. Je to jediný způsob, jak macOS dovoluje číst data Času u obrazovky.</p>
+<h3>Obsahuje knowledgeC.db starší data než Nastavení systému?</h3>
+<p>V praxi ne. Promazává se přibližně stejně, takže obvykle uvidíte několik týdnů, ne měsíců.</p>
+<h3>Je knowledgeC.db i na iPhonu?</h3>
+<p>iOS má podobné databáze, ale na běžném iPhonu nejsou přístupné. Aplikace ani uživatelé je nemohou otevřít, takže praktickým místem pro čtení těchto dat je Mac.</p>
+<h3>Mohu databázi smazat nebo upravit?</h3>
+<p>Nedělejte to. Úpravy systémových databází mohou rozbít Čas u obrazovky nebo další funkce a nic tím nezískáte. Pracujte jen s kopiemi.</p>
+<h2>S čím pomůže Screen Time History</h2>
+<p><a href="/">Screen Time History</a> je aplikace pro Mac, která s úplným přístupem k disku čte data Času u obrazovky. Nemusíte tak psát dotazy ani sledovat změny formátu. Uchovává každý den od instalace, včetně iPhonu při zapnuté volbě Sdílet mezi zařízeními, a nevrátí dny, které už systém odstranil.</p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Čas u obrazovky od Applu uchovává přibližně čtyři týdny. Screen Time History je aplikace pro Mac, která ukládá každý den od instalace, včetně iPhonu přes Sdílet mezi zařízeními. Můžete se vracet k týdnům, měsícům i rokům a data exportovat.</p>
+<p><a href="/"><b>O aplikaci</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Stáhnout pro Mac</a> <small>(macOS 14 nebo novější)</small></p>
+</aside>
+<nav>
+<h2>Související otázky</h2>
+<ul>
+<li><a href="/cs/screen-time-csv-export/">Jak exportovat Čas u obrazovky do CSV</a></li>
+<li><a href="/cs/export-screen-time-data-mac/">Jak exportovat data Času u obrazovky na Macu</a></li>
+<li><a href="/cs/mac-screen-time-history/">Jak zobrazit historii Času u obrazovky na Macu</a></li>
+<li><a href="/cs/how-far-back-does-screen-time-go/">Jak daleko sahá historie Času u obrazovky na iPhonu a Macu?</a></li>
+<li><a href="/cs/keep-screen-time-history-forever/">Jak uchovat historii Času u obrazovky napořád</a></li>
+</ul>
+</nav>
+</main>
+<p><small>Další jazyky: <a href="/knowledgec-db-screen-time/" hreflang="en" lang="en">English</a> &middot; <a href="/ar/knowledgec-db-screen-time/" hreflang="ar" lang="ar">العربية</a> &middot; <a href="/de/knowledgec-db-screen-time/" hreflang="de" lang="de">Deutsch</a> &middot; <a href="/es/knowledgec-db-screen-time/" hreflang="es" lang="es">Español</a> &middot; <a href="/fr/knowledgec-db-screen-time/" hreflang="fr" lang="fr">Français</a> &middot; <a href="/hi/knowledgec-db-screen-time/" hreflang="hi" lang="hi">हिन्दी</a> &middot; <a href="/id/knowledgec-db-screen-time/" hreflang="id" lang="id">Bahasa Indonesia</a> &middot; <a href="/it/knowledgec-db-screen-time/" hreflang="it" lang="it">Italiano</a> &middot; <a href="/ja/knowledgec-db-screen-time/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="/ko/knowledgec-db-screen-time/" hreflang="ko" lang="ko">한국어</a> &middot; <a href="/nl/knowledgec-db-screen-time/" hreflang="nl" lang="nl">Nederlands</a> &middot; <a href="/pl/knowledgec-db-screen-time/" hreflang="pl" lang="pl">Polski</a> &middot; <a href="/pt-br/knowledgec-db-screen-time/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> &middot; <a href="/ru/knowledgec-db-screen-time/" hreflang="ru" lang="ru">Русский</a> &middot; <a href="/sv/knowledgec-db-screen-time/" hreflang="sv" lang="sv">Svenska</a> &middot; <a href="/tr/knowledgec-db-screen-time/" hreflang="tr" lang="tr">Türkçe</a> &middot; <a href="/uk/knowledgec-db-screen-time/" hreflang="uk" lang="uk">Українська</a> &middot; <a href="/vi/knowledgec-db-screen-time/" hreflang="vi" lang="vi">Tiếng Việt</a> &middot; <a href="/zh-hans/knowledgec-db-screen-time/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> &middot; <a href="/zh-hant/knowledgec-db-screen-time/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></small></p>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Soukromí</a> &middot; Není spojeno se společností Apple.</small>
+</body>
+</html>

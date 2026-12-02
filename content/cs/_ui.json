@@ -1,0 +1,28 @@
+{
+  "_comment": "Texty rozhraní pro tento jazyk. Hodnoty se překládají, klíče zůstávají anglicky. Chybějící klíče se zobrazí anglicky.",
+  "home": "Screen Time History",
+  "faq": "Otázky a odpovědi",
+  "faq_title": "Čas u obrazovky: otázky a odpovědi",
+  "faq_description": "Jasné odpovědi k Času u obrazovky na iPhonu a Macu: jak dlouhou historii uchovává, jak zobrazit starší měsíce, exportovat data a řešit chybějící údaje.",
+  "faq_intro": "Každá stránka odpovídá na jednu otázku o Času u obrazovky od Applu na iPhonu a Macu. Nejdřív najdete postup.",
+  "updated": "Aktualizováno",
+  "related": "Související otázky",
+  "languages": "Další jazyky",
+  "box_title": "Screen Time History",
+  "box_text": "Čas u obrazovky od Applu uchovává přibližně čtyři týdny. Screen Time History je aplikace pro Mac, která ukládá každý den od instalace, včetně iPhonu přes Sdílet mezi zařízeními. Můžete se vracet k týdnům, měsícům i rokům a data exportovat.",
+  "box_more": "O aplikaci",
+  "box_download": "Stáhnout pro Mac",
+  "box_requires": "macOS 14 nebo novější",
+  "not_affiliated": "Není spojeno se společností Apple.",
+  "privacy": "Soukromí",
+  "themes": {
+    "history": "Jak daleko sahá historie Času u obrazovky",
+    "reports": "Týdenní, měsíční a roční přehledy",
+    "export": "Export dat Času u obrazovky",
+    "problems": "Když se Čas u obrazovky vynuluje, zmizí nebo ukazuje chybné údaje",
+    "mac": "Čas u obrazovky na Macu",
+    "other": "Další otázky",
+    "apps": "Čas strávený v jednotlivých aplikacích",
+    "wellbeing": "Digitální rovnováha"
+  }
+}
