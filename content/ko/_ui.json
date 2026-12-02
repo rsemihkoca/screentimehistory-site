@@ -1,0 +1,28 @@
+{
+  "_comment": "이 언어의 인터페이스 문구입니다. content/<lang>/_ui.json에 복사해 값만 번역하고 키는 영어로 유지하세요. 누락된 키는 영어로 표시됩니다.",
+  "home": "Screen Time History",
+  "faq": "자주 묻는 질문",
+  "faq_title": "스크린 타임 질문과 답변",
+  "faq_description": "아이폰과 Mac 스크린 타임에 대한 명확한 답변: 기록 보관 기간, 몇 달 전 사용 시간 확인, 데이터 내보내기, 초기화되거나 업데이트되지 않을 때의 해결 방법을 알아보세요.",
+  "faq_intro": "각 페이지에서 아이폰과 Mac의 Apple 스크린 타임에 관한 질문 하나를 다룹니다. 필요한 방법부터 바로 안내합니다.",
+  "updated": "최종 업데이트",
+  "related": "관련 질문",
+  "languages": "다른 언어",
+  "box_title": "Screen Time History",
+  "box_text": "Apple 스크린 타임은 약 4주 동안의 기록만 보관합니다. Mac 앱 Screen Time History는 설치한 날부터 매일의 기록을 저장합니다. 모든 기기에서 공유를 켜면 아이폰도 포함되어 주별·월별·연도별로 확인하고 내보낼 수 있습니다.",
+  "box_more": "앱 알아보기",
+  "box_download": "Mac용 다운로드",
+  "box_requires": "macOS 14 이상 필요",
+  "not_affiliated": "Apple과 제휴 관계가 없습니다.",
+  "privacy": "개인정보 처리방침",
+  "themes": {
+    "history": "스크린 타임 기록 보관 기간",
+    "reports": "주별·월별·연도별 사용 시간",
+    "export": "스크린 타임 데이터 내보내기",
+    "problems": "스크린 타임 초기화·기록 사라짐·오류",
+    "mac": "Mac에서 스크린 타임 사용하기",
+    "other": "기타 질문",
+    "apps": "앱별 사용 시간",
+    "wellbeing": "디지털 웰빙"
+  }
+}
