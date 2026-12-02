@@ -3,6 +3,7 @@ activitywatch-alternative-mac/index.html
 app-limits-iphone/index.html
 app-usage-iphone/index.html
 apple-watch-screen-time/index.html
+attention-span-and-phones/index.html
 average-phone-screen-time/index.html
 average-screen-time-adults/index.html
 average-screen-time-by-age/index.html
@@ -24,8 +25,10 @@ daily-average-screen-time-explained/index.html
 delete-screen-time-history/index.html
 delete-screen-time-one-app/index.html
 digital-detox/index.html
+digital-minimalism/index.html
 digital-wellbeing-iphone/index.html
 discord-screen-time/index.html
+do-blue-light-glasses-work/index.html
 doomscrolling/index.html
 dopamine-detox/index.html
 dumbphone/index.html
@@ -92,9 +95,11 @@ monthly-screen-time-report/index.html
 most-used-apps-iphone/index.html
 netflix-screen-time/index.html
 night-shift-iphone/index.html
+nomophobia/index.html
 one-sec-app/index.html
 opal-app/index.html
 opal-vs-screen-time-tracking/index.html
+phantom-vibration-syndrome/index.html
 phone-addiction-test/index.html
 phone-addiction/index.html
 phone-free-time/index.html
@@ -137,8 +142,11 @@ roblox-screen-time/index.html
 safari-screen-time/index.html
 screen-distance-iphone/index.html
 screen-time-30-day-challenge/index.html
+screen-time-and-adhd/index.html
 screen-time-and-anxiety/index.html
 screen-time-and-mental-health/index.html
+screen-time-and-myopia/index.html
+screen-time-and-productivity/index.html
 screen-time-and-sleep/index.html
 screen-time-backup/index.html
 screen-time-before-bed/index.html
@@ -150,6 +158,8 @@ screen-time-csv-export/index.html
 screen-time-database-biome/index.html
 screen-time-downtime/index.html
 screen-time-family-sharing/index.html
+screen-time-for-teens/index.html
+screen-time-for-toddlers/index.html
 screen-time-for-work-mac/index.html
 screen-time-goals-tracking/index.html
 screen-time-graph-explained/index.html
