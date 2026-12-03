@@ -2,6 +2,7 @@
 activitywatch-alternative-mac/index.html
 app-limits-iphone/index.html
 app-usage-iphone/index.html
+apple-screen-time-parental-controls/index.html
 apple-watch-screen-time/index.html
 ar/average-screen-time/index.html
 ar/compare-screen-time-months/index.html
@@ -48,6 +49,7 @@ battery-usage-vs-screen-time/index.html
 best-screen-time-app-iphone/index.html
 best-screen-time-app-mac/index.html
 brick-app/index.html
+change-screen-time-passcode/index.html
 change-screen-time-settings-mac/index.html
 chrome-screen-time/index.html
 clear-screen-time-ipad/index.html
@@ -152,6 +154,7 @@ delete-screen-time-history/index.html
 delete-screen-time-one-app/index.html
 digital-detox/index.html
 digital-minimalism/index.html
+digital-wellbeing-android/index.html
 digital-wellbeing-iphone/index.html
 discord-screen-time/index.html
 do-blue-light-glasses-work/index.html
@@ -295,10 +298,13 @@ hi/yearly-screen-time/index.html
 how-far-back-does-screen-time-go/index.html
 how-much-screen-time-is-too-much/index.html
 how-much-time-on-my-phone/index.html
+how-to-break-phone-addiction/index.html
+how-to-break-up-with-your-phone/index.html
 how-to-check-screen-time-iphone/index.html
 how-to-check-screen-time-on-mac/index.html
 how-to-reduce-screen-time/index.html
 how-to-stop-scrolling/index.html
+how-to-turn-off-focus-iphone/index.html
 id/average-screen-time/index.html
 id/compare-screen-time-months/index.html
 id/export-screen-time-data-iphone/index.html
@@ -505,7 +511,9 @@ nomophobia/index.html
 one-sec-app/index.html
 opal-app/index.html
 opal-vs-screen-time-tracking/index.html
+personal-focus-iphone/index.html
 phantom-vibration-syndrome/index.html
+phone-addiction-help/index.html
 phone-addiction-test/index.html
 phone-addiction/index.html
 phone-free-time/index.html
@@ -647,6 +655,7 @@ screen-time-and-mental-health/index.html
 screen-time-and-myopia/index.html
 screen-time-and-productivity/index.html
 screen-time-and-sleep/index.html
+screen-time-android/index.html
 screen-time-apple-tv/index.html
 screen-time-backup/index.html
 screen-time-before-bed/index.html
@@ -663,6 +672,7 @@ screen-time-for-toddlers/index.html
 screen-time-for-work-mac/index.html
 screen-time-goals-tracking/index.html
 screen-time-graph-explained/index.html
+screen-time-has-been-restricted/index.html
 screen-time-history-app-mac/index.html
 screen-time-history-disappeared/index.html
 screen-time-history-privacy-local/index.html
@@ -684,6 +694,7 @@ screen-time-not-working-mac/index.html
 screen-time-not-working/index.html
 screen-time-notifications-count/index.html
 screen-time-on-mac/index.html
+screen-time-passcode/index.html
 screen-time-privacy-who-can-see/index.html
 screen-time-recommendations-by-age/index.html
 screen-time-remote-work/index.html
@@ -855,6 +866,8 @@ tr/total-screen-time-all-time/index.html
 tr/weekly-screen-time-report/index.html
 tr/yearly-screen-time/index.html
 track-mac-app-usage/index.html
+turn-off-do-not-disturb-iphone/index.html
+turn-off-screen-time-passcode/index.html
 turn-off-screen-time/index.html
 turn-off-weekly-screen-time-report/index.html
 uk/average-screen-time/index.html
@@ -921,8 +934,11 @@ vi/weekly-screen-time-report/index.html
 vi/yearly-screen-time/index.html
 weekend-vs-weekday-screen-time/index.html
 weekly-screen-time-report/index.html
+what-is-focus-mode/index.html
 what-is-screen-time/index.html
+what-to-do-instead-of-doomscrolling/index.html
 where-is-screen-time-on-mac/index.html
+work-focus-iphone/index.html
 yearly-screen-time/index.html
 youtube-screen-time/index.html
 zh-hans/average-screen-time/index.html

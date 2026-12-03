@@ -82,7 +82,9 @@
         "how-much-time-on-my-phone",
         "what-is-screen-time",
         "how-to-check-screen-time-iphone",
-        "screen-time-ios-27-changes"
+        "screen-time-ios-27-changes",
+        "screen-time-android",
+        "digital-wellbeing-android"
       ]
     },
     {
@@ -122,7 +124,11 @@
         "forgot-screen-time-passcode",
         "battery-usage-vs-screen-time",
         "turn-off-screen-time",
-        "screen-time-not-blocking-apps"
+        "screen-time-not-blocking-apps",
+        "screen-time-has-been-restricted",
+        "change-screen-time-passcode",
+        "turn-off-screen-time-passcode",
+        "screen-time-passcode"
       ]
     },
     {
@@ -213,7 +219,17 @@
         "screen-time-schedule-ios-27",
         "content-privacy-restrictions-iphone",
         "ask-to-buy",
-        "screen-time-apple-tv"
+        "screen-time-apple-tv",
+        "turn-off-do-not-disturb-iphone",
+        "personal-focus-iphone",
+        "how-to-turn-off-focus-iphone",
+        "apple-screen-time-parental-controls",
+        "what-is-focus-mode",
+        "how-to-break-phone-addiction",
+        "how-to-break-up-with-your-phone",
+        "what-to-do-instead-of-doomscrolling",
+        "phone-addiction-help",
+        "work-focus-iphone"
       ]
     }
   ]
