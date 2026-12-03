@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Screen Time History: keep iPhone &amp; Mac Screen Time beyond 4 weeks</title>
 <meta name="description" content="Apple shows only the last four weeks of Screen Time. Screen Time History keeps every day after that, for iPhone and Mac: weeks, months, years, per app, with export. No account.">
 <link rel="canonical" href="https://screentimehistory.com/">
@@ -25,7 +26,7 @@
   "softwareVersion": "1.0.25",
   "downloadUrl": "https://screentimehistory.com/download/ScreenTimeHistory-1.0.25.dmg",
   "image": "https://screentimehistory.com/assets/icon-512.png",
-  "screenshot": "https://screentimehistory.com/assets/shot-week.webp"
+  "screenshot": "https://screentimehistory.com/assets/shot-week-light.webp"
 }
 </script>
 <style>
@@ -53,7 +54,8 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 .story li { margin: 2px 0; white-space: nowrap; }
 .story img { border-radius: 6px; }
 .more { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 24px; }
-.more .shots { flex: 0 1 300px; display: flex; flex-direction: column; gap: 8px; }
+/* 236px keeps the three screenshots (16:9-ish, 700x404) no taller than the questions beside them */
+.more .shots { flex: 0 1 236px; display: flex; flex-direction: column; gap: 8px; }
 .more .shots img { width: 100%; height: auto; border-radius: 8px; }
 .more .qa { flex: 1 1 360px; }
 .more .qa h3:first-child { margin-top: 0; }
@@ -63,6 +65,8 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 #fb input { box-sizing: border-box; margin: 2px 0; font: inherit; }
 #fb .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
 @media (min-width: 760px) { .top .right { border-left: 1px solid #ccc; padding-left: 20px; } }
+/* phone: questions first, then the screenshots full width at the very bottom */
+@media (max-width: 759px) { .more .shots { order: 2; flex-basis: 100%; } }
 </style>
 </head>
 <body>
@@ -127,9 +131,9 @@ h3 { margin: 8px 0 2px; font-size: 1.05em; }
 
 <div class="more">
 <div class="shots">
-<img src="/assets/shot-week.webp" width="700" height="404" alt="Week view: daily average with a stacked bar per day by category" loading="lazy" decoding="async">
-<img src="/assets/shot-apps.webp" width="700" height="404" alt="Most used apps for the week, each with its category and time" loading="lazy" decoding="async">
-<img src="/assets/shot-hours.webp" width="700" height="404" alt="Time of day heatmap: usage per app for every hour" loading="lazy" decoding="async">
+<picture><source srcset="/assets/shot-week-dark.webp" media="(prefers-color-scheme: dark)"><img src="/assets/shot-week-light.webp" width="700" height="404" alt="Week view: daily average with a stacked bar per day by category" loading="lazy" decoding="async"></picture>
+<picture><source srcset="/assets/shot-apps-dark.webp" media="(prefers-color-scheme: dark)"><img src="/assets/shot-apps-light.webp" width="700" height="404" alt="Most used apps for the day, each with its icon, category and time" loading="lazy" decoding="async"></picture>
+<picture><source srcset="/assets/shot-pickups-dark.webp" media="(prefers-color-scheme: dark)"><img src="/assets/shot-pickups-light.webp" width="700" height="404" alt="Pickups: how often the iPhone was picked up each hour, and the first app opened after" loading="lazy" decoding="async"></picture>
 </div>
 <div class="qa">
 <h3>Why not Apple's Screen Time?</h3>
