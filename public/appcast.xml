@@ -4,12 +4,12 @@
     <title>Screen Time History</title>
     <link>https://screentimehistory.rsemihkoca.com/appcast.xml</link>
     <item>
-      <title>1.0.25</title>
-      <pubDate>Thu, 26 Nov 2026 15:19:49 +0000</pubDate>
-      <sparkle:version>26</sparkle:version>
-      <sparkle:shortVersionString>1.0.25</sparkle:shortVersionString>
+      <title>1.0.26</title>
+      <pubDate>Thu, 03 Dec 2026 13:39:52 +0000</pubDate>
+      <sparkle:version>27</sparkle:version>
+      <sparkle:shortVersionString>1.0.26</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://screentimehistory.rsemihkoca.com/download/ScreenTimeHistory-1.0.25.dmg" type="application/octet-stream" sparkle:edSignature="3NzjgXbzbGCMeretBqlKrAK/3PHD+Ykl+vZvkwAb1uav5iNmOc6Dfxkd1ZT0CjV1Zn2I3T4jI5ogQ6vC2rS+Cw==" length="15644762" />
+      <enclosure url="https://screentimehistory.rsemihkoca.com/download/ScreenTimeHistory-1.0.26.dmg" type="application/octet-stream" sparkle:edSignature="xF77pNzsP1TFyaOWLR1IvXvTU2yBPSiqSXxdQ8mYhKslX58btV04HOyob4XYsplw+oxr36UnjdSGhB7Tzo44AQ==" length="15651818" />
     </item>
   </channel>
 </rss>
