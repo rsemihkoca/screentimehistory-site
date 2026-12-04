@@ -25,16 +25,10 @@ export default {
       return res;
     }
     if (url.pathname === "/api/_ingest") return ingest(request, env);
-    // Sitemaps and llms.txt are rewritten on every publish (D1); a stale copy in static assets must not win.
-    if ((request.method === "GET" || request.method === "HEAD") && /^\/(llms\.txt|sitemap[\w-]*\.xml)$/.test(url.pathname)) {
-      const fresh = await fromD1(env, url, request);
-      if (fresh) return fresh;
-    }
-    let res = await env.ASSETS.fetch(request);
-    if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
-      const page = await fromD1(env, url, request);
-      if (page) res = page;
-    }
+    // D1 holds the current content pages, sitemaps and llms.txt; older copies may also sit in static assets, so D1 wins.
+    let res = null;
+    if ((request.method === "GET" || request.method === "HEAD") && !url.pathname.startsWith("/download/")) res = await fromD1(env, url, request);
+    if (!res) res = await env.ASSETS.fetch(request);
     const type = res.headers.get("Content-Type") || "";
     if (request.method === "GET" && (type.includes("text/html") || url.pathname.startsWith("/download/"))) {
       ctx.waitUntil(track(env, request, url, url.pathname.startsWith("/download/") ? "download" : "view", res.status));
