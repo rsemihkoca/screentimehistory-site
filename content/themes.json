@@ -84,7 +84,9 @@
         "how-to-check-screen-time-iphone",
         "screen-time-ios-27-changes",
         "screen-time-android",
-        "digital-wellbeing-android"
+        "digital-wellbeing-android",
+        "apps-to-manage-screen-time",
+        "change-app-time-limit-iphone"
       ]
     },
     {
@@ -128,7 +130,8 @@
         "screen-time-has-been-restricted",
         "change-screen-time-passcode",
         "turn-off-screen-time-passcode",
-        "screen-time-passcode"
+        "screen-time-passcode",
+        "iphone-auto-lock-time"
       ]
     },
     {
@@ -151,7 +154,8 @@
         "screen-time-for-work-mac",
         "track-mac-app-usage",
         "mac-screen-time-by-app",
-        "screen-time-history-privacy-local"
+        "screen-time-history-privacy-local",
+        "turn-off-screen-time-mac"
       ]
     },
     {
@@ -168,7 +172,8 @@
         "safari-screen-time",
         "chrome-screen-time",
         "discord-screen-time",
-        "spotify-screen-time"
+        "spotify-screen-time",
+        "limit-social-media-time"
       ]
     },
     {
@@ -229,7 +234,16 @@
         "how-to-break-up-with-your-phone",
         "what-to-do-instead-of-doomscrolling",
         "phone-addiction-help",
-        "work-focus-iphone"
+        "work-focus-iphone",
+        "digital-detox-apps",
+        "signs-of-phone-addiction",
+        "phone-addiction-statistics",
+        "limit-screen-time-for-adults",
+        "is-screen-time-bad",
+        "doomscrolling-effects-on-brain",
+        "effects-of-screen-time-on-adults",
+        "social-media-detox",
+        "bloomscrolling"
       ]
     }
   ]

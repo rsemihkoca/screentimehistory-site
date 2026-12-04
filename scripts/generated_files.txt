@@ -4,6 +4,7 @@ app-limits-iphone/index.html
 app-usage-iphone/index.html
 apple-screen-time-parental-controls/index.html
 apple-watch-screen-time/index.html
+apps-to-manage-screen-time/index.html
 ar/average-screen-time/index.html
 ar/compare-screen-time-months/index.html
 ar/export-screen-time-data-iphone/index.html
@@ -48,7 +49,9 @@ average-social-media-screen-time/index.html
 battery-usage-vs-screen-time/index.html
 best-screen-time-app-iphone/index.html
 best-screen-time-app-mac/index.html
+bloomscrolling/index.html
 brick-app/index.html
+change-app-time-limit-iphone/index.html
 change-screen-time-passcode/index.html
 change-screen-time-settings-mac/index.html
 chrome-screen-time/index.html
@@ -152,15 +155,18 @@ de/weekly-screen-time-report/index.html
 de/yearly-screen-time/index.html
 delete-screen-time-history/index.html
 delete-screen-time-one-app/index.html
+digital-detox-apps/index.html
 digital-detox/index.html
 digital-minimalism/index.html
 digital-wellbeing-android/index.html
 digital-wellbeing-iphone/index.html
 discord-screen-time/index.html
 do-blue-light-glasses-work/index.html
+doomscrolling-effects-on-brain/index.html
 doomscrolling/index.html
 dopamine-detox/index.html
 dumbphone/index.html
+effects-of-screen-time-on-adults/index.html
 es/average-screen-time/index.html
 es/compare-screen-time-months/index.html
 es/export-screen-time-data-iphone/index.html
@@ -339,8 +345,10 @@ id/yearly-screen-time/index.html
 instagram-screen-time/index.html
 ipad-screen-time-history/index.html
 ipad-screen-time-not-working/index.html
+iphone-auto-lock-time/index.html
 iphone-pickups/index.html
 iphone-vs-mac-screen-time/index.html
+is-screen-time-bad/index.html
 it/average-screen-time/index.html
 it/compare-screen-time-months/index.html
 it/export-screen-time-data-iphone/index.html
@@ -438,6 +446,8 @@ ko/weekly-screen-time-report/index.html
 ko/yearly-screen-time/index.html
 late-night-screen-time/index.html
 light-phone/index.html
+limit-screen-time-for-adults/index.html
+limit-social-media-time/index.html
 mac-screen-time-by-app/index.html
 mac-screen-time-history/index.html
 minimalist-phone/index.html
@@ -514,6 +524,7 @@ opal-vs-screen-time-tracking/index.html
 personal-focus-iphone/index.html
 phantom-vibration-syndrome/index.html
 phone-addiction-help/index.html
+phone-addiction-statistics/index.html
 phone-addiction-test/index.html
 phone-addiction/index.html
 phone-free-time/index.html
@@ -730,6 +741,7 @@ see-screen-time-specific-day/index.html
 see-screen-time-yesterday/index.html
 set-up-screen-time-iphone/index.html
 share-across-devices-not-working/index.html
+signs-of-phone-addiction/index.html
 sitemap-ar.xml
 sitemap-cs.xml
 sitemap-de-ch.xml
@@ -766,6 +778,7 @@ sitemap-zh-hant.xml
 sleep-focus-iphone/index.html
 snapchat-screen-time/index.html
 social-media-addiction/index.html
+social-media-detox/index.html
 spotify-screen-time/index.html
 stayfree-iphone-alternative/index.html
 sv/average-screen-time/index.html
@@ -867,6 +880,7 @@ tr/weekly-screen-time-report/index.html
 tr/yearly-screen-time/index.html
 track-mac-app-usage/index.html
 turn-off-do-not-disturb-iphone/index.html
+turn-off-screen-time-mac/index.html
 turn-off-screen-time-passcode/index.html
 turn-off-screen-time/index.html
 turn-off-weekly-screen-time-report/index.html
