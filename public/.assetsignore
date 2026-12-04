@@ -1,0 +1,13 @@
+# wrangler deploy uploads ONLY the landing page, app update feed and downloads.
+# Content pages, sitemaps and llms.txt live in D1 (scripts/round_publish.sh -> /api/_ingest),
+# so a Mac app release never ships stale copies of them.
+/*
+!/index.html
+!/privacy.html
+!/robots.txt
+!/appcast.xml
+!/favicon.png
+!/apple-touch-icon.png
+!/4f12abfac79d7394c7b91b79c7a1e558.txt
+!/assets/
+!/download/
