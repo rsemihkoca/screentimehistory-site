@@ -22,5 +22,6 @@
     "problems": "Ekran Süresi sıfırlanınca, kaybolunca veya yanlış görününce",
     "mac": "Mac'te Ekran Süresi",
     "other": "Diğer sorular"
-  }
+  },
+  "cta_short": "Ekran Süresi'ni Apple'ın 4 haftasından sonra da saklar"
 }

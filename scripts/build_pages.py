@@ -122,6 +122,9 @@ def read_front_matter(path):
     return meta, text[end + 5:]
 
 
+LOCAL_UI_KEYS = {}
+
+
 def load_ui(lang):
     with open(os.path.join(CONTENT, "en", "_ui.json"), encoding="utf-8") as f:
         ui = json.load(f)
@@ -129,6 +132,7 @@ def load_ui(lang):
     if lang != "en" and os.path.exists(p):
         with open(p, encoding="utf-8") as f:
             local = json.load(f)
+        LOCAL_UI_KEYS[lang] = set(local)
         themes = dict(ui["themes"])
         themes.update(local.get("themes", {}))
         ui.update(local)
@@ -313,8 +317,24 @@ pre { overflow-x: auto; }
 nav.crumbs { font-size: small; }
 .box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
 .box h2 { margin-top: 6px; }
-.box img { float: left; margin: 4px 10px 0 0; }"""
+.box img { float: left; margin: 4px 10px 0 0; }
+.cta { border: 1px solid #ccc; padding: 6px 12px; margin: 12px 0; }
+.cta img { vertical-align: middle; margin-inline-end: 8px; }"""
 
+
+
+def top_cta(body_html, ui, lang, dl):
+    """One-line download prompt after the first paragraph (the answer), only where cta_short is written in that language."""
+    if lang != "en" and "cta_short" not in LOCAL_UI_KEYS.get(lang, set()):
+        return body_html
+    k = body_html.find("</p>")
+    if k < 0:
+        return body_html
+    e = html.escape
+    cta = ('\n<p class="cta"><img src="/assets/icon-256.png" width="24" height="24" alt=""><b>%s</b>: %s &middot; '
+           '<a href="%s"><b>%s</b></a> <small>(%s)</small></p>' % (
+               e(ui["box_title"]), e(ui["cta_short"]), dl[0], e(ui["box_download"]), e(ui["box_requires"])))
+    return body_html[:k + 4] + cta + body_html[k + 4:]
 
 def head(lang, title, description, canonical, alternates, ld, og_type):
     L = LANG[lang]
@@ -445,7 +465,7 @@ def render_page(page, pages, ui, dl):
              header(ui, lang, crumbs[:2] + [(meta["title"], None)]),
              "<main>\n<article>\n<h1>%s</h1>\n" % e(meta["title"]),
              '<p><small>%s <time datetime="%s">%s</time></small></p>\n' % (e(ui["updated"]), meta["updated"], meta["updated"]),
-             body_html, "\n</article>\n"]
+             top_cta(body_html, ui, lang, dl), "\n</article>\n"]
     parts.append(
         '<aside class="box">\n<h2>%s</h2>\n<p><img src="/assets/icon-256.png" width="40" height="40" alt="">%s</p>\n'
         '<p><a href="/"><b>%s</b></a> &middot; <a href="%s">%s</a> <small>(%s)</small></p>\n</aside>\n' % (
