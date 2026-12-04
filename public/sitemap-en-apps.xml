@@ -35,6 +35,14 @@
   <url>
     <loc>https://screentimehistory.com/safari-screen-time/</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://screentimehistory.com/safari-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/safari-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/safari-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/safari-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/safari-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/safari-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/safari-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/safari-screen-time/"/>
   </url>
   <url>
     <loc>https://screentimehistory.com/snapchat-screen-time/</loc>
@@ -51,5 +59,13 @@
   <url>
     <loc>https://screentimehistory.com/youtube-screen-time/</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://screentimehistory.com/youtube-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://screentimehistory.com/de/youtube-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://screentimehistory.com/es/youtube-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://screentimehistory.com/fr/youtube-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://screentimehistory.com/ja/youtube-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://screentimehistory.com/pt-br/youtube-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://screentimehistory.com/tr/youtube-screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/youtube-screen-time/"/>
   </url>
 </urlset>
