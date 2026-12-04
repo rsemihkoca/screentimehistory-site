@@ -37,10 +37,14 @@ It does not limit or block apps, and it does not replace Apple's Screen Time con
 - iPhone data is included when Share Across Devices is on, because the iPhone's Screen Time then syncs to the Mac.
 - It needs Full Disk Access on the Mac, because that is the only way macOS lets an app read Screen Time data.
 
-## Privacy
+## Privacy and Full Disk Access
 
 - No account, no analytics, no tracking.
 - Your history stays on your devices and in your own iCloud.
+- Why Full Disk Access: macOS stores Screen Time in protected system databases and has no narrower permission for them. The app uses it only to read Screen Time (time per app, categories, pickups), which is the same information shown in System Settings > Screen Time. Screen Time does not record what you type or page content, so the app doesn't have it.
+- The app is notarized by Apple. Its only network use besides your iCloud backup is checking for updates; Screen Time data is not sent to the developer or any server.
+- Revoking: turn the app off in System Settings > Privacy & Security > Full Disk Access at any time; it then stops reading new data. Nothing is deleted.
+- Details: https://screentimehistory.com/screen-time-history-privacy-local/ and https://screentimehistory.com/is-full-disk-access-safe-mac/
 
 ## Common questions
 
@@ -48,6 +52,7 @@ It does not limit or block apps, and it does not replace Apple's Screen Time con
 - Does it include my iPhone? Yes, when Share Across Devices is on in Screen Time on both the iPhone and the Mac.
 - Can I export my Screen Time data? Yes: daily time per app for the whole history.
 - Does it send my data anywhere? No. The history is backed up to the user's own iCloud, in the app's own folder. The developer receives nothing.
+- Is it safe to give it Full Disk Access? It needs it only because macOS offers no other way to read Screen Time data. It is notarized by Apple, has no account and no analytics, and the permission can be turned off at any time in System Settings > Privacy & Security > Full Disk Access.
 
 ## Platforms and status
 
@@ -205,6 +210,7 @@ One page per question, answer first (English; other languages under /<lang>/faq/
 - [How to see Screen Time per app on a Mac](https://screentimehistory.com/mac-screen-time-by-app/): On a Mac, open System Settings > Screen Time > App & Website Activity, choose Show Apps below the chart and select an app to see its time for a day or week.
 - [Is Screen Time History private? Where your data stays](https://screentimehistory.com/screen-time-history-privacy-local/): Screen Time History reads your Mac's Screen Time locally with Full Disk Access. No account, no analytics; your saved history is backed up only to your own iCloud.
 - [How to turn off Screen Time on Mac (but keep it on iPhone)](https://screentimehistory.com/turn-off-screen-time-mac/): Turn off Screen Time on a Mac in System Settings > Screen Time > App & Website Activity. How to turn it off on the Mac only, stop iPhone usage showing up on the Mac, and what gets deleted.
+- [Is it safe to give an app Full Disk Access on a Mac?](https://screentimehistory.com/is-full-disk-access-safe-mac/): Full Disk Access lets a Mac app read protected data like Mail, Messages and Screen Time. When it's reasonable to grant, how to check an app first, and how to revoke it.
 
 ### Screen time in specific apps
 

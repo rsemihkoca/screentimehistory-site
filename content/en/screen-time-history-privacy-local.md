@@ -3,7 +3,7 @@ title: Is Screen Time History private? Where your data stays
 description: Screen Time History reads your Mac's Screen Time locally with Full Disk Access. No account, no analytics; your saved history is backed up only to your own iCloud.
 question: Is Screen Time History private, and where is my data stored?
 updated: 2026-12-02
-related: screen-time-privacy-who-can-see, screen-time-backup, screen-time-database-biome, screen-time-history-app-mac, knowledgec-db-screen-time
+related: is-full-disk-access-safe-mac, screen-time-privacy-who-can-see, screen-time-backup, screen-time-database-biome, screen-time-history-app-mac, knowledgec-db-screen-time
 faq: true
 ---
 **Your Screen Time stays on your Mac and in your own iCloud.** Screen Time History reads the Screen Time data macOS already records, on the Mac itself, and saves each day locally. There's no account to create and no analytics. The saved history is backed up to your own iCloud, not to a server run by the developer.

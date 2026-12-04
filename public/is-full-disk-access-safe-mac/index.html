@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is it safe to give an app Full Disk Access on a Mac? · Screen Time History</title>
+<meta name="description" content="Full Disk Access lets a Mac app read protected data like Mail, Messages and Screen Time. When it&#x27;s reasonable to grant, how to check an app first, and how to revoke it.">
+<link rel="canonical" href="https://screentimehistory.com/is-full-disk-access-safe-mac/">
+<link rel="alternate" hreflang="en" href="https://screentimehistory.com/is-full-disk-access-safe-mac/">
+<link rel="alternate" hreflang="x-default" href="https://screentimehistory.com/is-full-disk-access-safe-mac/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Is it safe to give an app Full Disk Access on a Mac? · Screen Time History">
+<meta property="og:description" content="Full Disk Access lets a Mac app read protected data like Mail, Messages and Screen Time. When it&#x27;s reasonable to grant, how to check an app first, and how to revoke it.">
+<meta property="og:url" content="https://screentimehistory.com/is-full-disk-access-safe-mac/">
+<meta property="og:image" content="https://screentimehistory.com/assets/icon-512.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Screen Time History">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Is it safe to give an app Full Disk Access on a Mac?",
+ "description": "Full Disk Access lets a Mac app read protected data like Mail, Messages and Screen Time. When it's reasonable to grant, how to check an app first, and how to revoke it.",
+ "inLanguage": "en",
+ "url": "https://screentimehistory.com/is-full-disk-access-safe-mac/",
+ "mainEntityOfPage": "https://screentimehistory.com/is-full-disk-access-safe-mac/",
+ "dateModified": "2026-12-04",
+ "datePublished": "2026-12-04",
+ "about": "Is it safe to give an app Full Disk Access on a Mac?",
+ "image": "https://screentimehistory.com/assets/icon-512.png",
+ "author": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Screen Time History",
+  "url": "https://screentimehistory.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://screentimehistory.com/assets/icon-512.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "en",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can an app with Full Disk Access see my passwords?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not your Keychain passwords. Those are encrypted and protected separately. It can read other protected files, such as messages and browser history, which is why you should only grant it to apps you trust."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can't a Screen Time app use a smaller permission?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "macOS has no permission for Screen Time data alone. On iPhone, apps get limited access through Apple's Screen Time API, but it doesn't expose your history. On the Mac, reading the Screen Time databases requires Full Disk Access."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does turning it off delete anything?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It only stops the app reading protected data from then on. Nothing the app already saved, and nothing in Apple's Screen Time, is deleted."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Screen Time History",
+   "item": "https://screentimehistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "FAQ",
+   "item": "https://screentimehistory.com/faq/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Is it safe to give an app Full Disk Access on a Mac?",
+   "item": "https://screentimehistory.com/is-full-disk-access-safe-mac/"
+  }
+ ]
+}
+</script>
+<style>
+/* layout only; everything else is the browser's own look */
+body { max-width: 860px; margin: 0 auto; padding: 8px 16px; line-height: 1.45; }
+hr { margin: 6px 0; }
+h1 { font-size: 1.5em; margin: 12px 0 2px; }
+h2 { font-size: 1.2em; margin: 20px 0 4px; }
+h3 { font-size: 1.05em; margin: 14px 0 2px; }
+p { margin: 6px 0; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: start; vertical-align: top; }
+pre { overflow-x: auto; }
+nav.crumbs { font-size: small; }
+.box { border: 1px solid #ccc; padding: 4px 14px 8px; margin: 22px 0 8px; }
+.box h2 { margin-top: 6px; }
+.box img { float: left; margin: 4px 10px 0 0; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Screen Time History</a> &rsaquo; <a href="/faq/">FAQ</a> &rsaquo; Is it safe to give an app Full Disk Access on a Mac?</nav>
+<hr>
+<main>
+<article>
+<h1>Is it safe to give an app Full Disk Access on a Mac?</h1>
+<p><small>Updated <time datetime="2026-12-04">2026-12-04</time></small></p>
+<p><b>It's safe for an app you trust that has a clear reason to need it, and risky for anything else.</b> Full Disk Access lets an app read files macOS normally protects, such as Mail, Messages, Safari history and Screen Time data. So the real question isn't the permission itself but the app: who made it, why it needs that access, and what it does with what it reads.</p>
+<h2>What Full Disk Access actually allows</h2>
+<p>macOS protects some folders and databases even from apps you've installed. An app with Full Disk Access can read them, including:</p>
+<ul>
+<li>Mail and Messages data,</li>
+<li>Safari history and other browser data,</li>
+<li>the system databases where Screen Time is recorded,</li>
+<li>Time Machine backup settings and some other system files.</li>
+</ul>
+<p>It does <b>not</b> give an app administrator rights, let it change system settings, or let it bypass your login password. It's about reading protected data, which is exactly why it deserves care.</p>
+<h2>When it's normal for an app to ask</h2>
+<p>Some kinds of apps can't do their job without it, because macOS offers no narrower permission:</p>
+<ul>
+<li><b>Backup and sync tools</b>, which need to copy everything.</li>
+<li><b>Security and antivirus apps</b>, which need to scan everything.</li>
+<li><b>Screen Time readers</b>, because Screen Time data sits in protected system databases and there's no Screen Time permission for apps on the Mac (see <a href="/screen-time-database-biome/">where Screen Time is stored</a>).</li>
+<li><b>Terminal</b>, if you query those databases yourself with <code>sqlite3</code>.</li>
+</ul>
+<p>A note-taking app, a game or a simple utility asking for Full Disk Access is a red flag.</p>
+<h2>How to check an app before you grant it</h2>
+<ol>
+<li><b>Does the reason make sense?</b> The app should say plainly why it needs it. "To read your Screen Time" is a specific reason; a vague one isn't.</li>
+<li><b>Is it notarized?</b> Apps from outside the App Store should be notarized by Apple, meaning Apple scanned them for known malware. macOS warns you when an app isn't.</li>
+<li><b>Does it send your data anywhere?</b> Look for an account requirement, analytics, or a server that receives your data. An app that keeps everything on your Mac is lower risk than one that uploads it.</li>
+<li><b>Where did you download it?</b> Use the developer's own site or the App Store, not a mirror.</li>
+</ol>
+<h2>How to grant or revoke it</h2>
+<ol>
+<li>Open <b>Apple menu &gt; System Settings &gt; Privacy &amp; Security &gt; Full Disk Access</b>.</li>
+<li>Turn the switch on for the app, or click <b>+</b> to add it. You'll need your Mac password.</li>
+<li>To revoke, turn the switch off or select the app and click <b>−</b>. The change applies right away; some apps need to be quit and reopened.</li>
+</ol>
+<p>It's worth opening this list now and then and switching off apps you no longer use.</p>
+<h2>Common questions</h2>
+<h3>Can an app with Full Disk Access see my passwords?</h3>
+<p>Not your Keychain passwords. Those are encrypted and protected separately. It can read other protected files, such as messages and browser history, which is why you should only grant it to apps you trust.</p>
+<h3>Why can't a Screen Time app use a smaller permission?</h3>
+<p>macOS has no permission for Screen Time data alone. On iPhone, apps get limited access through Apple's Screen Time API, but it doesn't expose your history. On the Mac, reading the Screen Time databases requires Full Disk Access.</p>
+<h3>Does turning it off delete anything?</h3>
+<p>No. It only stops the app reading protected data from then on. Nothing the app already saved, and nothing in Apple's Screen Time, is deleted.</p>
+<h2>Where Screen Time History fits</h2>
+<p><a href="/">Screen Time History</a> is a Mac app that needs Full Disk Access for one reason: to read the Screen Time data macOS already records, so it can keep it past Apple's four weeks. It's notarized by Apple, has no account and no analytics, and backs your history up only to your own iCloud. Details on what it reads and where the data goes: <a href="/screen-time-history-privacy-local/">Is Screen Time History private?</a></p>
+</article>
+<aside class="box">
+<h2>Screen Time History</h2>
+<p><img src="/assets/icon-256.png" width="40" height="40" alt="">Apple&#x27;s Screen Time keeps about four weeks. Screen Time History is a Mac app that keeps every day from the day you install it, iPhone included through Share Across Devices, so you can look back by week, month and year and export it.</p>
+<p><a href="/"><b>About the app</b></a> &middot; <a href="/download/ScreenTimeHistory-1.0.25.dmg">Download for Mac</a> <small>(macOS 14 or later)</small></p>
+</aside>
+<nav>
+<h2>Related questions</h2>
+<ul>
+<li><a href="/screen-time-history-privacy-local/">Is Screen Time History private? Where your data stays</a></li>
+<li><a href="/screen-time-database-biome/">Where is the Screen Time database on Mac? (Biome and knowledgeC)</a></li>
+<li><a href="/export-screen-time-data-mac/">How to export Screen Time data on a Mac</a></li>
+<li><a href="/knowledgec-db-screen-time/">knowledgeC.db and Screen Time on Mac, explained</a></li>
+<li><a href="/screen-time-privacy-who-can-see/">Who can see your Screen Time? Privacy explained</a></li>
+</ul>
+</nav>
+</main>
+<hr>
+<small><a href="/">Screen Time History</a> &middot; <a href="/privacy">Privacy</a> &middot; Not affiliated with Apple.</small>
+</body>
+</html>

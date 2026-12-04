@@ -348,6 +348,7 @@ ipad-screen-time-not-working/index.html
 iphone-auto-lock-time/index.html
 iphone-pickups/index.html
 iphone-vs-mac-screen-time/index.html
+is-full-disk-access-safe-mac/index.html
 is-screen-time-bad/index.html
 it/average-screen-time/index.html
 it/compare-screen-time-months/index.html

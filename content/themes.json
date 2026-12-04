@@ -155,7 +155,8 @@
         "track-mac-app-usage",
         "mac-screen-time-by-app",
         "screen-time-history-privacy-local",
-        "turn-off-screen-time-mac"
+        "turn-off-screen-time-mac",
+        "is-full-disk-access-safe-mac"
       ]
     },
     {
