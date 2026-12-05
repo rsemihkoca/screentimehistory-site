@@ -156,7 +156,9 @@
         "mac-screen-time-by-app",
         "screen-time-history-privacy-local",
         "turn-off-screen-time-mac",
-        "is-full-disk-access-safe-mac"
+        "is-full-disk-access-safe-mac",
+        "mac-screen-timeout",
+        "focus-mode-mac"
       ]
     },
     {
@@ -174,7 +176,10 @@
         "chrome-screen-time",
         "discord-screen-time",
         "spotify-screen-time",
-        "limit-social-media-time"
+        "limit-social-media-time",
+        "lock-apps-iphone",
+        "focus-mode-android",
+        "app-usage-android"
       ]
     },
     {
@@ -244,7 +249,12 @@
         "doomscrolling-effects-on-brain",
         "effects-of-screen-time-on-adults",
         "social-media-detox",
-        "bloomscrolling"
+        "bloomscrolling",
+        "digital-detox-retreat",
+        "digital-detox-plan",
+        "teen-phone-addiction",
+        "digital-detox-for-mental-health",
+        "doomscrolling-statistics"
       ]
     }
   ]

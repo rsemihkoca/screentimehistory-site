@@ -4,7 +4,7 @@ description: A digital detox retreat is a stay where you hand in your phone for 
 question: What is a digital detox retreat and is it worth it?
 updated: 2026-12-03
 related: digital-detox, digital-detox-plan, digital-detox-for-mental-health, phone-free-time, social-media-detox, how-to-break-up-with-your-phone
-faq: true
+faq: false
 ---
 **A digital detox retreat is a short stay, usually a weekend to a week, where you give up your phone and laptop on arrival and spend the time on things like walks, meals with other guests, yoga, workshops or simply rest.** It can be a good reset if you find it impossible to unplug at home. But a retreat ends, and research on detox breaks suggests the effect fades unless something changes in your daily phone habits afterwards. Many people get most of the benefit from a well-planned weekend at home.
 
