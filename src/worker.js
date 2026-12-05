@@ -5,6 +5,10 @@
 //    and are served when no static asset matches. They are published with POST /api/_ingest
 //    (header X-Ingest-Key = INGEST_KEY secret) by scripts/publish_pages.py, so thousands of pages
 //    don't need an asset deploy.
+//  - The Mac app's releases live on GitHub (github.com/screentimehistory/app/releases), not here.
+//    /appcast.xml (the update feed the app reads, on every domain) is the latest release's
+//    appcast; /download/latest and every old /download/ScreenTimeHistory-*.dmg link send you to
+//    the latest DMG; the landing page shows the latest version. Cached for five minutes.
 //  - Visit counting for backlink attribution: each page view and download writes one row to
 //    D1 (database "sth-visits", table visits): source (?ref= tag or referring host), path,
 //    country, device. No cookies, no IP addresses.
@@ -25,10 +29,18 @@ export default {
       return res;
     }
     if (url.pathname === "/api/_ingest") return ingest(request, env);
+    if (url.pathname === "/appcast.xml") return appcast(ctx);
+    if (url.pathname === "/download/latest" || /^\/download\/ScreenTimeHistory-[\d.]+\.dmg$/.test(url.pathname)) {
+      const rel = await latest(ctx);
+      const res = Response.redirect(rel ? rel.dmg : RELEASES + "/latest", 302);
+      if (request.method === "GET") ctx.waitUntil(track(env, request, url, "download", res.status));
+      return res;
+    }
     // D1 holds the current content pages, sitemaps and llms.txt; older copies may also sit in static assets, so D1 wins.
     let res = null;
     if ((request.method === "GET" || request.method === "HEAD") && !url.pathname.startsWith("/download/")) res = await fromD1(env, url, request);
     if (!res) res = await env.ASSETS.fetch(request);
+    if (url.pathname === "/" || url.pathname === "/index.html") res = await withVersion(res, ctx);
     const type = res.headers.get("Content-Type") || "";
     if (request.method === "GET" && (type.includes("text/html") || url.pathname.startsWith("/download/"))) {
       ctx.waitUntil(track(env, request, url, url.pathname.startsWith("/download/") ? "download" : "view", res.status));
@@ -36,6 +48,51 @@ export default {
     return res;
   },
 };
+
+const RELEASES = "https://github.com/screentimehistory/app/releases";
+
+/// The latest release's appcast, from GitHub, kept five minutes in the edge cache.
+async function latestAppcast(ctx) {
+  const cache = caches.default;
+  const key = new Request("https://screentimehistory.com/_latest/appcast.xml");
+  const hit = await cache.match(key);
+  if (hit) return hit.text();
+  const res = await fetch(RELEASES + "/latest/download/appcast.xml", { headers: { "User-Agent": "screentimehistory.com" } });
+  if (!res.ok) return null;
+  const body = await res.text();
+  if (!body.includes("<enclosure")) return null;
+  ctx.waitUntil(cache.put(key, new Response(body, { headers: { "Cache-Control": "public, max-age=300" } })));
+  return body;
+}
+
+async function latest(ctx) {
+  const xml = await latestAppcast(ctx).catch(() => null);
+  if (!xml) return null;
+  const version = (xml.match(/<sparkle:shortVersionString>([^<]+)</) || [])[1];
+  const dmg = (xml.match(/<enclosure[^>]*\surl="([^"]+)"/) || [])[1];
+  return version && dmg ? { xml, version, dmg } : null;
+}
+
+async function appcast(ctx) {
+  const rel = await latest(ctx);
+  if (!rel) return new Response("Update feed unavailable, try again later.", { status: 503, headers: { "Retry-After": "600" } });
+  return new Response(rel.xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+}
+
+/// The landing page names the latest version: [data-mac-version] and the JSON-LD softwareVersion.
+async function withVersion(res, ctx) {
+  if (!(res.headers.get("Content-Type") || "").includes("text/html")) return res;
+  const rel = await latest(ctx);
+  if (!rel) return res;
+  let ld = "";
+  return new HTMLRewriter()
+    .on("[data-mac-version]", { element(el) { el.setInnerContent(rel.version); } })
+    .on('script[type="application/ld+json"]', { text(t) {
+      ld += t.text; t.remove();
+      if (t.lastInTextNode) t.after(ld.replace(/"softwareVersion":\s*"[^"]*"/, `"softwareVersion": "${rel.version}"`), { html: true });
+    } })
+    .transform(res);
+}
 
 async function fromD1(env, url, request) {
   if (!env.DB) return null;

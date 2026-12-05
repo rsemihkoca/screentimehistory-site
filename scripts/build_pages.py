@@ -164,7 +164,8 @@ def load_pages():
 
 def download_url():
     with open(os.path.join(PUBLIC, "index.html"), encoding="utf-8") as f:
-        m = re.search(r'href="(/download/ScreenTimeHistory-([\d.]+)\.dmg)"', f.read())
+        # /download/latest (the worker sends it to the newest release on GitHub)
+        m = re.search(r'href="(/download/(?:latest|ScreenTimeHistory-([\d.]+)\.dmg))"', f.read())
     if not m:
         die("no download link found in public/index.html")
     return m.group(1), m.group(2)
